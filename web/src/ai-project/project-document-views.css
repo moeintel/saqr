@@ -1,14 +1,54 @@
 /* These document panels use the shared 1040 px composition. A4 readers stay exact. */
 @media screen {
-  #app.project-frame:has(.sourcing-workspace:is([data-active-panel="software-review"],[data-active-panel="refactor-journey"],[data-active-panel="professor-handoff"],[data-active-panel="anlp-final-report"],[data-active-panel="anlp-presentation"])) {--workspace-canvas-width:1040px!important}
-  #app.project-frame:has(#workspace-header .project-tile-rail:not([hidden])) #main-content .sourcing-workspace[data-project-tile-rail]:is([data-active-panel="software-review"],[data-active-panel="refactor-journey"],[data-active-panel="professor-handoff"],[data-active-panel="anlp-final-report"],[data-active-panel="anlp-presentation"]) {
+  #app.project-frame:has(.sourcing-workspace:is([data-active-panel="software-review"],[data-active-panel="refactor-journey"],[data-active-panel="professor-handoff"],[data-active-panel="anlp-presentation"])) {--workspace-canvas-width:1040px!important}
+  #app.project-frame:has(#workspace-header .project-tile-rail:not([hidden])) #main-content .sourcing-workspace[data-project-tile-rail]:is([data-active-panel="software-review"],[data-active-panel="refactor-journey"],[data-active-panel="professor-handoff"],[data-active-panel="anlp-presentation"]) {
     --project-columns:minmax(0,1fr)!important;
     width:calc(var(--workspace-canvas-width) - 2 * var(--project-content-gutter))!important;
     min-width:calc(var(--workspace-canvas-width) - 2 * var(--project-content-gutter))!important;
     max-width:calc(var(--workspace-canvas-width) - 2 * var(--project-content-gutter))!important;
   }
-  #app.project-frame #main-content .sourcing-workspace:is([data-active-panel="software-review"],[data-active-panel="refactor-journey"],[data-active-panel="professor-handoff"],[data-active-panel="anlp-final-report"],[data-active-panel="anlp-presentation"]) .sourcing-panels {display:block!important;width:100%!important;min-width:0;margin:0!important;padding:0 0 30px!important}
+  #app.project-frame #main-content .sourcing-workspace:is([data-active-panel="software-review"],[data-active-panel="refactor-journey"],[data-active-panel="professor-handoff"],[data-active-panel="anlp-presentation"]) .sourcing-panels {display:block!important;width:100%!important;min-width:0;margin:0!important;padding:0 0 30px!important}
   .project-document-panel {display:block;min-width:0;padding:0!important;background:transparent!important;border:0!important}
   .project-document-panel[hidden] {display:none!important}
   [data-project-software-review],[data-project-refactor-journey],[data-project-professor-handoff],[data-project-anlp-final-report],[data-project-anlp-presentation] {display:block;width:100%;min-width:0}
+}
+/* A single local tab list keeps the selected document, slide and questions in place. */
+.anlp-reader {
+  --anlp-room:max(440px,calc(100dvh / var(--workspace-fit,1) - var(--workspace-header-height,110px) - 90px));
+  color-scheme:light;
+  font:14px/1.45 system-ui,sans-serif;
+  color:#2b2d2f;
+}
+.anlp-reader [hidden] {display:none!important}
+.anlp-reader :focus-visible {outline:2px solid #742d3e;outline-offset:-2px}
+.anlp-bar,.anlp-bar [role="tablist"],.anlp-actions,.anlp-tools {display:flex;align-items:center;gap:20px}
+.anlp-bar {justify-content:space-between;height:42px;border-bottom:1px solid #d6d8d5;margin-bottom:12px}
+.anlp-reader button,.anlp-reader a {display:inline-flex;align-items:center;gap:6px;padding:0;background:none;border:none;border-radius:0;color:#173b57;font:600 13px/1.3 system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.anlp-bar [role="tab"] {height:42px;border-bottom:2px solid transparent}
+.anlp-bar [role="tab"][aria-selected="true"] {border-bottom-color:#742d3e;color:#742d3e}
+.anlp-bar [role="tab"] span,.anlp-tools [role="status"] {font:12px ui-monospace,monospace;color:#6d6b67}
+.anlp-reader .anlp-actions a {color:#742d3e}
+.anlp-reader .anlp-actions button {font-weight:500;color:#595854}
+.anlp-reader button:hover,.anlp-reader a:hover,.anlp-groups summary:hover {color:#742d3e;text-decoration:underline;text-underline-offset:4px}
+.anlp-reader [role="tabpanel"] {height:var(--anlp-room);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b9b7b2 transparent}
+.anlp-reader #anlp-report {padding:2px 0 12px;scrollbar-gutter:stable both-edges}
+.anlp-reader #anlp-questions {background:#fbf9f4;padding:0 28px 18px}
+.anlp-tools {position:sticky;top:0;z-index:1;background:#fbf9f4;border-bottom:1px solid #d6d8d5;height:62px}
+.anlp-tools input {background:#fff;border:1px solid #c9cac7;border-radius:3px;width:345px;padding:8px 12px;font:inherit;color:#2b2d2f}
+.anlp-tools button {margin-left:auto;color:#742d3e}
+.anlp-tools button:disabled {color:#6d6b67;cursor:default}
+.anlp-groups section {display:grid;grid-template-columns:25% 1fr;gap:30px;padding:15px 0;border-bottom:1px solid #d6d8d5}
+.anlp-groups header {padding:7px 0}
+.anlp-groups header span {display:block;font:600 11px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#742d3e}
+.anlp-groups h2 {font:600 16px/1.35 system-ui,sans-serif;letter-spacing:-.02em;color:#173b57;margin:7px 0 0}
+.anlp-groups details {scroll-margin-top:66px}
+.anlp-groups details+details {border-top:1px solid #e7e6df}
+.anlp-groups summary {display:flex;justify-content:space-between;gap:14px;cursor:pointer;color:#173b57;font:600 15px/1.45 system-ui,sans-serif;padding:10px 0;list-style:none}
+.anlp-groups summary::-webkit-details-marker {display:none}
+.anlp-groups summary::after {content:'+';font-size:18px;line-height:1.2;color:#742d3e}
+.anlp-groups details[open] summary::after {content:'−'}
+.anlp-groups details p {margin:0 30px 14px 0;font:15px/1.55 system-ui,sans-serif;color:#2b2d2f}
+@media print {
+  .anlp-bar,.anlp-tools {display:none}
+  .anlp-reader [role="tabpanel"] {height:auto;overflow:visible}
 }

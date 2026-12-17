@@ -911,7 +911,7 @@
       "blob": "c93f494e6aa0f683799ff7df8ca3323b54dac619",
       "path": "docs/architecture.md",
       "line": 718,
-      "sha256": "cd84e3023bbc519faeb178b23f37ef6d322e6f03929561d6cec87e46f5595828",
+      "sha256": "6073598034471d134ca2a27b839770f19a3d539608a1b5056cdb91ce0641488c",
       "expected_line": "Comparison presentation resolves each saved row against its recorded supplier and quotation revision, including historical packages. It never combines an earlier calculated total with newer offer fields. Shared writing controls use provider-neutral AI wording; recorded generation details retain the actual provider and model. Historical byte checks retain exact old inputs separately from current behavior tests."
     },
     {
@@ -1376,7 +1376,7 @@
       "blob": "c93f494e6aa0f683799ff7df8ca3323b54dac619",
       "path": "docs/architecture.md",
       "line": 360,
-      "sha256": "cd84e3023bbc519faeb178b23f37ef6d322e6f03929561d6cec87e46f5595828",
+      "sha256": "6073598034471d134ca2a27b839770f19a3d539608a1b5056cdb91ce0641488c",
       "expected_line": "The [Fall 2026 Final Proposal](reference/fall-2026/saqr-fall-2026-final.pdf#page=13) Annex A–1 through A–7 specifies the Production target. The CPU app, worker and SQLite own the case and execution controls. The shared Model Service targets a private Dynamo/vLLM route serving one MoVA 36B BF16 model across two same-host A100 80 GB GPUs (TP=2). [Implementation status](implementation-status.md#fall-2026-proposal-alignment--12-november-2026) records the remaining integration and acceptance work."
     },
     {
@@ -1384,7 +1384,7 @@
       "blob": "c93f494e6aa0f683799ff7df8ca3323b54dac619",
       "path": "docs/architecture.md",
       "line": 694,
-      "sha256": "cd84e3023bbc519faeb178b23f37ef6d322e6f03929561d6cec87e46f5595828",
+      "sha256": "6073598034471d134ca2a27b839770f19a3d539608a1b5056cdb91ce0641488c",
       "expected_line": "Explicit `SAQR_MODEL_ID=gpt-6-luna` and the direct OpenAI endpoint select the temporary economical candidate; explicit `gpt-6.1-sol` remains compatible. A saved key or failed request never selects another model. Root and `/v1` endpoints normalize once. The adapter reuses the accounted bounded Model Service with Chat Completions, `max_completion_tokens`, top-level `reasoning_effort`, terminal streamed usage, `store=false` and the default service tier. It adds no hosted tools, IFM sampling fields, session routing or automatic retries. Actor/source rights, exact permissions, versions and deterministic commercial controls remain binding."
     },
     {
@@ -1518,7 +1518,7 @@
       "blob": "c93f494e6aa0f683799ff7df8ca3323b54dac619",
       "path": "docs/architecture.md",
       "line": 472,
-      "sha256": "cd84e3023bbc519faeb178b23f37ef6d322e6f03929561d6cec87e46f5595828",
+      "sha256": "6073598034471d134ca2a27b839770f19a3d539608a1b5056cdb91ce0641488c",
       "expected_line": "`GoalRunner` is the sole case executor. `fixed_policy.py` selects the legacy deterministic workflow without owning a second queue or lease. Goal-first cases require an explicit coordination envelope in the existing `case_runs` state. It records actor, current configuration/policy, permitted work, scope, an absolute deadline, and independent decision/work-item ceilings. Existing `actions` rows retain decisions and admitted work. No new scheduler or background agent service is introduced."
     },
     {
@@ -1758,8 +1758,8 @@
       "blob": "fc6ba42573b10809bda827ddf43b764bb6f4a5bd",
       "reason": "The approved proposal and Assignment 2 share the Cover r3 download.",
       "path": "web/src/ai-project/project-workspace.js",
-      "line": 75,
-      "sha256": "28b1c64989f95ac3bc44d49bf0ea1d403db014508ec8b2777770d65e794d600a",
+      "line": 74,
+      "sha256": "9fdedbe503480225b28ecaba83c20f72f28ebd1cc7a3f72c67913df935621df1",
       "expected_line": "    if(section==='implementation'||section==='assignment-2')return {...proposalPdf};"
     },
     {
@@ -2256,18 +2256,18 @@
     {
       "original_line": 7,
       "blob": "fc6ba42573b10809bda827ddf43b764bb6f4a5bd",
-      "reason": "Add ANLP Presentation as a main tab before the four assignment entries.",
+      "reason": "ANLP Presentation groups submission, slides and questions. Three entries remain in Assignments.",
       "path": "web/src/ai-project/project-workspace.js",
       "line": 7,
-      "sha256": "28b1c64989f95ac3bc44d49bf0ea1d403db014508ec8b2777770d65e794d600a",
-      "expected_line": "  const railOrder = ['implementation','agents','course-map','software-review','anlp-presentation','nlp-proposal','anlp-final-report','assignment-2','assignment-3'];"
+      "sha256": "9fdedbe503480225b28ecaba83c20f72f28ebd1cc7a3f72c67913df935621df1",
+      "expected_line": "  const railOrder = ['implementation','agents','course-map','software-review','anlp-presentation','nlp-proposal','assignment-2','assignment-3'];"
     },
     {
       "original_line": 25,
       "blob": "c61889e67c46885db9963c58c5280b93cfdb766e",
       "path": "web/src/ai-project/project-document-views.js",
-      "line": 24,
-      "sha256": "daa180e02196f7eddd5a92b4495ba40da4c26fdf797431510fcb6c83d74b1c68",
+      "line": 22,
+      "sha256": "45992de0c72a8556028ec8b597535a2ec0626ff9417d95065f1c281d270d97c8",
       "expected_line": "      if(id!==active&&record.loading)record.controller.abort();"
     },
     {
@@ -2512,8 +2512,8 @@
       "original_line": 795,
       "blob": "fc6ba42573b10809bda827ddf43b764bb6f4a5bd",
       "path": "web/src/ai-project/project-workspace.js",
-      "line": 802,
-      "sha256": "28b1c64989f95ac3bc44d49bf0ea1d403db014508ec8b2777770d65e794d600a",
+      "line": 801,
+      "sha256": "9fdedbe503480225b28ecaba83c20f72f28ebd1cc7a3f72c67913df935621df1",
       "expected_line": "    const courseIntroduction=`<div data-course-introduction${active==='course-map'?'':' hidden'}><h2 class=\"project-course-title\">How I apply your course to my project</h2><p class=\"small-note\">Dated course record: 98 topics and saved choices are preserved. Component coverage was audited 24 October 2026; the earlier percentage baseline remains in History. This record does not establish current software, deployment or independent study results. Use SAQR’s Agents and Software Review for current source and limits.</p><nav class=\"project-course-switcher\" aria-label=\"Choose a course\"><a href=\"#view=projects&amp;project=course-map&amp;course=nlp\" data-course-choice=\"nlp\"><strong>Applied NLP</strong><span>${esc(facultyNames.nlp)}</span></a><a href=\"#view=projects&amp;project=course-map&amp;course=production\" data-course-choice=\"production\"><strong>AI in Production</strong><span>${esc(facultyNames.production)}</span></a></nav></div>`;"
     },
     {
@@ -2668,7 +2668,7 @@
       "blob": "f63d36e3af935dab7e2ddd9014b0f0db5d4a6fac",
       "path": "docs/runbook.md",
       "line": 94,
-      "sha256": "287b9c4806bf6f71f06f473051b079dce47fca2c5bb67584d8fe702a3184be85",
+      "sha256": "668358ae1ab6daebbc861eab759762e42010af14b20526bca24eb23045732d1d",
       "expected_line": "4. **Recover the old call through its own proof.** Execution-capacity retirement needs genuine exact-call completion evidence in the same case, proven owner exit and current recovery/case authority, rechecked with unchanged call/evidence at the final write. Monetary reconciliation separately requires exact supported billing evidence. Keep unknown tokens/charges unknown; completion is not a bill or proof of zero charge."
     },
     {
@@ -2799,6 +2799,11 @@
   "anlp_presentation_navigation": {
     "base": "2ece8b94bfd3b9d6c51c8d38bf7669953f22a24d",
     "prior_sha256": "46ddb0c1f8159d7f37951d7755d9addfc92eac098ca0c022c97faac984c5e814",
+    "date": "2026-12-17"
+  },
+  "anlp_sections_navigation": {
+    "base": "c3ea243a800375723e5bf6740eed54f26f9eb1f3",
+    "prior_sha256": "3c9ad55ad5847d2c9d434f8bebc2adb776970d8dfa460b2f8da7a6546a3e9aab",
     "date": "2026-12-17"
   }
 }

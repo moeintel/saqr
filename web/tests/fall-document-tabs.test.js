@@ -5,7 +5,7 @@ import vm from 'node:vm';
 import {createHash} from 'node:crypto';
 import {mountAnlpPresentation} from '../src/ai-project/anlp-presentation-view.js';
 import {projectEntryPath} from '../src/ai-project/navigation.js';
-import {projectDocumentHash,projectDocumentSelection} from '../src/ai-project/project-document-navigation.js';
+import {projectDocumentHash,projectDocumentSelection,normalizeAnlpHash} from '../src/ai-project/project-document-navigation.js';
 import {loadTileOrder,tileOrderKey} from '../src/ai-project/tile-order.js';
 import {mountProjectDocuments} from '../src/ai-project/project-document-views.js';
 import {validateHandoff,handoffSection,handoffLink,handoffSectionNavigation,handoffSectionTarget,mountProfessorHandoff} from '../src/ai-project/handoff-view.js';
@@ -49,16 +49,69 @@ test('ANLP Presentation rejects an altered download before reading its markup',a
   await assert.rejects(mountAnlpPresentation({}),/does not match the reviewed edition/);
 });
 
-test('the ANLP Presentation link opens slides and keeps saved tab and assignment order',()=>{
+test('ANLP opens the submission and retires only the old submission tile from saved orders',()=>{
   const route=projectDocumentHash('anlp-presentation');
   const params=new URLSearchParams(route.slice(1));
   assert.equal(params.get('project'),'anlp-presentation');
-  assert.equal(projectDocumentSelection('anlp-presentation',params),'slides');
-  const assignments=['nlp-proposal','anlp-final-report','assignment-2','assignment-3'];
+  assert.equal(projectDocumentSelection('anlp-presentation',params),'report');
+  const assignments=['nlp-proposal','assignment-2','assignment-3'];
   const defaults=['implementation','agents','course-map','software-review','anlp-presentation',...assignments];
   const saved=['agents','software-review','implementation','course-map','anlp-final-report','nlp-proposal','assignment-3','assignment-2'];
   const order=loadTileOrder(defaults,{getItem:()=>JSON.stringify(saved)},assignments);
-  assert.deepEqual(order,[...saved.slice(0,4),'anlp-presentation',...saved.slice(4)]);
+  assert.deepEqual(order,[...saved.slice(0,4),'anlp-presentation',...saved.slice(5)]);
+});
+
+test('the submitted PDF and architecture diagram are the originals inside the reviewed deck',()=>{
+  const html=read('web/src/ai-project/assets/anlp-presentation/Saqr_ANLP_Presentation.html');
+  const pdf=html.match(/<script type="application\/pdf" id="original"[^>]*>([^<]+)<\/script>/)[1];
+  assert.equal(createHash('sha256').update(Buffer.from(pdf,'base64')).digest('hex'),
+    'e2af79146e6058e196f2d3fde14f084e2f512fa3e0c30f18e1b892921582a09d');
+  assert.ok(html.includes('page 7 of 7 · System architecture diagram'));
+  const groups=[...html.matchAll(/<template>([\s\S]*?)<\/template>/g)];
+  assert.equal(groups.length,16);
+  const pairs=groups.map(([,group])=>[...group.matchAll(/<h3>[^<]+<\/h3>\s*<p>[^<]+<\/p>/g)].length);
+  assert.ok(pairs.every(n=>n>0));
+  assert.equal(pairs.reduce((a,b)=>a+b,0),39);
+});
+
+test('ANLP links open the correct section, including older report and guide links',()=>{
+  for(const section of ['report','slides','questions','guide']){
+    const hash=projectDocumentHash('anlp-presentation',section);
+    assert.equal(normalizeAnlpHash(hash),hash);
+    assert.equal(projectDocumentSelection('anlp-presentation',new URLSearchParams(hash.slice(1))),section);
+  }
+  for(const [legacy,current] of [['','report'],['report','report'],['submission','guide']]){
+    const hash=normalizeAnlpHash('#view=projects&project=anlp-final-report&section='+legacy+'&keep=1');
+    assert.equal(hash,'#view=projects&project=anlp-presentation&section='+current+'&keep=1');
+  }
+  assert.equal(normalizeAnlpHash('#view=projects&project=nlp-proposal'),'#view=projects&project=nlp-proposal');
+  assert.equal(projectDocumentSelection('anlp-presentation',new URLSearchParams('project=anlp-presentation&section=unknown')),'report');
+});
+
+test('the ANLP reader is reused across sections and keeps its selection on return',async()=>{
+  const host={ownerDocument:{createElement:()=>({setAttribute(){}})},replaceChildren(){}};
+  const calls=[],routes=[];
+  let params=new URLSearchParams('project=anlp-presentation&section=questions'),loads=0;
+  const controller=mountProjectDocuments({querySelector:()=>host},{
+    readParams:()=>params,onNavigate:hash=>routes.push(hash),
+    mountPresentation:async (el,options)=>{
+      loads++;
+      assert.equal(el,host);
+      assert.equal(options.section,'questions');
+      return {select(value){calls.push(value);},focus(){},setActive(){},destroy(){}};
+    }
+  });
+  await controller.activate('anlp-presentation');
+  params.set('section','slides');
+  await controller.activate('anlp-presentation');
+  await controller.activate('agents');
+  params=new URLSearchParams('project=agents');
+  assert.equal(controller.route('anlp-presentation'),'#view=projects&project=anlp-presentation&section=slides');
+  await controller.activate('anlp-presentation');
+  assert.equal(loads,1);
+  assert.deepEqual(calls,['questions','slides','slides']);
+  assert.deepEqual(routes,[]);
+  controller.destroy();
 });
 
 test('Fall document hashes preserve the exact topic/section and safe return destination',()=>{
@@ -93,13 +146,13 @@ test('both native peers are real labelled panels while old assignments and sourc
     assert.deepEqual([...rail.matchAll(/role="tab"[^>]*data-sourcing-tab="([^"]+)"/g)].map(match=>match[1]),['implementation','agents','course-map','software-review','anlp-presentation']);
     assert.match(html,new RegExp('id="sourcing-panel-'+section+'"[^>]*aria-labelledby="sourcing-tab-'+section+'"[^>]*(?<! hidden)>'));
     assert.match(rail,new RegExp('id="sourcing-tab-'+section+'"[^>]*aria-selected="true"'));
-    for(const id of ['nlp-proposal','anlp-final-report','assignment-2','assignment-3'])assert.match(rail,new RegExp('data-sourcing-tab="'+id+'"[^>]*data-assignment-tile'));
+    for(const id of ['nlp-proposal','assignment-2','assignment-3'])assert.match(rail,new RegExp('data-sourcing-tab="'+id+'"[^>]*data-assignment-tile'));
     assert.equal(workspace.assignmentDownload(section),null);
   }
   for(const id of ['implementation','agents','course-map','nlp-proposal','assignment-2','assignment-3','academic','production-proposal','inference-autopilot'])assert.equal(workspace.sectionId(id),id);
 });
 
-test('the main keyboard tab group wraps while ANLP Submission remains in Assignments',()=>{
+test('the main keyboard tab group wraps from ANLP Presentation to Project Proposal',()=>{
   const source=read('web/src/ai-project/project-workspace.js');
   const start=source.indexOf("    tabEvents.addEventListener('keydown',event=>{");
   const end=source.indexOf("    tabEvents.addEventListener('click'",start);
