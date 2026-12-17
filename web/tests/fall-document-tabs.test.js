@@ -35,11 +35,11 @@ test('ANLP Presentation preserves the complete reviewed standalone edition',()=>
   const bytes=readFileSync(new URL('web/src/ai-project/assets/anlp-presentation/Saqr_ANLP_Presentation.html',root));
   const html=bytes.toString('utf8');
   const hash=createHash('sha256').update(bytes).digest('hex');
-  assert.equal(hash,'b2e587689c480b864f8fba18b180f37df4f203e8d2079e180a75f4df74a2cdf2');
+  assert.equal(hash,'ccaaad5e42fa0f0db6c108102ca58c7e00e22e6654795c8f14a287026b6b578b');
   assert.ok(read('web/src/ai-project/anlp-presentation-view.js').includes(hash));
   assert.equal(html.match(/<article class="slide/g).length,16);
   assert.equal(html.match(/<summary>Questions /g).length,16);
-  assert.equal(html.match(/<h3>/g).length,39);
+  assert.equal(html.match(/<h3>/g).length,60);
   assert.equal(html.match(/<figure aria-label="Final report, page /g).length,7);
   assert.deepEqual([...html.matchAll(/data-demo="(\w+)"/g)].map(m=>m[1]),['mover','fee']);
 });
@@ -71,7 +71,14 @@ test('the submitted PDF and architecture diagram are the originals inside the re
   assert.equal(groups.length,16);
   const pairs=groups.map(([,group])=>[...group.matchAll(/<h3>[^<]+<\/h3>\s*<p>[^<]+<\/p>/g)].length);
   assert.ok(pairs.every(n=>n>0));
-  assert.equal(pairs.reduce((a,b)=>a+b,0),39);
+  assert.equal(pairs.reduce((a,b)=>a+b,0),60);
+  const counts=groups.map(([,group])=>Number(group.match(/<summary>Questions <span>(\d+)<\/span>/)[1]));
+  assert.deepEqual(counts,pairs);
+  assert.ok(html.includes('I tested two sets of rules. One matched phrases.'));
+  assert.ok(!html.toLowerCase().includes('both readers'));
+  const questions=[...html.matchAll(/<h3>([^<]+)<\/h3>/g)].map(m=>m[1]);
+  assert.equal(new Set(questions).size,60);
+  assert.deepEqual(questions.slice(0,3),['What is the value of Saqr to a buyer?', 'How accurate is Saqr?', 'Where exactly is the NLP in this project?']);
 });
 
 test('ANLP links open the correct section, including older report and guide links',()=>{
