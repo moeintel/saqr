@@ -257,6 +257,26 @@ body:not(.rehearse) .recap p{font-size:2.14cqw}
 .nlp-paths th span{display:block;margin-bottom:.38cqw;color:var(--red);font:600 1.08cqw/1.22 var(--mono);letter-spacing:.055em;text-transform:uppercase}
 .nlp-paths tbody tr:first-child td{color:var(--ink);font-size:1.82cqw}
 .nlp-paths tbody tr:last-child>*{border-bottom:none}
+/* Slide 3 keeps the source, NLP method and buyer check above two compact agent workflows. */
+#frame .nlp-detail .nlp-paths{font-size:1.55cqw;line-height:1.23}
+#frame .nlp-detail .nlp-paths thead th{font-size:1.87cqw}
+#frame .nlp-detail .nlp-paths tbody th{font-size:1.5cqw}
+#frame .nlp-detail .nlp-paths tr:first-child td{font-size:1.67cqw}
+.nlp-detail .nlp-paths :is(th,td){padding-block:.44cqw}
+.nlp-detail .nlp-paths th span{margin-bottom:.16cqw}
+.nlp-detail .nlp-paths thead td,.nlp-detail .nlp-paths tbody th{width:12.5cqw}
+.nlp-detail .nlp-paths .agent-maps td{padding-block:.82cqw .1cqw}
+.mini-path{display:grid;gap:1.02cqw;list-style:none;padding:0;margin:0;color:var(--ink);font-size:1.38cqw;line-height:1.12;font-weight:590;letter-spacing:-.01em;text-align:center}
+.mini-path li{display:flex;align-items:center;justify-content:center;position:relative;height:2.45cqw;border-radius:.24cqw}
+.mini-path li:first-child{background:#f8f5ed;box-shadow:inset 0 0 0 1px #c7b99e}
+.mini-path li+li::before,.mini-path li+li::after{content:"";position:absolute;left:50%;top:-.94cqw}
+.mini-path li+li::before{width:1px;height:.72cqw;background:#94948f}
+.mini-path li+li::after{width:.48cqw;height:.48cqw;border:solid var(--dim);border-width:0 .12cqw .12cqw 0;transform:translateX(-50%) rotate(45deg)}
+.mini-path li:nth-child(2){gap:.58cqw}
+.mini-path span{display:grid;place-items:center;height:100%;flex:1;background:#eef2f5;border-radius:.24cqw}
+.mini-path span+span{background:#f4edef}
+.mini-path li:last-child{box-shadow:inset 0 0 0 1px var(--ink);background:#eef1f2;font-weight:650}
+.mini-path .missing-date{color:var(--red)}
 </style>
 </head><body>
 <header><div class="bar">
@@ -569,7 +589,21 @@ from the diagnostic.
 <div class="exhibit">
 <table class="nlp-paths" aria-label="Two language tasks for the same chair order">
 <thead><tr><td></td><th scope="col"><span>Supplier Intelligence</span>Find relevant suppliers</th><th scope="col"><span>Commercial Intelligence</span>Read the offer</th></tr></thead>
-<tbody><tr><th scope="row"><span>01</span>Source</th><td>“We supply <mark>office seating</mark>.”</td><td>“Ten-day delivery for <mark>500 or more</mark> chairs.”</td></tr><tr><th scope="row"><span>02</span>NLP method</th><td><b>Retrieval</b> uses BM25 for word matches. Optional semantic search can link “chairs” to “seating”.</td><td><b>Extraction</b> links terms to the offer. In AI mode, the model selects text and code copies the figures.</td></tr><tr><th scope="row"><span>03</span>Buyer check</th><td>Research found a possible supplier. Qualification still needs proof of delivery for 200 chairs.</td><td>The promise applies to 500 or more. For 200 chairs, delivery remains <b>unknown</b>.</td></tr></tbody></table>
+<tbody><tr><th scope="row"><span>01</span>Source</th><td>“We supply <mark>office seating</mark>.”</td><td>“Ten-day delivery for <mark>500 or more</mark> chairs.”</td></tr><tr><th scope="row"><span>02</span>NLP method</th><td><b>Retrieval</b> uses BM25 for word matches. Optional semantic search can link “chairs” to “seating”.</td><td><b>Extraction</b> links terms to the offer. In AI mode, the model selects text and code copies the figures.</td></tr><tr><th scope="row"><span>03</span>Buyer check</th><td>Research found a possible supplier. Qualification still needs proof of delivery for 200 chairs.</td><td>The promise applies to 500 or more. For 200 chairs, delivery remains <b>unknown</b>.</td></tr>
+<tr class="agent-maps">
+<th scope="row"><span>04</span>Agent workflow</th>
+<td><ol class="mini-path" aria-label="Supplier Intelligence research">
+<li>1. Check requirements and access</li>
+<li><span>2A. Match words</span><span>2B. Match meaning</span></li>
+<li>3. Review evidence and shortlist suppliers</li>
+</ol></td>
+<td><ol class="mini-path" aria-label="Commercial Intelligence offer review">
+<li>1. Link the ten-day promise to its source</li>
+<li>2. Check the 500-chair delivery condition</li>
+<li class="missing-date">3. Flag the missing date for 200 chairs</li>
+</ol></td>
+</tr>
+</tbody></table>
 </div>
 <p class="line">The buyer can now ask, “Can you deliver 200 chairs in ten days?”</p>
 <template><div class="cue"><span>Where language processing fits</span></div>

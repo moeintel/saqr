@@ -35,7 +35,7 @@ test('ANLP Presentation preserves the complete reviewed standalone edition',()=>
   const bytes=readFileSync(new URL('web/src/ai-project/assets/anlp-presentation/Saqr_ANLP_Presentation.html',root));
   const html=bytes.toString('utf8');
   const hash=createHash('sha256').update(bytes).digest('hex');
-  assert.equal(hash,'2d4682aff7b3b2f6a4027e1c1badb3e8d794edd64067f4ecce361b0e86e9abbd');
+  assert.equal(hash,'a2b926c78c84d33c832a57e9f72adf1bf4fa5cfb673219d2d8442b8495ebf643');
   assert.ok(read('web/src/ai-project/anlp-presentation-view.js').includes(hash));
   assert.equal(html.match(/<article class="slide/g).length,11);
   assert.equal(html.match(/<summary>Questions /g).length,11);
@@ -81,6 +81,11 @@ test('the submitted PDF and architecture diagram are the originals inside the re
     assert.ok(studies[1].includes(role));
   }
   for (const term of ['Retrieval','Extraction','500 or more','unknown']) assert.ok(studies[2].includes(term));
+  const [comparison,workflows]=studies[2].split('<tr class="agent-maps">');
+  assert.match(comparison,/Source[\s\S]*NLP method[\s\S]*Buyer check/);
+  assert.equal(workflows.match(/class="mini-path"/g).length,2);
+  assert.match(workflows,/Match words[\s\S]*Match meaning[\s\S]*Review evidence and shortlist suppliers/);
+  assert.match(workflows,/ten-day promise[\s\S]*500-chair delivery condition[\s\S]*missing date for 200 chairs/);
   for (const term of ['BM25','Hybrid search','Reranking','shared words','meaning','together']) assert.ok(studies[3].includes(term));
   assert.ok(studies[5].includes('Direct rules') && studies[5].includes('Stricter rules'));
   assert.deepEqual(studies.slice(3,7).map(s=>s.match(/<div class="phase">([^<]+)/)[1].trim()),[
