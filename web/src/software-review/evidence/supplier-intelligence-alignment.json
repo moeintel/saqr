@@ -911,7 +911,7 @@
       "blob": "c93f494e6aa0f683799ff7df8ca3323b54dac619",
       "path": "docs/architecture.md",
       "line": 718,
-      "sha256": "30e2db9d8fadca9925951946a0fe89905eebd19440bbba216b5d30f01f9e4b5f",
+      "sha256": "49b150cc2c7ce8f6e3ccb9774d34f68b5a5814189e15a3664a7dbb1eb8a0f02f",
       "expected_line": "Comparison presentation resolves each saved row against its recorded supplier and quotation revision, including historical packages. It never combines an earlier calculated total with newer offer fields. Shared writing controls use provider-neutral AI wording; recorded generation details retain the actual provider and model. Historical byte checks retain exact old inputs separately from current behavior tests."
     },
     {
@@ -1376,7 +1376,7 @@
       "blob": "c93f494e6aa0f683799ff7df8ca3323b54dac619",
       "path": "docs/architecture.md",
       "line": 360,
-      "sha256": "30e2db9d8fadca9925951946a0fe89905eebd19440bbba216b5d30f01f9e4b5f",
+      "sha256": "49b150cc2c7ce8f6e3ccb9774d34f68b5a5814189e15a3664a7dbb1eb8a0f02f",
       "expected_line": "The [Fall 2026 Final Proposal](reference/fall-2026/saqr-fall-2026-final.pdf#page=13) Annex A–1 through A–7 specifies the Production target. The CPU app, worker and SQLite own the case and execution controls. The shared Model Service targets a private Dynamo/vLLM route serving one MoVA 36B BF16 model across two same-host A100 80 GB GPUs (TP=2). [Implementation status](implementation-status.md#fall-2026-proposal-alignment--12-november-2026) records the remaining integration and acceptance work."
     },
     {
@@ -1384,7 +1384,7 @@
       "blob": "c93f494e6aa0f683799ff7df8ca3323b54dac619",
       "path": "docs/architecture.md",
       "line": 694,
-      "sha256": "30e2db9d8fadca9925951946a0fe89905eebd19440bbba216b5d30f01f9e4b5f",
+      "sha256": "49b150cc2c7ce8f6e3ccb9774d34f68b5a5814189e15a3664a7dbb1eb8a0f02f",
       "expected_line": "Explicit `SAQR_MODEL_ID=gpt-6-luna` and the direct OpenAI endpoint select the temporary economical candidate; explicit `gpt-6.1-sol` remains compatible. A saved key or failed request never selects another model. Root and `/v1` endpoints normalize once. The adapter reuses the accounted bounded Model Service with Chat Completions, `max_completion_tokens`, top-level `reasoning_effort`, terminal streamed usage, `store=false` and the default service tier. It adds no hosted tools, IFM sampling fields, session routing or automatic retries. Actor/source rights, exact permissions, versions and deterministic commercial controls remain binding."
     },
     {
@@ -1518,7 +1518,7 @@
       "blob": "c93f494e6aa0f683799ff7df8ca3323b54dac619",
       "path": "docs/architecture.md",
       "line": 472,
-      "sha256": "30e2db9d8fadca9925951946a0fe89905eebd19440bbba216b5d30f01f9e4b5f",
+      "sha256": "49b150cc2c7ce8f6e3ccb9774d34f68b5a5814189e15a3664a7dbb1eb8a0f02f",
       "expected_line": "`GoalRunner` is the sole case executor. `fixed_policy.py` selects the legacy deterministic workflow without owning a second queue or lease. Goal-first cases require an explicit coordination envelope in the existing `case_runs` state. It records actor, current configuration/policy, permitted work, scope, an absolute deadline, and independent decision/work-item ceilings. Existing `actions` rows retain decisions and admitted work. No new scheduler or background agent service is introduced."
     },
     {
@@ -2814,6 +2814,11 @@
   "anlp_ten_slides_followup": {
     "base": "34cf002719ceec6364fc8bf03e6c55b44299b8a8",
     "prior_sha256": "604e7ca8fc7d2ee001d37626d07d681a5d1de45d5ba6a0fd4e937e48d7ce911a",
+    "date": "2026-12-17"
+  },
+  "anlp_agents_opening_followup": {
+    "base": "341f81f7ca9c247c611e091bfdf0542a3974de4b",
+    "prior_sha256": "3e4933552c78ded32c3c9e04426de8e4ba600ab85ddbefcb1433f3b3a261c661",
     "date": "2026-12-17"
   }
 }
