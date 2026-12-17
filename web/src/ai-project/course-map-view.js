@@ -1,5 +1,5 @@
-/* The original course document lives inside the project, with isolated styles.
- * Its content, column layout and resource files remain the published originals. */
+import {courseEvidence, courseSources} from './course-map-evidence.js';
+
 export function courseMapAssetUrl(value,origin) {
   const url=new URL(value,origin+'/course-map.html');
   if(url.origin!==origin||!['http:','https:'].includes(url.protocol))throw new Error('The course map requested an unsupported local asset.');
@@ -16,6 +16,118 @@ export function courseTopicNavigation(ids,current) {
   const index=ids.indexOf(current);
   return index<0?null:{index,previous:ids[index-1]??null,next:ids[index+1]??null};
 }
+// Keep the published assessment intact. Swap only the reading copy and its
+// evidence caption, so resizing, topic links and the original scores survive.
+const reviewLabels = {
+  app: ['In Saqr today', 'local', 'My next step'],
+  class: ['In Saqr today', 'class', 'My next class test'],
+  later: ['In Saqr today', 'later', 'Before I use it'],
+  plan: ['In Saqr today', 'planned', 'My next step'],
+};
+const experimentTopics = new Set(['N02.01','N02.02','N02.04','N02.05','N05.03','N07.01',
+  'N07.02','N07.03','N07.05','N12.01','N12.02','N14.01','03.05']);
+
+export function courseApplicationSections(id) {
+  const copy = courseEvidence[id];
+  const [position, , nextStep] = reviewLabels[copy.kind];
+  const evidence = experimentTopics.has(id) ? 'What the experiment showed' :
+    copy.kind === 'class' || copy.kind === 'later' ? 'What I know so far' : 'What I checked';
+  const boundary = copy.keepRule;
+  return [
+    {title: position, lines: [['now', copy.now]]},
+    {title: evidence, lines: [
+      ['gap', copy.checked],
+      ['gain', copy.learned, 'What I learned'],
+      ['cost', copy.gap, 'Still to prove'],
+    ]},
+    {title: nextStep, lines: [
+      ['action', copy.action],
+      ['done', copy.done, 'Done when'],
+    ]},
+    {title: 'What I left out', lines: [
+      ['leave', copy.leave],
+      ['why', copy.why, 'Why'],
+      ['revisit', copy.revisit, boundary ? 'Rule to keep' : 'When to reconsider'],
+    ]},
+  ];
+}
+
+function updateReading(row, note, copy) {
+  const id = row.dataset.concept;
+  const make = (tag, text, className) => {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  };
+  row.dataset.buildStatus = reviewLabels[copy.kind][1];
+  if (copy.kind === 'app') row.dataset.choice = 'use';
+  const questions = make('ul', '', 'course-points');
+  copy.questions.forEach((question, i) => {
+    const nlp = row.dataset.course === 'nlp' && i === 0;
+    const item = make('li', '', 'course-point professor-row-' + (nlp ? 'artem' : 'manzoor'));
+    item.append(make('strong', nlp ? 'Applied NLP' : 'AI in Production',
+      'scan-term professor-' + (nlp ? 'artem' : 'manzoor')), ' · ' + question);
+    questions.append(item);
+  });
+  row.querySelector('[data-field="connection"]').replaceChildren(questions);
+  const plan = row.querySelector('.topic-experience');
+  plan.classList.add('course-steps');
+  const sections = courseApplicationSections(id).map(({title, lines}, index) => {
+    const section = document.createElement('section');
+    const heading = make('h4', title);
+    if (index === 2) heading.dataset.field = 'choice';
+    section.append(heading);
+    for (const [field, text, label] of lines) {
+      const paragraph = document.createElement('p');
+      if (label) paragraph.append(make('strong', label), ' ');
+      const value = make('span', text);
+      value.dataset.field = field;
+      paragraph.append(value);
+      section.append(paragraph);
+    }
+    return section;
+  });
+  plan.replaceChildren(...sections);
+
+  const source = courseSources[copy.source];
+  const evidence = note.querySelector('.build-evidence');
+  const link = make('a', source.title);
+  link.href = source.href;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  const citation = make('p', '', 'course-evidence-source');
+  citation.append(link, ' · ' + source.context);
+  evidence.querySelector('h4').textContent = 'Original references · 24 October 2026';
+  evidence.prepend(make('h4','Evidence review · 17 December 2026'), citation);
+}
+
+function prepareEditions(rows, notes) {
+  const byId = new Map(notes.map(note => [note.dataset.noteFor, note]));
+  validateCourseMapRows(Object.keys(courseEvidence), rows.map(row => row.dataset.concept));
+  const editions = rows.map(row => {
+    const id = row.dataset.concept;
+    const note = byId.get(id);
+    if (!note) throw new Error('Missing course evidence for '+id);
+    const reviewed = row.cloneNode(true);
+    const updatedNote = note.cloneNode(true);
+    updateReading(reviewed, updatedNote, courseEvidence[id]);
+    const changes = ['.course-focus', '.topic-experience'].map(key =>
+      [row.querySelector(key), reviewed.querySelector(key)]);
+    changes.push([note.querySelector('.build-evidence'), updatedNote.querySelector('.build-evidence')]);
+    const original = {buildStatus:row.dataset.buildStatus, choice:row.dataset.choice};
+    const current = {buildStatus:reviewed.dataset.buildStatus, choice:reviewed.dataset.choice};
+    return useReview => {
+      Object.assign(row.dataset, useReview ? current : original);
+      for (const [before,after] of changes) {
+        if (useReview) before.replaceWith(after);
+        else after.replaceWith(before);
+      }
+    };
+  });
+  return useReview => editions.forEach(change => change(useReview));
+}
+
 export async function mountOriginalCourseMap(host,source,expectedIds,sourceCss) {
   const original=new DOMParser().parseFromString(source,'text/html');
   validateCourseMapRows(expectedIds,[...original.querySelectorAll('.topic-row[data-concept]')].map(row=>row.dataset.concept));
@@ -32,7 +144,7 @@ export async function mountOriginalCourseMap(host,source,expectedIds,sourceCss) 
 #course-map :is(thead th,.cell-lead,.week-topic){font-size:var(--cell-heading-size)}
 #course-map :is(.status-prefix,.label-gap,.decision-title,.band-heading,.omission-heading,.cell-label,.label-done,.tradeoff-pro,.tradeoff-con){font-size:var(--subheading-size)}
 #course-map .excluded-concept{font-size:var(--body-size)}
-/* Align the evidence, action and scope decision to the same two reading columns. */
+/* Keep the original assessment in one reading column at every width. */
 #course-map .topic-experience{grid-template-columns:minmax(0,1fr)}
 #course-map .topic-experience>section,
 #course-map .addition-decision :is(.tradeoff-notes,.pros-cons,.plan-completion,[data-field="done"],[data-field="done"]>.sub-bullets){
@@ -58,11 +170,20 @@ export async function mountOriginalCourseMap(host,source,expectedIds,sourceCss) 
 #course-map .omission-decision>.cell-notes{min-width:0;margin:0;padding:0;border:0}
 #course-map .omission-decision .band-heading{color:var(--navy)}
 #course-map .omission-decision [data-field="why"] li{display:inline}
-@container saqr-application (min-width:380px){
-  #course-map .topic-experience{grid-template-columns:repeat(2,minmax(0,1fr))}
-  #course-map .addition-decision .pros-cons>li+li,#course-map .omission-decision>.plan-boundary{padding-left:8px;border-left:1px solid #e3e1d9}
-  #course-map .plan-completion .sub-bullets:has(>li:nth-child(2):last-child)>li{grid-column:auto}
-}
+/* The dated review reads top to bottom, even after resizing the table. */
+#course-map .course-steps{display:block;counter-reset:step;font-size:var(--body-size);line-height:1.44;overflow-wrap:anywhere}
+#course-map .course-steps>section{display:block;counter-increment:step;position:relative;padding:0 0 0 9px;margin:0}
+#course-map .course-steps>section::before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:var(--action)}
+#course-map .course-steps>section+section::before{top:8px}
+#course-map .course-steps>section:first-child::before{background:var(--works)}
+#course-map .course-steps>section:nth-child(2)::before{background:var(--pending)}
+#course-map .course-steps>section:nth-child(3)::before{background:var(--class)}
+#course-map .course-steps>section+section{margin-top:9px;padding-top:8px;border-top:1px solid var(--rule)}
+#course-map .course-steps h4{display:flex;align-items:baseline;gap:7px;font-size:var(--cell-heading-size);line-height:1.3;font-weight:700;color:var(--navy);margin:0 0 4px}
+#course-map .course-steps h4::before{content:counter(step,decimal-leading-zero);font:600 .85em/1 ui-monospace,monospace;color:var(--burgundy)}
+#course-map .course-steps p{margin:0;font:inherit;color:inherit}
+#course-map .course-steps p+p{margin-top:4px}
+#course-map .course-steps strong{margin-right:3px;font-weight:650;color:var(--navy)}
 #course-map .week-label>a>span{font-size:var(--subheading-size)}
 #course-map .week-label>a>strong{font-size:calc(var(--cell-heading-size) * 2)}
 #course-map .concept-heading>.topic-icon{margin:6px 0 0}
@@ -81,6 +202,11 @@ export async function mountOriginalCourseMap(host,source,expectedIds,sourceCss) 
 .course-topic-navigation button:hover:not(:disabled){background:var(--cream)}
 .course-topic-navigation button:disabled{color:var(--muted);opacity:.35;cursor:default}.course-topic-navigation :is(button,select):focus-visible{outline:2px solid var(--burgundy);outline-offset:2px}.course-topic-position{min-width:58px;text-align:center;font:10px/1.4 SFMono-Regular,Menlo,monospace;white-space:nowrap}
 @media(min-width:961px){#course-map table{min-width:min(800px,100%)}}
+.course-topic-navigation select.course-edition{flex:0 0 auto;width:auto}
+#course-surface[data-edition="review"] .coverage-badge::before{content:"24 Oct";font:500 9px/1.15 ui-monospace,monospace;margin-right:4px;color:var(--muted)}
+#course-surface[data-edition="review"] .concept-footer{flex-wrap:wrap}
+#course-surface[data-edition="review"] .course-evidence-source{margin:3px 0 10px}
+#course-surface[data-edition="review"] .course-evidence-source a{font-weight:650}
 @media(max-width:600px){.course-topic-navigation{flex-wrap:wrap}.course-topic-navigation select{flex-basis:70%}}`;
   const surface=document.createElement('div');surface.id='course-surface';
   surface.append(...[...original.body.childNodes].map(node=>document.importNode(node,true)));
@@ -106,13 +232,38 @@ export async function mountOriginalCourseMap(host,source,expectedIds,sourceCss) 
   const table=root.querySelector('#course-map table'),records=root.querySelector('#current-records');
   const example=document.createElement('p');
   example.className='course-map-records-example';
-  example.textContent='A company can sell chairs and still have no confirmed delivery date for 200. Measure how well search finds companies separately from how well the system checks each requirement.';
   table.before(example);
   records.prepend(header);table.after(root.querySelector('.course-map-records'),records);
   const courseChoices=[...host.closest('[data-sourcing-workspace]').querySelectorAll('[data-course-choice]')];
   const navigator=document.createElement('div');navigator.className='course-topic-navigation';navigator.setAttribute('role','group');navigator.setAttribute('aria-label','Topic number navigation');
   navigator.innerHTML='<label for="course-topic-number">Topic</label><select id="course-topic-number"></select><div class="course-topic-controls"><button type="button" data-topic-direction="previous"><span aria-hidden="true">←</span></button><span class="course-topic-position" aria-label="Position in the selected course"></span><button type="button" data-topic-direction="next"><span aria-hidden="true">→</span></button></div>';
   const selector=navigator.querySelector('select'),previous=navigator.querySelector('[data-topic-direction="previous"]'),next=navigator.querySelector('[data-topic-direction="next"]'),position=navigator.querySelector('.course-topic-position');
+  const edition = document.createElement('select');
+  edition.className = 'course-edition';
+  edition.setAttribute('aria-label','Course map edition');
+  edition.add(new Option('17 Dec · Evidence','review'));
+  edition.add(new Option('24 Oct · Assessment','october'));
+  navigator.append(edition);
+  const displayEdition = prepareEditions(rows, notes);
+  function applyEdition() {
+    const isReview = edition.value === 'review';
+    surface.dataset.edition = edition.value;
+    displayEdition(isReview);
+    example.textContent = isReview
+      ? '17 December 2026 · Research finds a chair supplier. Qualification checks the same evidence for delivery of 200 chairs on time. Percentages show the 24 October assessment.'
+      : '24 October 2026 · Original topic assessment. Each percentage counts four components. Later work appears in the December review.';
+  }
+  applyEdition();
+  edition.addEventListener('change', () => {
+    const row = rows.find(item => item.dataset.concept === currentTopic);
+    const visibleNote = notes.find(item => !item.hidden && item.getBoundingClientRect().bottom > head.getBoundingClientRect().bottom);
+    const target = visibleNote && visibleNote.getBoundingClientRect().top < head.getBoundingClientRect().bottom + 32 ? visibleNote : row;
+    const top = target.getBoundingClientRect().top;
+    applyEdition();
+    measure();
+    window.scrollBy(0, target.getBoundingClientRect().top - top);
+    schedule();
+  });
   nav.replaceChildren(navigator);nav.setAttribute('aria-label','Course topic navigation');
   let activeCourse='',activeIds=[],currentTopic=ids[0],scheduled=0,columnsMounted=false;
   function selectCourse(course){
