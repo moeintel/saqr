@@ -1,5 +1,5 @@
 // Document selections stay in the Fall hash. Legacy root review URLs remain valid.
-const documents=Object.freeze({'anlp-presentation':{key:'section',fallback:'report'},'software-review':{key:'topic',fallback:'overview'},'professor-handoff':{key:'section',fallback:'status'},'refactor-journey':{key:'section',fallback:'journey'}});
+const documents=Object.freeze({'code-map':{key:'section',fallback:'workflow'},'anlp-presentation':{key:'section',fallback:'report'},'software-review':{key:'topic',fallback:'overview'},'professor-handoff':{key:'section',fallback:'status'},'refactor-journey':{key:'section',fallback:'journey'}});
 export function projectDocumentHash(project, value='') {
   if(project==='anlp-final-report')return projectDocumentHash('anlp-presentation',value==='submission'?'guide':'report');
   if(project==='professor-handoff')return projectDocumentHash('software-review',handoffTopic(value||'install'));
@@ -20,6 +20,7 @@ export function projectDocumentSelection(project,params) {
   if(project==='software-review'&&params.get('project')==='refactor-journey')return journeyTopic(params.get('section')||'journey');
   const {key,fallback}=documents[project]||{key:'section',fallback:'status'};
   if(params.get('project')!==project)return fallback;
+  if(project==='code-map')return params.get(key)==='map-reference'?'map-reference':fallback;
   return params.get(key)||fallback;
 }
 

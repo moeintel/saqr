@@ -51,7 +51,8 @@
     "professor-handoff": "Exact selected master projection, 14 Done / 8 Remaining; no open item is closed.",
     "assignments": "Assignments retains ANLP Proposal and AIP #2 and #3. Existing submission and guide links open within ANLP Presentation.",
     "anlp": "ANLP Presentation contains ANLP Submission, Presentation and Questions. The submitted report and subsequent experiments keep their original scope.",
-    "production": "The published 10 December report, CI receipts, previous failures, architecture, PDFs and ZIP remain exact."
+    "production": "The published 10 December report, CI receipts, previous failures, architecture, PDFs and ZIP remain exact.",
+    "code-map": "Workflow and Map Reference share a dated index. The role guide and buyer controls are unchanged."
   },
   "semantic_decisions": [
     "Distinguish proposed capability, implemented code, ordinary local availability and independent quality.",
@@ -73,11 +74,11 @@
     "backend/src/saqr/integrations/search/supplier_catalogue.py": "91b47f588755bc36d7158cc35012be4e68124439a1fd040248b4e0789e65662a",
     "backend/src/saqr/storage/supplier_index.py": "8bd30caff76d9c395976a88afffd567cbaff84c38161b9e2857e9e05304b3f49",
     "backend/src/saqr/integrations/search/directory_reader.py": "97c05f9f4a27ff99937fec8408daa438f2ea6451e3ec8ca4802a656d068fb9e0",
-    "backend/src/saqr/integrations/documents/parser.py": "6a3f3e056466ab9bd190d69d0ce4dcaeabd996a4cef77834913dc5d8a66a59df",
+    "backend/src/saqr/integrations/documents/parser.py": "e3b5dfdb21a4a4e15a7858e219fa762f978f106177d459af857b5f5067ed3589",
     "backend/pyproject.toml": "ce9d096dca8b18a81fde6f99a90e8e93f238f382de13a69d52d1f0da5de110c1",
-    "docs/implementation-status.md": "b4c8cea58b6796c0e33ac7e6d05b04f703625a594639da861369f4bef69dba8e",
+    "docs/implementation-status.md": "b31c1b948d2b1b8581409d305f9240c5220ead5d6ad1446520bfba230ef9a57a",
     "backend/src/saqr/integrations/documents/ocr.py": "99b3537fb06dcfffe2dd476b2a232b2d46d28e0213ccae00d02a8663179688c9",
-    "backend/src/saqr/storage/repository.py": "20deb0a1ff4070550870228e0789e7dfbe6a8b5abde76ea87a6541efed1b4040",
+    "backend/src/saqr/storage/repository.py": "262e8631e69fa57c9eda785538fdf95412f1bb875b266a9877f974f72bc482b1",
     "backend/src/saqr/contracts/retrieval.py": "1847c348b510c4bc8a11a98721a4cf2d424ec1f4e1f6ada9c02eac6cf9fffcad",
     "backend/src/saqr/model_service/embeddings.py": "d405f96e27263966dfbf59de9c010c8a05bd79491d9108560f978b08da41ad7f",
     "backend/src/saqr/workflows/research_retrieval.py": "f07fc65605e599739916d0cbba56afa93756ba8ac4a25464249de993c5ce0efe",
@@ -106,14 +107,14 @@
     "backend/src/saqr/language/engagement.py": "b2e2e6b047fd52b978c75bb2753a82b6915a3d10d2bb556f3e1cafbbdd5a5d5e",
     "backend/src/saqr/controls/mandate.py": "147e7a7d54980dc8774b54a205e889724a46c6b0c6bade42c246dd9f207b5f8a",
     "backend/src/saqr/workflows/outbox.py": "fe57f38dc941ca428f5701313c04281f1da59edb4c4c4d59a5014639c2c1207c",
-    "backend/src/saqr/language/extraction/commercial.py": "08a80a1c0814b04a9f005615285cf7ec5211e619f9e2c92894d2481dba1085ca",
-    "backend/src/saqr/contracts/commercial.py": "f0c5066f5483031b17e703a3f83560a0377a6bf00a942f976d30774ef8e05124",
-    "backend/src/saqr/language/extraction/price_tables.py": "920f6a5c2423ee6ced35f1f808e7b294753d647eb0c6df5af52796721840d4d9",
+    "backend/src/saqr/language/extraction/commercial.py": "6fa50c2a94a19c916b453b99e69f58f23c415eb126cf975ea4093060eb706d66",
+    "backend/src/saqr/contracts/commercial.py": "22997dea865ccbf4923ce48ec57104a016ae95587227b32c2d37a595f4156442",
+    "backend/src/saqr/language/extraction/price_tables.py": "75840dab4a9701a9c201babd4a63d90cbdef0121720f9341d7fb69fcf11e7b15",
     "backend/src/saqr/agents/commercial_comparison.py": "acbbedfc077dc32a3ded17de1a985d954e524a388bdd3ae712069fb9313b14d6",
-    "docs/architecture.md": "49b150cc2c7ce8f6e3ccb9774d34f68b5a5814189e15a3664a7dbb1eb8a0f02f",
-    "web/src/agents/workspace.js": "40cde9f3fdcdfeab703babc926abb13282781bbdbfee951f33c49eed48beda68",
-    "backend/src/saqr/agents/commercial_analysis.py": "93f061813bdfb9817ec84609d13a994b18697b703561ca5cc2a8b9c691a1db59",
-    "backend/src/saqr/agents/commercial_ranking.py": "b12f93a0fd54c360e5702f5bba5e2d8c6fdc5b04ee99accd1c84db89c48ee37b",
+    "docs/architecture.md": "2bd91b565ac1b6b0a7c27052c3f13f7ce3223b8bf3a5bb89476cfccc2d1a05e7",
+    "web/src/agents/workspace.js": "ea5e9674b8d0d5b6cf39598a27025d7e3a5d1a0d67fecbf181b1a45361d53076",
+    "backend/src/saqr/agents/commercial_analysis.py": "d6fcc6a4f9f11ebca79121d4d5208de308277682fb4c6c6f73fcba635dcc2e44",
+    "backend/src/saqr/agents/commercial_ranking.py": "3a1a4e20f3d42ba05bb89790e2d41bfb132a9dba047d52218960722487e37a03",
     "docs/history/reviews/2026-12-01-offer-understanding/VERIFICATION.json": "f84df6e6443b23c37d15f619a5c490f7eb7010da4ca754253bc0a230b9a72ce7",
     "backend/src/saqr/handoff.py": "d953191171e1c20fb5def8e022a88f66d527b7e145466560edad7149621a8c04",
     "scripts/build_handoff.py": "c7194d35decfdb60f256aaf75ed45ffb2ff239f3f9d93484818ca3aaca51d9e2",
@@ -136,10 +137,10 @@
     "backend/src/saqr/model_service/service.py": "09a661b3514e5d5aacaf70b2d6599a39f0990c4d992e98aae95ee6f074051589",
     "README.md": "f236fc50c322b0a09f1da62167b8c08b963e309669fd70d8ea42ffd1e7bf4dd9",
     "docs/REPOSITORY_AUTHORITY.md": "6a198e8e49d2b362f21967d1a4be11f9f6e5be388c5a05463cd2fae3b64e71c4",
-    "docs/runbook.md": "a981e193a140232a2cd8e41652ffda8d15015425cb8e17b819073b8e9baa6fb5",
+    "docs/runbook.md": "d9e3177377efb30c5d05a612aae90eef247b348423cc9af61a76751e9095caa0",
     "backend/src/saqr/contracts/agent_roles.json": "099d60db7abd3a24c00dd24f82a9d98cc69fbe51727d23a77a76827ff1f6c2ac",
     "backend/src/saqr/model_service/local_workspace.py": "d93455fe8ba7b03f400b809027cd8d9b9b0208765ef5a1c0cc568482f2efa3e8",
-    "backend/src/saqr/controls/local_workspace.py": "3a68124b19ee6ef6a5b7f1974947c4a889b0c605e1a41f40aed69dd85d9dcbf1",
+    "backend/src/saqr/controls/local_workspace.py": "644e7799074b0edec838734dde58b433838bf9abb382ae5062c79763a7f3fde0",
     "backend/src/saqr/workflows/lead_decision.py": "bb3ed6a1b848195d32e9b5a3c5504e9620e49f0787b7803c34eac39f7e3280cc",
     "backend/src/saqr/workflows/coordination_acc.py": "76f11c8158b4a97c8728c2b3ed1e26485084ed4e507925f4a80ca7121839253e",
     "backend/src/saqr/context/controller.py": "d24a341b435a005f66979c8bfdd3c8313b1e20f635fc58e6f1d283100a824c7f",
@@ -159,17 +160,45 @@
     "docs/assessments/ai_in_production/final-submission-2026-12-10/hosted-ci.json": "5117cbb317e22075b9850ca9e5a40c0ed4b2e2f6e94e8826cc6162497aa89010",
     "docs/assessments/ai_in_production/final-submission-2026-12-10/report.md": "b30d2a66ab9703b9727cf50e2880be4808cd3e1b791408027d2aeb50e3830184",
     "docs/assessments/ai_in_production/final-submission-2026-12-10/traceability.json": "ef8377ad644e7466cfc021d43e3dfb20fa84bdd175c4242c4b13386db2d81737",
-    "web/src/agents/guide-content.js": "e7c0f6de0cd51c74ed7d31652c33e2fe2873d8cbbc900c0192159a9455e33a5a",
+    "web/src/agents/guide-content.js": "ab8d884e1bb2ac44392256a7d249fe61a67d287025dda7f4c1e082c1d0f4b2ad",
     "web/src/agents/guide-architecture.js": "a5000fd25ab42b9ce4e562e1477bafe160071723a3f46874cf56294364a28807",
     "web/src/agents/guide-view.js": "22b3e6651c6d98e9d248f3d78efee1831606d7b0958d301014855114c95693e4",
     "web/src/ai-project/agent-presentation.js": "56a42d7213bc3e574593cfc13d4f15409739cfb80e3ffde628acc59dcbb158d7",
     "web/src/ai-project/project-reference-views.js": "df7d0e939eb90411727e27cc66ea1fbd68662e9cb1b1ea2850d01beaf9822e2b",
     "web/src/ai-project/project-reference-views.css": "9613a232bb93839f61bc352388a0076afb01c7b4c95bb9354811a1136fb841d2",
-    "web/src/ai-project/project-workspace.js": "9fdedbe503480225b28ecaba83c20f72f28ebd1cc7a3f72c67913df935621df1",
+    "web/src/ai-project/project-workspace.js": "095f0de8df88420104eca400bc0cde233e9ba02485549b8cb89eebb7f3a27d90",
     "docs/assessments/applied_nlp/diagnostic-pilot-methods.md": "ff3b97e4098dcb0116cd7786941d59b3620fea0699c70da04a39971f49cdb3e8",
     "backend/src/saqr/storage/supplier_evidence_links.py": "a94d6ae18ac6dd271f918227ac313ac50f31c284d66140c20165c0da87c0fec2",
     "web/src/agents/supplier-shortlist.js": "39177e01927fb22e01de4ea0fbd5236cbf876c51e9d2357a1241fb423233f3dd",
-    "backend/src/saqr/language/matching/supplier_evidence.py": "3206fa6341487c5edd0eb5dee32703ab147face52b216087d13608a89df44ac4"
+    "backend/src/saqr/language/matching/supplier_evidence.py": "3206fa6341487c5edd0eb5dee32703ab147face52b216087d13608a89df44ac4",
+    "web/src/agents/recommendation-pack.js": "fecbaf668d8602d548c19ad9a51e4c4710dd338507e3ce72d86b7e1d96c41b73",
+    "web/src/agents/quote-pair.js": "a85fbf8c73b10c8e8c2a32a5fc1d7497aa000409e3a680c9dc59eb25dcf600ef",
+    "web/src/agents/specialist-results.js": "7116c2f47a5afbc17e9f4506fa2181e0ad37052b20e16b30186a6efd82faef78",
+    "web/src/agents/nlp-results.js": "d3041c7ab1522a1a12065d877d4766a23b707c26526bf2b7f750a2e2e1dc8dda",
+    "web/src/agents/nlp-saved-tests.js": "c427897a5a5a557a5ba216e451c96223c89419fe9f7f7a92daa30c8c558a6793",
+    "web/src/agents/specialist-results.css": "4b21174f121884c59bf328fb92bab5dbc356874d292ac6d43f075c58a83fdefc",
+    "web/scripts/nlp-results.mjs": "c2615751bdbe085cbd663d5a7f23b4424b173be9306a1d64cafaa02ba3cee283",
+    "web/src/settings-center.js": "0255ab38fc53e77ab50f7aa21cc8f774690beabff01d6f6c2d53af17d7471c61",
+    "web/src/comparisons/table.js": "bfed15500598bd2a890fbfbdb00c238fc0326cc36dc398ca48025f1d5cdab5c4",
+    "web/src/cases/workspace.js": "b67d038f15adf39ebd10985d44a26555861958d0f1edc13fce39fafbaa2efdc4",
+    "web/src/app.js": "08b541e9ba7f9b2775f32a6cac826019d161a5e6884f3e6e5afc937ec4ae8473",
+    "backend/src/saqr/language/extraction/trade_in.py": "249e0a63b711f5f967aee7063cf6c68a81415cdfc2046a126a51dc62dcf7b682",
+    "backend/src/saqr/workflows/agent_documents.py": "ed069f303fca5a7799b0344d95ec73b8e44881884ac6b99a1fc3dcd918cb249b",
+    "backend/src/saqr/api/app.py": "00d671a9868b2e8a1fffe266d0cf2c6297abc70ee72749fa5d09f65d7afc29fc",
+    "web/src/agents/working-sheet.js": "1558daa549bf1c02c4872166b21e54964d4216f0a8240f72898858239bbbf8de",
+    "web/src/api.js": "fc9d9239b1641a6da5a0a74f977c9cb15bb96b689c874f927bd178c444ad4173",
+    "backend/src/saqr/language/extraction/pdf_prices.py": "ce24d25fde29d4e5e2236f2d9f26afa17f86c42a297b305969aef4f024c61955",
+    "backend/src/saqr/workflows/quote_results.py": "8b2dccc10200ec16503263585123c022216e6721fca021db93d4a9c877bea431",
+    "web/src/agents/result-history.js": "30977805b69aa9c39174527d7d89e435a69c5eff5ae349d4728f3fda9b010244",
+    "web/src/agents/pack-library.js": "f95e3f6cae4b1bac7584cff3b19c09a9e00b152226a25bd0595df6169714769d",
+    "web/src/agents/condition-review.js": "8173b927ea4af950526f1f5168b6160219e8898cf3e029ac1d5b6a206510cdd6",
+    "backend/src/saqr/workflows/condition_review.py": "daa5fa0c7723c466e51f7d1326e6612569cb7831ecdd65aef9f80176647e0fa9",
+    "web/src/agents/condition-worksheet.html": "80a19147035a1666a4ebb99396e5c8eff1ea5426afcfb8ecbfe2d39931df8705",
+    "backend/migrations/050_quote_condition_reviews.sql": "c659f0a8dbf5964f108879a760164795a2a8674f3583ad728fe52aae0d18bbb9",
+    "backend/src/saqr/workflows/pack_cache.py": "02229a66f13ed0c52335968849ac526bdf6fe210fee6a3e143b2d21dd44cd0f3",
+    "web/src/agents/quote-terms.js": "39ef3544c9f3eeabe3f7971ff4f65eaec127a5535c01ec75b5de40808f6e50d2",
+    "backend/src/saqr/integrations/documents/scan_table.py": "944e5bb181cc9e5ea70395a1406dd12c9f776e52458fb7f195b5ded0a2e6a985",
+    "backend/src/saqr/language/extraction/scan_prices.py": "84c5005100bad29a689939df83adb0216a24ddb47599a68224bd5926a9c2012c"
   },
   "code_anchors": [
     {
@@ -259,13 +288,13 @@
     {
       "decision": "SW-06",
       "path": "docs/implementation-status.md",
-      "line": 282,
+      "line": 356,
       "needle": "Both methods received the identical complete page-preserving derivatives"
     },
     {
       "decision": "SW-06",
       "path": "backend/src/saqr/integrations/documents/parser.py",
-      "line": 199,
+      "line": 208,
       "needle": "def read_form("
     },
     {
@@ -277,7 +306,7 @@
     {
       "decision": "SW-06",
       "path": "backend/src/saqr/storage/repository.py",
-      "line": 1915,
+      "line": 1950,
       "needle": "or a.get('reading') != b.get('reading')"
     },
     {
@@ -643,31 +672,31 @@
     {
       "decision": "SW-20",
       "path": "backend/src/saqr/language/extraction/commercial.py",
-      "line": 834,
+      "line": 845,
       "needle": "def extract_offer"
     },
     {
       "decision": "SW-20",
       "path": "backend/src/saqr/contracts/commercial.py",
-      "line": 204,
+      "line": 209,
       "needle": "class CommercialOffer"
     },
     {
       "decision": "SW-20",
       "path": "docs/implementation-status.md",
-      "line": 284,
+      "line": 358,
       "needle": "All returned terminal provider responses"
     },
     {
       "decision": "SW-20",
       "path": "backend/src/saqr/language/extraction/price_tables.py",
-      "line": 128,
+      "line": 214,
       "needle": "def explicit_price_rows("
     },
     {
       "decision": "SW-21",
       "path": "backend/src/saqr/storage/repository.py",
-      "line": 1745,
+      "line": 1747,
       "needle": "def retained_financial_source"
     },
     {
@@ -679,25 +708,25 @@
     {
       "decision": "SW-21",
       "path": "docs/architecture.md",
-      "line": 718,
+      "line": 776,
       "needle": "recorded supplier and quotation revision"
     },
     {
       "decision": "SW-22",
       "path": "backend/src/saqr/storage/repository.py",
-      "line": 1838,
+      "line": 1858,
       "needle": "def verified_document_pages("
     },
     {
       "decision": "SW-22",
       "path": "backend/src/saqr/language/extraction/commercial.py",
-      "line": 713,
+      "line": 724,
       "needle": "def validate_sources("
     },
     {
       "decision": "SW-22",
       "path": "web/src/agents/workspace.js",
-      "line": 459,
+      "line": 462,
       "needle": "const subtotalKnown="
     },
     {
@@ -931,13 +960,13 @@
     {
       "decision": "SW-30",
       "path": "docs/architecture.md",
-      "line": 360,
+      "line": 418,
       "needle": "MoVA 36B BF16"
     },
     {
       "decision": "SW-30",
       "path": "docs/architecture.md",
-      "line": 694,
+      "line": 752,
       "needle": "Explicit `SAQR_MODEL_ID=gpt-6-luna`"
     },
     {
@@ -997,7 +1026,7 @@
     {
       "decision": "SW-32",
       "path": "docs/architecture.md",
-      "line": 472,
+      "line": 530,
       "needle": "`GoalRunner` is the sole case executor"
     },
     {
@@ -1101,5 +1130,71 @@
     "source_sha256": "78a64cf331c0564cb1b9ba2d2a4d2cc9d7a96f87c4fcd29722354cd98627e8bb",
     "scope": "Recover the completed diagnostic and exact report; no role, agent guide body, independent-quality or master change."
   },
-  "predecessor_sha256": "d7ca05c213dcfd8d35782dba7d58d1afe0edc58304d0c05389bea82ccd0f8de5"
+  "predecessor_sha256": "ac38c4ce29aa936aa57fae8fc37d1bca5ae598b401fa2b5f9ec7ffc021b8a256",
+  "specialist_results_followup": {
+    "date": "2026-12-17",
+    "scope": "Two supplier documents in Commercial chat, source-linked draft results and read-only NLP tables in both specialists. No change to ranking authority, assessment outputs or the master ledger."
+  },
+  "anlp_metrics_followup": {
+    "base": "32497c7c3fbb2c7ca148eaa8a3e218b43f363980",
+    "prior_sha256": "68507bc0f70f74bf34439b0a0bcd9e32250f6fdeb8d04790d7eb9c8fdf26b1a1",
+    "date": "2026-12-17",
+    "scope": "Update the architecture and runbook references for the ANLP metrics slide. The agent guides and assessed evidence remain unchanged."
+  },
+  "anlp_followup_metrics_comparison": {
+    "base": "32497c7c3fbb2c7ca148eaa8a3e218b43f363980",
+    "prior_sha256": "27e9aa83f324d45ff783cd166d7bd7ad76b24d2b7964dee5a3ab8db0938dab4c",
+    "date": "2026-12-18",
+    "scope": "Refresh the references to the dated comparisons on ANLP slide 12. The agent guides and assessed evidence remain unchanged."
+  },
+  "equipment_quote_review": {
+    "date": "2026-12-18",
+    "prior_sha256": "4bbe2f43f90ced6bc597da7121527761e8d201e46612ebde3e6d73dd86667b9f",
+    "scope": "Commercial Intelligence reads numbered scans and compares reconciled equipment balances. Quoted price scores do not establish eligibility. Original research and procurement controls remain in force."
+  },
+  "general_pdf_review": {
+    "date": "2026-12-18",
+    "prior_sha256": "6a0ed58292a98578009afb944ed928896bf4134dfa466b206a28e91ae01fabf6",
+    "scope": "Commercial Intelligence reconciles quoted totals and compares scope across supplier PDFs. Quoted price scores do not establish eligibility. Original research and procurement controls remain in force."
+  },
+  "recommendation_pack_history": {
+    "date": "2026-12-18",
+    "prior_sha256": "f4cafa2befff0b6d53282340d3b048e1a117484ebbf33713d1f2a6f188ffc14d",
+    "scope": "Decision, Offers, NLP results and Evidence are separate views. New reader results save with each review. Saved runs and Study tests are distinct. Quoted price scores do not establish eligibility. Original research and procurement controls remain in force."
+  },
+  "recommendation_pack_library": {
+    "date": "2026-12-18",
+    "prior_sha256": "d360036b3ff8d8b41ad8682c19face47a50fd10a64c6cc5c0d879e823856caf4",
+    "scope": "The shared recommendation pack list opens each permitted pair by case and request. The same local trade-in checks cover saved PDFs. Quoted price scores do not establish eligibility. Original research and procurement controls remain in force."
+  },
+  "recommendation_pack_metrics": {
+    "date": "2026-12-18",
+    "prior_sha256": "ff1ecc5e28897a444e44d3f36eba695165753e1e1d32b0c7cfccbf7f57aa1a4c",
+    "scope": "The four pack tabs expose ranking holds, itemized schedules, case and supplier coverage, reader questions and source excerpts. Quoted price scores do not establish eligibility. Original research and procurement controls remain in force."
+  },
+  "condition_evaluation": {
+    "date": "2026-12-18",
+    "prior_sha256": "586a97d28597b63aea405482855430818ebef1bb917be02079edf22e719e9ddd",
+    "scope": "Verified pairs accept local blind worksheets, adjudication and one-to-one matching for retrospective condition metrics. Quoted price scores do not establish eligibility. Original research and procurement controls remain in force."
+  },
+  "verified_pack_display": {
+    "date": "2026-12-18",
+    "prior_sha256": "6c9dc5fbf99049a9e4e153291d72e3ca3eba5762861c8b0dfa48e1164ba36ef1",
+    "scope": "Commercial Intelligence reuses verified display results with current access and source checks across all four comparison tabs. Quoted price scores do not establish eligibility. Original research and procurement controls remain in force."
+  },
+  "nlp_evaluation_dashboard": {
+    "date": "2026-12-18",
+    "prior_sha256": "ae399c01d2003b4da7c5904e8000e5394d28cbc497ada5538ac73db38f8be3ad",
+    "scope": "The two specialists and recommendation pack share an overview of authorized case results, submitted study tables and separate follow-up evidence. No new labels, evaluation method or claim of independent quality."
+  },
+  "quote_comparison_display": {
+    "date": "2026-12-18",
+    "prior_sha256": "09de58b4981a61dd6167b63135cd9f933ebb7341a47ea3b5dddf89b4f6589956",
+    "scope": "Buyer-facing term comparison and hold status based on verified pages. Price formulas, original analyses, academic metrics and purchasing authority are unchanged."
+  },
+  "scan_review_display": {
+    "date": "2026-12-18",
+    "prior_sha256": "4e7ece4f902f5dca2c3836d0d650fec009104e90ccf3ec7bb5e9083a4ad062f6",
+    "scope": "Verifiable scan inputs, matched single-item delivered-price comparison, compact sources and case-only pack. Preserve historical runs, academic scores and buyer authority."
+  }
 }

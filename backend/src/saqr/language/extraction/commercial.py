@@ -12,7 +12,7 @@ from saqr.contracts.commercial import (CommercialOffer, stated_total_basis, Comm
     CommercialObservation, CommercialQuestionCandidate, CommercialQuestionBatch, CommercialQuestionVerdict,
     stated_condition_kinds, stated_charge_kind as contract_charge_kind, material_source_conditions)
 from saqr.model_service.service import ModelRequest, ModelUnavailable, model_attribution, accounted_model
-from saqr.domain.validity import VALIDITY_CLAUSE, clock
+from saqr.domain.validity import CERTIFICATE_DATES, VALIDITY_CLAUSE, clock
 from saqr.storage.database import json_digest
 
 NUMBER_PATTERN = r"(?<![\w.])-?\d[\d,]*(?:\.\d+)?(?!\w|\.\d)"
@@ -290,7 +290,8 @@ def price_applicability_issues(offer, pages, *, as_of=None, validity_timezone=No
     now = as_of or clock()
     currency = re.escape(offer.currency or '')
     amount = rf'(?:{currency}\s+)?{SOURCE_NUMBER}'
-    accounted = set()
+    from .pdf_quote import confirmed_scope
+    accounted = confirmed_scope(offer,pages,supplier_name,requirements)
     # The native table parser and validate_sources own field and hierarchy
     # agreement. Only their complete six-column price rows are covered here;
     # an extra cell, footnote or free-text tail cannot inherit that coverage.
@@ -513,6 +514,16 @@ def stated_currencies(text):
                 found.add(raw.upper())
     found.update(match[1].upper() for match in re.finditer(
         r'\bcurrency\s*[:|=]?\s*([A-Za-z]{3})\b', text, re.I))
+    # Accept explicit paired currency cells or a complete labelled total.
+    # A code in unrelated product prose must never supply a currency.
+    header_codes = re.findall(r'\(([A-Z]{3})\)', text)
+    if len(header_codes)==2 and re.fullmatch(
+            r'(?:[^|\n]{0,60}\|\s*)?(?:Price\s*)?\([A-Z]{3}\)\s*\|\s*(?:Price\s*)?\([A-Z]{3}\)', text.strip(), re.I):
+        found.update(set(header_codes) & codes)
+    labelled_total = re.fullmatch(r'(?:grand\s+total|total(?:\s+price)?|subtotal)\s+in\s+([A-Z]{3})\s*\|\s*'
+                                  + NUMBER_PATTERN, text.strip(), re.I)
+    if labelled_total and labelled_total[1].upper() in codes:
+        found.add(labelled_total[1].upper())
     standalone = text.strip(' \t\r\n-*•.')
     if standalone.isupper() and standalone in codes:
         found.add(standalone.upper())
@@ -1129,7 +1140,9 @@ def extract_table_offer(pages: list[dict]) -> CommercialOffer:
                 current = {"id":f"section_{cells[0]}", "name":cells[1], "rows":[]}
                 groups.append(current)
                 continue
-            if re.search(r"\bsub\s*total\b", row["text"], re.I):
+            if (re.search(r"\bsub\s*total\b", row["text"], re.I) and not point_charge_source(row["text"])
+                    or re.fullmatch(r"Total Price in [A-Z]{3}\s*\|\s*"+NUMBER_PATTERN,row['text'].strip(),re.I)
+                    and stated_currencies(row['text'])):
                 found = re.findall(r"\d[\d,]*(?:\.\d+)?", row["text"])
                 if found: section_subtotals.append((found[-1].replace(",", ""),source))
                 continue
@@ -1161,7 +1174,9 @@ def extract_table_offer(pages: list[dict]) -> CommercialOffer:
         if currency is None:
             for block in source_blocks(page['text']):
                 declared = stated_currencies(block) & {'AED', 'USD', 'EUR', 'GBP', 'SAR'}
-                match = next((item for item in re.finditer(r'\b(AED|USD|EUR|GBP|SAR)\b', block, re.I)
+                if not declared and re.search(r'\b(?:price|total)\s+in\s+[A-Z]{3}\b|\([A-Z]{3}\)\s*\|', block, re.I):
+                    declared = stated_currencies(block) & currency_codes()
+                match = next((item for item in re.finditer(r'\b([A-Za-z]{3})\b', block, re.I)
                               if item[1].upper() in declared), None)
                 if match:
                     currency = match[1].upper()
@@ -1169,6 +1184,12 @@ def extract_table_offer(pages: list[dict]) -> CommercialOffer:
                     break
         for source in source_terms([page]):
             block = source['excerpt']
+            certificate = next((m[0] for m in CERTIFICATE_DATES.finditer(page['text'])
+                                if m[0].splitlines()[-1].strip()==block), None) if VALIDITY_CLAUSE.search(block) else None
+            if certificate and len(certificate)<=4000 and page['text'].count(block)==1:
+                conditions.append({'kind':'other','text':certificate,
+                    'source':{'page':page['page'],'excerpt':certificate}})
+                continue
             if compact(block) in seen_conditions:
                 continue
             seen_conditions.add(compact(block))
@@ -1192,6 +1213,8 @@ def extract_table_offer(pages: list[dict]) -> CommercialOffer:
                 charge = {"description":f"Quoted {charge_kind}", "kind":charge_kind,"source":source}
                 if len(percentages) == 1:
                     charge.update(percent=next(iter(percentages)),base="subtotal_plus_fees",base_status="assumed")
+                    if complete_charge_source(block, currency) and re.search(r'\bon subtotal(?: plus fees)?\.?$',block,re.I):
+                        charge.update(base='subtotal_plus_fees' if 'plus fees' in lower else 'subtotal', base_status='stated')
                 elif not percentages and len(amounts) == 1:
                     charge.update(amount=str(next(iter(amounts))))
                 else:
@@ -1205,18 +1228,21 @@ def extract_table_offer(pages: list[dict]) -> CommercialOffer:
             elif "not included" in lower or "optional" in lower or "excluded" in lower: kind = "exclusion"
             elif "rental" in lower or "capex" in lower or "dismantled" in lower: kind = "ownership"
             elif "availability" in lower: kind = "availability"
-            elif "commence" in lower: kind = "start"
+            elif "commence" in lower and 'start' in stated_condition_kinds(block): kind = "start"
             elif 'delivery' in stated_condition_kinds(block): kind = "delivery"
             elif VALIDITY_CLAUSE.search(block): kind = "validity"
             percent = re.search(r"(\d+(?:\.\d+)?)\s*%",block)
             conditions.append({"kind":kind,"text":block,"percent":percent[1] if percent else None,"source":source})
+    from .pdf_quote import COLUMNS_NOTICE, CONTEXT_NOTICE, flat_rows
     from .price_tables import explicit_price_rows
     column_lines = explicit_price_rows(pages)
+    if not column_lines and not groups:
+        column_lines = flat_rows(pages,currency)
     copied_rows = {(page['page'],row['text']) for page in pages for row in page.get('rows',[])
                    if any(line['source']['page']==page['page'] and row['text'] in line['source']['excerpt'] for line in column_lines)}
     lines = column_lines + [line for line in summary_lines if (line["source"]["page"],line["source"]["excerpt"]) not in copied_rows]
     if column_lines:
-        unresolved.append("Explicit price columns are copied; review wrapped item names, package scope and all unstated units or price bases.")
+        unresolved.append(COLUMNS_NOTICE)
     if summary_lines:
         unresolved.append('Explicit summary prices are retained; unstated quantities and charging bases need clarification.')
     for group in groups:
@@ -1251,7 +1277,11 @@ def extract_table_offer(pages: list[dict]) -> CommercialOffer:
         total_source = {"page":same_page["page"],"excerpt":same_page["text"][start:end]} if start>=0 else totals[-1]
     if not lines:
         unresolved.append("No explicit priced table could be extracted. Configure the shared model or record source-linked offer facts.")
-    covered=[line['source'] for line in lines]+[charge['source'] for charge in charges]
+    # Wrapped schedules interleave description fragments and price cells. Keep
+    # the full surrounding page spans, including those price rows, as literal
+    # context. Each price still has exactly one separately validated line.
+    covered=[line['source'] for line in lines if not line['id'].startswith('wrapped_')]
+    covered.extend(charge['source'] for charge in charges)
     covered.extend(source for source in (currency_source,total_source) if source)
     categories={line['category'] for line in lines}
     covered.extend({'page':page['page'],'excerpt':row['text']} for page in pages for row in page.get('rows',[])
@@ -1259,7 +1289,7 @@ def extract_table_offer(pages: list[dict]) -> CommercialOffer:
                    and row['cells'][1]['text'] in categories)
     conditions,context_retained=_retain_source_context(conditions,pages,covered) if lines else (conditions,False)
     if context_retained:
-        unresolved.append('Unclassified original source context is retained literally, not as interpreted legal clauses or financial approval; review the original layout, including interleaved columns and unresolved wording.')
+        unresolved.append(CONTEXT_NOTICE)
     conditions, packed = _pack_unknown_conditions(conditions, pages)
     if packed:
         unresolved.append('Adjacent unclassified clauses share exact original source spans within the unchanged review bound; inspect every clause.')

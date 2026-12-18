@@ -19,7 +19,7 @@ READ_WRITE = {
              'working-brief/inputs/finalize',
              'agents/lead/conversation', 'agents/supplier_intelligence/conversation',
              'agents/commercial_intelligence/conversation', 'agents/supplier_engagement/conversation',
-             'documents', 'evidence', 'agents/commercial_intelligence/analyses',
+             'documents', 'evidence', 'agents/commercial_intelligence/analyses', 'quote-condition-reviews',
              'pricing/products', 'pricing/observations', 'pricing/reuse',
              'qualify', 'compare', 'suppliers', 'agents/research/prepare', 'agents/research/start',
              'agents/research/chat/reply', 'agents/research/chat/start', 'agents/research/chat/online',
@@ -110,6 +110,29 @@ def buyer_write(database, method, path):
     if not match:
         return False
     case_id, suffix = match.groups()
+    if method == 'POST' and suffix == 'working-brief/document-coverage':
+        # Permit only the native, version-bound review of the new two-source
+        # comparison workflows. The endpoint still checks every segment and right.
+        if not buyer_case(database, case_id):
+            return False
+        return bool(database.fetch_one("""
+            SELECT 1 FROM working_briefs b JOIN sourcing_create_requests r ON r.case_id=b.case_id
+            JOIN agent_analyses a ON a.case_id=b.case_id
+            WHERE b.case_id=? AND r.actor_id=? AND b.confirmed_requirement_version=2 AND a.status='proposed'
+              AND (SELECT count(*) FROM documents d WHERE d.case_id=b.case_id)=2
+              AND ((r.request_key GLOB 'pair-*-r6-case'
+                    AND json_extract(a.body_json,'$.rate_review.arithmetic_agrees')=1
+                    AND json_extract(a.body_json,'$.offer.currency')='AED'
+                    AND json_extract(a.body_json,'$.classroom_pair')=1
+                    AND json_extract(a.model_json,'$.fact_method')='quoted_rates_v1')
+                OR (r.request_key GLOB 'pair-*-pdf-case'
+                    AND json_extract(a.body_json,'$.pdf_pair')=1
+                    AND json_array_length(a.body_json,'$.pdf_review.blockers')=0
+                    AND json_array_length(a.body_json,'$.pdf_review.items')>0
+                    AND json_extract(a.model_json,'$.fact_method')='explicit_table'))
+            GROUP BY b.case_id HAVING count(DISTINCT a.document_id)=2 AND count(DISTINCT a.supplier_id)=2
+              AND count(DISTINCT json_extract(a.body_json,'$.offer.currency'))=1
+        """, (case_id, ACTOR)))
     admitted = suffix in READ_WRITE.get(method, ())
     if method == 'POST' and re.fullmatch(r'working-brief/questions/[^/]+/answer', suffix):
         admitted = True

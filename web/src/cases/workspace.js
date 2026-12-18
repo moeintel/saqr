@@ -1,3 +1,4 @@
+import {latestPair} from '../agents/quote-pair.js';
 import { renderSupplierShortlist } from "../agents/supplier-shortlist.js";
 import {renderSpecialistCaseNavigation} from '../agents/conversation.js';
 import {renderPricing} from './pricing.js';
@@ -47,7 +48,7 @@ export function renderTab(caseData, tab, supplierId, options = {}) {
   if (tab === "evidence") return renderEvidence(caseData) + companion(context, "Evidence summary");
   if (tab === "decision")
     return (
-      renderComparison(caseData, options) +
+      renderComparison(caseData, {...options,pairedReviews:latestPair(caseData).length}) +
       renderK2Field(caseData, {
         surface: "decision",
         title: "Decision explanation",

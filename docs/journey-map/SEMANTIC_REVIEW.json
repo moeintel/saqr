@@ -21,7 +21,7 @@
       "path": "backend/src/saqr/agents/commercial_ranking.py",
       "predecessor_sha256": "ad8ffa90ce2dc6906cb57f5c0bba904fbf1a458cd23008fb4e46ab877f621b20",
       "merged_baseline_sha256": "b12f93a0fd54c360e5702f5bba5e2d8c6fdc5b04ee99accd1c84db89c48ee37b",
-      "successor_source_sha256": "b12f93a0fd54c360e5702f5bba5e2d8c6fdc5b04ee99accd1c84db89c48ee37b",
+      "successor_source_sha256": "3a1a4e20f3d42ba05bb89790e2d41bfb132a9dba047d52218960722487e37a03",
       "reviewed_functions": [
         {
           "function": "preference_scores",
@@ -33,11 +33,11 @@
         },
         {
           "function": "rank",
-          "line": 71
+          "line": 76
         },
         {
           "function": "rank_tender",
-          "line": 94
+          "line": 99
         }
       ],
       "decision": "Reviewed current scoped lifecycle evidence and eligible same-currency scoring. Preserve formulas/tie semantics; explain that unresolved mandatory cost cannot be bypassed by ranking."
@@ -84,7 +84,7 @@
       "path": "backend/src/saqr/language/extraction/commercial.py",
       "predecessor_sha256": "4488e0f00fd0de04823a56c0e260a711e8dfa95e681785006336406ae5b1621c",
       "merged_baseline_sha256": "e6b26e31fd41303e4794744b368631aa7da687f09e463641ca8f280cd3beb3c8",
-      "successor_source_sha256": "08a80a1c0814b04a9f005615285cf7ec5211e619f9e2c92894d2481dba1085ca",
+      "successor_source_sha256": "6fa50c2a94a19c916b453b99e69f58f23c415eb126cf975ea4093060eb706d66",
       "reviewed_functions": [
         {
           "function": "price_applicability_issues",
@@ -94,19 +94,19 @@
         },
         {
           "function": "validate_sources",
-          "line": 713,
+          "line": 724,
           "pre_v6_line": 661,
           "pre_direct_images_line": 668
         },
         {
           "function": "extract_offer",
-          "line": 834,
+          "line": 845,
           "pre_v6_line": 782,
           "pre_direct_images_line": 789
         },
         {
           "function": "fixed_charge_amounts",
-          "line": 522,
+          "line": 533,
           "pre_v6_line": 470,
           "pre_direct_images_line": 477
         },
@@ -195,39 +195,39 @@
       "path": "backend/src/saqr/storage/repository.py",
       "predecessor_sha256": "7f6f95a8abaf88b372931ec51abb3f718da8b2a8e6da6d41762e0455fe01275d",
       "merged_baseline_sha256": "530b30413d7f2fbc3fc43847ed686d854177957d55240da87262bd0f3420c370",
-      "successor_source_sha256": "20deb0a1ff4070550870228e0789e7dfbe6a8b5abde76ea87a6541efed1b4040",
+      "successor_source_sha256": "262e8631e69fa57c9eda785538fdf95412f1bb875b266a9877f974f72bc482b1",
       "reviewed_functions": [
         {
           "function": "reconciled_money_document_text",
-          "line": 1714
+          "line": 1716
         },
         {
           "function": "retained_financial_source",
-          "line": 1745
+          "line": 1747
         },
         {
           "function": "money_source_context",
-          "line": 1817
+          "line": 1837
         },
         {
           "function": "financial_source_contexts",
-          "line": 1923,
+          "line": 1958,
           "previous_line": 1890,
           "pre_direct_images_line": 1910
         },
         {
           "function": "_context_fingerprint",
-          "line": 2495,
+          "line": 2530,
           "previous_line": 2432,
           "pre_direct_images_line": 2452
         },
         {
           "function": "verified_document_pages",
-          "line": 1838
+          "line": 1858
         },
         {
           "function": "add_quotation",
-          "line": 2086
+          "line": 2121
         }
       ],
       "decision": "Current same-case reply/offer/source, exact financial context and complete original verification remain authority. Added Engagement attention is a projection for buyer intervention, never a new commitment or readiness criterion. Historical financial/source invariants and immutable observations remain. OR-01 completion dependency review,5December: Reviewed the minimal diff: require_result_read gains keyword-only timeout=10 and forwards it to a fresh permission snapshot. verified_document_pages gains keyword-only read_timeout=10, forwarding only to its existing initial/final current-rights proofs. Ordinary callers retain the same10-second defaults, original-byte/page verification and finance/qualification contracts. The Research-origin helper supplies the narrower50ms bound.",
@@ -519,7 +519,7 @@
       "path": "docs/architecture.md",
       "predecessor_sha256": "10143766773681f2fbcc2b24804f9a9d61c312a701adfa02b8b25d8fcb2fe378",
       "merged_baseline_sha256": "f5f6b0c8524f79b4f4e6ec0bc9d763c0b92e3cab35fb157c94fb8cc8f9392897",
-      "successor_source_sha256": "49b150cc2c7ce8f6e3ccb9774d34f68b5a5814189e15a3664a7dbb1eb8a0f02f",
+      "successor_source_sha256": "2bd91b565ac1b6b0a7c27052c3f13f7ce3223b8bf3a5bb89476cfccc2d1a05e7",
       "reviewed_functions": [],
       "decision": "Reviewed the dated finite Engagement, optional controlled mail/MIME/recovery and separate benchmark/history additions against current code. Preserve one case/four roles/five capabilities, shared replaceable Model Service/ACC, original source/money/access/accounting invariants and buyer authority. Controlled software tests do not establish live service qualification or independent results. Dialogue v3 source-review/resume and fresh instruction-bound processing consent are explained without resetting original limits or changing buyer authority. 5 December read-only Software review navigation/source guidance added; implementation meaning and diagram unchanged. 5 December six-repair successor review: Reviewed the new six-repair/status introduction against current source. Historical excerpts remain exact and move twelve lines; current wording preserves roles/architecture, unchanged local workflow restrictions and unqualified exact image/host/OCR/research gates. Current approved repair companion and receiving-Mac/Handoff notices reviewed against PR206 and closed native checks; no architecture, method or geometry change. 7 December Handoff follow-up: exact successor source reviewed for closed-port reuse, complete approved CRISP tables and maintained current-status links; architecture, independent evidence and target gates unchanged.",
       "dependency_successors": [
@@ -561,7 +561,7 @@
       "path": "docs/implementation-status.md",
       "predecessor_sha256": "eb03d20326f2dffa4362b429ccd4b434823f8e0b0290a74aecae8aab6ec79c01",
       "merged_baseline_sha256": "b02f67d9fe6f002a71502878075bf836ba23109ab8175895fa8d5d54e1f920b3",
-      "successor_source_sha256": "b4c8cea58b6796c0e33ac7e6d05b04f703625a594639da861369f4bef69dba8e",
+      "successor_source_sha256": "b31c1b948d2b1b8581409d305f9240c5220ead5d6ad1446520bfba230ef9a57a",
       "reviewed_functions": [],
       "decision": "Reviewed the 3 December current-source record and its exact implementation/setup/drafting/recovery/MIME/pricing/journey checkpoints. Software implementation, controlled checks, final verification/publication and missing operational/independent evidence are explicitly distinct. Earlier trial results and frozen studies retain event-time meaning. Final software record: full backend/frontend and controlled automatic-worker evidence now point to merged PR182. Preserve historical gate acceptance and original diagram geometry; no live/research promotion follows. 5 December read-only Software review navigation/source guidance added; implementation meaning and diagram unchanged. 5 December professor handoff: clean macOS installation, source-only test prerequisites and successful document-review marker repair explained; architecture and diagram unchanged. 5 December six-repair successor review: Reviewed the added six-repair table, seven remaining groups and17-area limits against source/status. The two retained quotation development-result excerpts are exact at+19 lines and retain their historical evidence dates. Candidate/full-check/merge/activation evidence stays separately owned. Current approved repair companion and receiving-Mac/Handoff notices reviewed against PR206 and closed native checks; no architecture, method or geometry change. 7 December Handoff follow-up: exact successor source reviewed for closed-port reuse, complete approved CRISP tables and maintained current-status links; architecture, independent evidence and target gates unchanged.",
       "dependency_successors": [
@@ -603,7 +603,7 @@
       "path": "docs/runbook.md",
       "predecessor_sha256": "598bc327a279446b86d1bf5840f7cd9cec3a2802025b078805b006b9fc886330",
       "merged_baseline_sha256": "7a8638ab1f06180d48e72041c49b0887104361c1cf40f69150cdf4ff32e54702",
-      "successor_source_sha256": "a981e193a140232a2cd8e41652ffda8d15015425cb8e17b819073b8e9baa6fb5",
+      "successor_source_sha256": "d9e3177377efb30c5d05a612aae90eef247b348423cc9af61a76751e9095caa0",
       "reviewed_functions": [],
       "decision": "Reviewed actual native approval/monitoring/recheck/recovery controls and separate feed/history workflow. Sandbox/default-off operation, exact receiving-service/source permissions, original deadlines/cost holds, no automatic resend, normal-store drain/backup/owner-exit migration controls and buyer commitments remain binding. Dialogue v3 source-review/resume and fresh instruction-bound processing consent are explained without resetting original limits or changing buyer authority. 5 December read-only Software review navigation/source guidance added; implementation meaning and diagram unchanged. 5 December professor handoff: clean macOS installation, source-only test prerequisites and successful document-review marker repair explained; architecture and diagram unchanged. 5 December six-repair successor review: Reviewed the new bounded operating section: original-message/Stop publication, historical quotation origins, numerical duplicate support, native container shutdown and production Secure cookies. Personal login remains loopback-only; new image/host qualification and unchanged live/source/accounting permissions remain gates. Current approved repair companion and receiving-Mac/Handoff notices reviewed against PR206 and closed native checks; no architecture, method or geometry change. 7 December Handoff follow-up: exact successor source reviewed for closed-port reuse, complete approved CRISP tables and maintained current-status links; architecture, independent evidence and target gates unchanged.",
       "dependency_successors": [
@@ -1416,7 +1416,7 @@
     },
     {
       "path": "backend/src/saqr/api/app.py",
-      "sha256": "638fc6075386ee57a8bfd66d0dc1396afd65461d415bf6d87ab4552a026720e7",
+      "sha256": "00d671a9868b2e8a1fffe266d0cf2c6297abc70ee72749fa5d09f65d7afc29fc",
       "reviewed_functions": [
         {
           "function": "create_app",
@@ -1424,26 +1424,26 @@
         },
         {
           "function": "run",
-          "line": 1978,
+          "line": 2017,
           "pre_independent_reopening_line": 1967,
           "pre_direct_images_line": 1969,
           "pre_v011_line": 1970
         },
         {
           "function": "upload_document",
-          "line": 1469,
+          "line": 1474,
           "pre_independent_reopening_line": 1465,
           "pre_direct_images_line": 1467
         },
         {
           "function": "original_document",
-          "line": 1619,
+          "line": 1632,
           "pre_independent_reopening_line": 1615,
           "pre_direct_images_line": 1617
         },
         {
           "function": "commercial_questions_withheld",
-          "line": 476,
+          "line": 481,
           "pre_direct_images_line": 475
         }
       ],
@@ -1542,7 +1542,7 @@
     },
     {
       "path": "backend/src/saqr/integrations/documents/parser.py",
-      "sha256": "6a3f3e056466ab9bd190d69d0ce4dcaeabd996a4cef77834913dc5d8a66a59df",
+      "sha256": "e3b5dfdb21a4a4e15a7858e219fa762f978f106177d459af857b5f5067ed3589",
       "predecessor_source_sha256": "bb47a1defb9ebc02f8318e5e8f690404f4534b85a13caf14c39bda6a66632fc7",
       "reviewed_functions": [
         {
@@ -1560,7 +1560,7 @@
     },
     {
       "path": "backend/src/saqr/contracts/commercial.py",
-      "sha256": "f0c5066f5483031b17e703a3f83560a0377a6bf00a942f976d30774ef8e05124",
+      "sha256": "22997dea865ccbf4923ce48ec57104a016ae95587227b32c2d37a595f4156442",
       "predecessor_source_sha256": "b9bab73fc185c740c67970f04b018ec3feeaf6c1bba62ba1dcbc1f5f2a33eede",
       "reviewed_functions": [
         {
@@ -1569,7 +1569,7 @@
         },
         {
           "function": "material_source_conditions",
-          "line": 63
+          "line": 68
         }
       ],
       "decision": "Read the complete current contract file and exact classifier diff. Only an explicit sentence-bound quote/quotation/contract/agreement/document subject followed by signed-and-delivered wording is masked for delivery classification. Original source text is not changed; separate goods/equipment delivery in the same block and other material kinds remain independently classified. Recognized document execution is retained as the existing other kind and unresolved condition so priced and no-priced fallback retain literal clauses and HOLD. Money fields, exact decimals, source limits, question citations and package hierarchy contracts are unchanged. This bounded grammar does not establish universal legal interpretation.",
@@ -1583,7 +1583,7 @@
     },
     {
       "path": "backend/src/saqr/domain/validity.py",
-      "sha256": "2ec575c327d94924b6a0a49ce202421b94b07e8df8c12d60aa6391e70918f2d5",
+      "sha256": "02c2d76bccaf859698bfc089278009a1aa3c088e1a4ddc0013c170d835092274",
       "predecessor_source_sha256": "214fa5d6d65e7ecb3fa4f72a97f3c54f78b3e3e72203e2370e47b7dee625c2dc",
       "reviewed_functions": [
         {
@@ -1592,7 +1592,7 @@
         },
         {
           "function": "quotation_validity",
-          "line": 94
+          "line": 102
         }
       ],
       "decision": "Read the complete current validity module and exact one-line successor diff. With no verified supported expiry, the existing unspecified status now reports the verification limit rather than claiming the original document states no validity. Supported dates, timezones, day boundaries, expired/unresolved outcomes, sources and all validity calculations are unchanged; unknown dates remain unknown."
@@ -1609,7 +1609,7 @@
     },
     {
       "path": "web/src/ai-project/project-workspace.js",
-      "sha256": "9fdedbe503480225b28ecaba83c20f72f28ebd1cc7a3f72c67913df935621df1",
+      "sha256": "095f0de8df88420104eca400bc0cde233e9ba02485549b8cb89eebb7f3a27d90",
       "reviewed_functions": [],
       "decision": "Reviewed the owned navigation/render/selection diff and current route controls. Two peer Fall document tiles follow Course map, assignment IDs/orders and old routes remain, new static hosts have no generated PDF action. Frozen editorial bodies and source package binding remain; presentation creates no operating authority. Current approved repair companion and receiving-Mac/Handoff notices reviewed against PR206 and closed native checks; no architecture, method or geometry change.",
       "dependency_successors": [
@@ -1635,7 +1635,7 @@
     },
     {
       "path": "web/src/ai-project/project-document-navigation.js",
-      "sha256": "681e61f7a5caaf9fe31368a3fac68c5c1aea0fc724c177686041eff62846a044",
+      "sha256": "bec20f4b2c868d1589925939a7dd172764712e7a728f987ec10a0751c2c56e2a",
       "reviewed_functions": [],
       "decision": "Read the complete new URL helper: only two known document IDs are admitted, topic/section values are URL-encoded, and return behavior stays in the unchanged historical navigation.js. Unit/native deep-link and Back checks passed without preference writes.",
       "pre_v011_source_sha256": "cbb11a5417e2ef24ed9d6546764a6f2d84bddc84e55fbf8a72f146a62be01b0f",
@@ -1643,7 +1643,7 @@
     },
     {
       "path": "web/src/ai-project/project-document-views.js",
-      "sha256": "45992de0c72a8556028ec8b597535a2ec0626ff9417d95065f1c281d270d97c8",
+      "sha256": "270c23008ee79c7f5eb9efef37801cac15e476cd7ce0d873e3fcfd2c3f85f9a1",
       "reviewed_functions": [],
       "decision": "Read the complete static-reader lifecycle controller: lazy bounded mounts, abort/deactivation, stale completion destruction, explicit static-only retry and remembered topic/section routes. It calls no model/case action and preserves the existing Software Review renderer.",
       "pre_v011_source_sha256": "2f2e3825c0baf22c0c1eb2235c85f13a449b032f24cdf98cd874b883340680f0",
@@ -1748,7 +1748,7 @@
     },
     {
       "path": "web/src/agents/guide-content.js",
-      "sha256": "e7c0f6de0cd51c74ed7d31652c33e2fe2873d8cbbc900c0192159a9455e33a5a",
+      "sha256": "ab8d884e1bb2ac44392256a7d249fe61a67d287025dda7f4c1e082c1d0f4b2ad",
       "reviewed_functions": [],
       "decision": "Reviewed all maintained role/capability built/pending copy and exact diff. Current source behavior is separated from v9 wrong-item quality, pending v10 verification, independent evidence and seven deployment/research groups. Four-role/five-capability ownership remains from the single native contract; no supplier/GPU action or acceptance follows. Current approved repair companion and receiving-Mac/Handoff notices reviewed against PR206 and closed native checks; no architecture, method or geometry change.",
       "dependency_successors": [
@@ -1818,39 +1818,39 @@
     },
     {
       "path": "backend/src/saqr/workflows/agent_documents.py",
-      "sha256": "3fa4add64e9334ad4c0dcd8350add3db863870268e94600b0379081ee4bcdb1f",
+      "sha256": "ed069f303fca5a7799b0344d95ec73b8e44881884ac6b99a1fc3dcd918cb249b",
       "reviewed_functions": [
         {
           "function": "get_analysis_diagnostic",
-          "line": 17
+          "line": 21
         },
         {
           "function": "get_analysis",
-          "line": 40
+          "line": 44
         },
         {
           "function": "_reserve_analysis_request",
-          "line": 93,
+          "line": 174,
           "pre_direct_images_line": 81
         },
         {
           "function": "analyse_document",
-          "line": 119,
+          "line": 200,
           "pre_direct_images_line": 107
         },
         {
           "function": "retain_response",
-          "line": 170,
+          "line": 251,
           "pre_direct_images_line": 153
         },
         {
           "function": "_record_model_call",
-          "line": 364,
+          "line": 478,
           "pre_direct_images_line": 338
         },
         {
           "function": "require_original_permits",
-          "line": 305,
+          "line": 417,
           "pre_direct_images_line": 280
         }
       ],
@@ -1867,7 +1867,7 @@
     },
     {
       "path": "web/src/app.js",
-      "sha256": "e4f05c1fb07e0066defc407eb6ace6c74aafb9e9c62eb27ffb3881727fa2eae1",
+      "sha256": "08b541e9ba7f9b2775f32a6cac826019d161a5e6884f3e6e5afc937ec4ae8473",
       "reviewed_functions": [],
       "decision": "Reviewed the typed-withholding transport consumer, attempt restoration/history, explicit-new-review branch and mutation cleanup in current app context. Only the typed terminal code locks the old key. Full already-retained inputs remain in the same session boundary; history adds safe status/reason only, never model/checker output. Fallback or readable successor requires deliberate fresh action/confirmation/new key. Other unknown/error same-key protections remain. Terminal reason scrolls into view; Usage opens separately. Native final-source fixture verifies old request/calls unchanged and current deterministicHOLD without a new provider invocation.",
       "pre_independent_reopening_source_sha256": "21070230b3faa2cb6cd88c7992bf16e76109f4764b580e5dc24f94309890b451",
@@ -1896,13 +1896,13 @@
     },
     {
       "path": "web/src/api.js",
-      "sha256": "f1ff74a051175524713b2934dec2f114f5d4e3ca1e11aae336106870df1ed6b1",
+      "sha256": "fc9d9239b1641a6da5a0a74f977c9cb15bb96b689c874f927bd178c444ad4173",
       "reviewed_functions": [],
       "decision": "Reviewed the complete narrow error transport diff/current request context. Only the typed withholding code exposes its enum reason to the app. Existing authenticated same-origin/CSRF/money-contract transport, unknown errors and authentication-generation boundaries remain. No retry, external route or extra raw output is introduced."
     },
     {
       "path": "web/src/agents/workspace.js",
-      "sha256": "40cde9f3fdcdfeab703babc926abb13282781bbdbfee951f33c49eed48beda68",
+      "sha256": "ea5e9674b8d0d5b6cf39598a27025d7e3a5d1a0d67fecbf181b1a45361d53076",
       "reviewed_functions": [],
       "decision": "Reviewed the current comparison upload/review form and exact help diff. Contextual help describes a separately accounted automatic source/usefulness check for nonempty AI batches, possible cost even when withheld and no independent quality claim. Its explicit fallback statement is scoped to withholding because legacy ModelUnavailable financial fallback remains. Existing source/method/diagnostic inputs remain; only typed terminal status, Usage and the existing deliberate fresh-review controls are used.",
       "pre_direct_images_source_sha256": "693d209ba5fd8291f1662cbef1b1d9178478c510581a4547071aa46d72f179a8",
@@ -1912,7 +1912,7 @@
     },
     {
       "path": "web/src/index.html",
-      "sha256": "450cbece06bb9317e1f51e2baff61f34937a3a05e2f7f7f7c7c672ff166f2723",
+      "sha256": "d4473516156339143e03923748165f00493b46ca8e25c2cf5ae622e2b7f2793e",
       "reviewed_functions": [],
       "decision": "Reviewed the single application cache-import-token successor. It serves the current withholding UI without changing route IDs, Software Review formatting, authored canvas, source contents or operating authority.",
       "pre_direct_images_source_sha256": "54115418587bec168deaa2589adae037f0cf14938b5b9c343431056a66f17979",
@@ -2238,7 +2238,7 @@
     },
     {
       "path": "web/src/software-review/report.html",
-      "sha256": "c80657efcfc973099f60cbee8ec60b4d1a6a0210a80fb765d6eeb98861b2dd87",
+      "sha256": "fa33b1164fe844ba878088dcd5b6d1b4716f7dd777b9d666eb0a5ff5b2c1a711",
       "reviewed_functions": [],
       "decision": "Reviewed generated current source-data payload and12finding table against current source/A3/status, while preserving32source records/192cells/readerCSS and dated original evidence. New body is an intentional content successor, not a layout/architecture or independent quality claim. 7 December Handoff follow-up: exact successor source reviewed for closed-port reuse, complete approved CRISP tables and maintained current-status links; architecture, independent evidence and target gates unchanged. 7 December Handoff follow-up: exact successor source reviewed for closed-port reuse, complete approved CRISP tables and maintained current-status links; architecture, independent evidence and target gates unchanged.",
       "dependency_successors": [
@@ -2450,7 +2450,7 @@
     },
     {
       "path": "web/src/settings-center.js",
-      "sha256": "645ee1259bb7922938eb5fab3d91d1590b58baece8bdb327c3aba596cc37545f",
+      "sha256": "0255ab38fc53e77ab50f7aa21cc8f774690beabff01d6f6c2d53af17d7471c61",
       "reviewed_functions": [],
       "decision": "Reviewed approved explicit independent-case reopening/current-case uncertainty gate or final-writer serialization before original-permit check. No old hold release, retry, architecture/provider/role/schema/financial change; pre-live source evidence only.",
       "pre_v011_source_sha256": "50125d9b93600d83e8ed9dfa794e315a71442691d24ba90d04cc31a323c6f822",
@@ -2542,7 +2542,7 @@
     },
     {
       "path": "backend/src/saqr/agents/commercial_analysis.py",
-      "sha256": "93f061813bdfb9817ec84609d13a994b18697b703561ca5cc2a8b9c691a1db59",
+      "sha256": "d6fcc6a4f9f11ebca79121d4d5208de308277682fb4c6c6f73fcba635dcc2e44",
       "reviewed_functions": [
         {
           "function": "_analyse_offer",
@@ -2550,7 +2550,7 @@
         },
         {
           "function": "analyse_offer",
-          "line": 399,
+          "line": 427,
           "pre_native_tax_warning_line": 392
         }
       ],
@@ -2774,7 +2774,7 @@
     },
     {
       "path": "web/tests/fall-document-tabs.test.js",
-      "sha256": "0f8cacee21a58b06c0bca41f27b701a0b74aa9efdad5d21d50aa84dbef8c1785",
+      "sha256": "a43b5a216b42dc73f4a6bbfc4c7ad80cfdfea6c27c57b01a13e5922086e0d996",
       "reviewed_functions": [],
       "decision": "Reviewed bounded native Handoff source projection and presentation. Exact status/adoption/guide semantics remain; no case/model/policy/architecture or independent evidence promotion.",
       "pre_v011_source_sha256": "de4ed27adc7380bfdbcf17a214fa37c72a84d5da5fc5dbe6868cf2533b5f8857",
@@ -2911,7 +2911,7 @@
     },
     {
       "path": "docs/agents-presentation/RECONCILIATION.json",
-      "sha256": "677e65589139f356bea81ec020a942240f4d7c2ab8af50d511aca6b9a98b0c10",
+      "sha256": "4634b48be0d1cac974eb476aca381f2d78cb28a315e13a323162640f4cfc9f0a",
       "decision": "Derived two-page Fall 2026 agent presentation and reviewed source/evidence reconciliation only; roles, implementation, locked proposal/studies, technical-map geometry and runtime remain unchanged.",
       "reviewed_functions": []
     },
@@ -2941,7 +2941,7 @@
     },
     {
       "path": "docs/runbook.md",
-      "sha256": "a981e193a140232a2cd8e41652ffda8d15015425cb8e17b819073b8e9baa6fb5",
+      "sha256": "d9e3177377efb30c5d05a612aae90eef247b348423cc9af61a76751e9095caa0",
       "reviewed_functions": [],
       "decision": "Software Review journey integration: preserve original records and permissions while moving the timeline into the review topic and retaining old links and saved tab order."
     },
@@ -2965,7 +2965,7 @@
     },
     {
       "path": "web/src/ai-project/boot.js",
-      "sha256": "2b7a6d05c94ae0bd585ac9df19d108a312facc69c656d6c1d75cf2e12b321de0",
+      "sha256": "4cb65d7224ef17ab4971b0517be66ef08f6466b2cbe28d29efb23280b54da65c",
       "reviewed_functions": [],
       "decision": "Software Review journey integration: preserve original records and permissions while moving the timeline into the review topic and retaining old links and saved tab order."
     },
@@ -2995,7 +2995,7 @@
     },
     {
       "path": "web/tests/project-reference-views.test.js",
-      "sha256": "6d7d60930c0dd7e109a421a7ae8ed1dc076420dfecf1c4665fa0e5b2a00c99a4",
+      "sha256": "f7284950231c3deabba458a3fbd16d91847ec6eb2f337cb6c6a8c1a1fe06fed4",
       "reviewed_functions": [],
       "decision": "Software Review journey integration: preserve original records and permissions while moving the timeline into the review topic and retaining old links and saved tab order."
     },
@@ -3007,7 +3007,7 @@
     },
     {
       "path": "web/tests/capstone.test.js",
-      "sha256": "a81671a9fd812e5b86a856a07be232218ac9def84f4ee87e1656cf71aae55032",
+      "sha256": "64f12c26bb4189f1af79854b687f0c48c91bf00149ef4c89522ac6661c7b60b8",
       "reviewed_functions": [],
       "decision": "Software Review journey integration: preserve original records and permissions while moving the timeline into the review topic and retaining old links and saved tab order."
     },
@@ -3088,6 +3088,39 @@
           "line": 118
         }
       ]
+    },
+    {
+      "path": "backend/src/saqr/language/extraction/quote_review.py",
+      "sha256": "414f556921c7034bed02df4985bf573d6f799c357f7967232379dc32b591ac96",
+      "reviewed_functions": [
+        {
+          "function": "review_tables",
+          "line": 153
+        }
+      ],
+      "decision": "Keep separately printed schedules and inventory checks inspectable. Repeated section totals stay out of payable amounts and supplier ranking."
+    },
+    {
+      "path": "backend/src/saqr/language/extraction/prose_quote.py",
+      "sha256": "de80a83b1f056eeccee7c9303daa05fd7b63515cdff190bbabb7923cd609bd4b",
+      "reviewed_functions": [
+        {
+          "function": "read_rates",
+          "line": 14
+        }
+      ],
+      "decision": "Read only complete, labelled robot quotations. Bind exact amounts, arithmetic and supplier facts to the text. Unknown wording stays in source review."
+    },
+    {
+      "path": "backend/src/saqr/language/extraction/pdf_quote.py",
+      "sha256": "4b97e9ce956f52c49d33a8353aa4b679de910ed210275ca5b062b0a53ceb3a9a",
+      "reviewed_functions": [
+        {
+          "function": "table_scope",
+          "line": 225
+        }
+      ],
+      "decision": "Check each item, quantity, rate, amount and supplier against complete PDF rows before buyer confirmation. Unresolved terms block comparison."
     }
   ],
   "source_base_main": "3b367604f3c2ede365985d5c545d10bd42cfb7b4",
@@ -3249,7 +3282,7 @@
     "sources": [
       {
         "path": "backend/src/saqr/language/extraction/commercial.py",
-        "sha256": "08a80a1c0814b04a9f005615285cf7ec5211e619f9e2c92894d2481dba1085ca",
+        "sha256": "6fa50c2a94a19c916b453b99e69f58f23c415eb126cf975ea4093060eb706d66",
         "previous_reviewed_sha256": [
           "7e985c86bb8442de419a54b1fd7bbb4d7663193c2f06da908530847b150c92cf"
         ],
@@ -3280,7 +3313,7 @@
       },
       {
         "path": "backend/src/saqr/language/extraction/price_tables.py",
-        "sha256": "920f6a5c2423ee6ced35f1f808e7b294753d647eb0c6df5af52796721840d4d9"
+        "sha256": "75840dab4a9701a9c201babd4a63d90cbdef0121720f9341d7fb69fcf11e7b15"
       },
       {
         "path": "backend/src/saqr/language/extraction/reply.py",
@@ -3298,7 +3331,7 @@
       },
       {
         "path": "backend/src/saqr/controls/local_workspace.py",
-        "sha256": "3a68124b19ee6ef6a5b7f1974947c4a889b0c605e1a41f40aed69dd85d9dcbf1"
+        "sha256": "644e7799074b0edec838734dde58b433838bf9abb382ae5062c79763a7f3fde0"
       },
       {
         "path": "backend/src/saqr/controls/provider_data.py",
@@ -3306,7 +3339,7 @@
       },
       {
         "path": "backend/src/saqr/workflows/agent_documents.py",
-        "sha256": "3fa4add64e9334ad4c0dcd8350add3db863870268e94600b0379081ee4bcdb1f",
+        "sha256": "ed069f303fca5a7799b0344d95ec73b8e44881884ac6b99a1fc3dcd918cb249b",
         "previous_reviewed_sha256": [
           "5512a14064bbb7678d5f7fa37ffe5818f83fb085534f7adfd6e02610339e973d"
         ],
@@ -3349,7 +3382,7 @@
     "sources": [
       {
         "path": "backend/src/saqr/contracts/commercial.py",
-        "sha256": "f0c5066f5483031b17e703a3f83560a0377a6bf00a942f976d30774ef8e05124",
+        "sha256": "22997dea865ccbf4923ce48ec57104a016ae95587227b32c2d37a595f4156442",
         "source_successors": [
           {
             "recorded_on": "2026-12-06",
@@ -3370,7 +3403,7 @@
       },
       {
         "path": "backend/src/saqr/language/extraction/commercial.py",
-        "sha256": "08a80a1c0814b04a9f005615285cf7ec5211e619f9e2c92894d2481dba1085ca",
+        "sha256": "6fa50c2a94a19c916b453b99e69f58f23c415eb126cf975ea4093060eb706d66",
         "previous_reviewed_sha256": [
           "7e985c86bb8442de419a54b1fd7bbb4d7663193c2f06da908530847b150c92cf"
         ],
@@ -3400,7 +3433,7 @@
       },
       {
         "path": "backend/src/saqr/storage/repository.py",
-        "sha256": "20deb0a1ff4070550870228e0789e7dfbe6a8b5abde76ea87a6541efed1b4040",
+        "sha256": "262e8631e69fa57c9eda785538fdf95412f1bb875b266a9877f974f72bc482b1",
         "previous_reviewed_sha256": [
           "e1c600e3f88f3d3cab874f053ab25b0c5ebe20393dfbbffd3501269cf203e55b"
         ],
@@ -6696,47 +6729,141 @@
       "web/tests/capstone.test.js": "44d1802055561e3400891c346cc1bc76c610ba56586b813b76a659f47696bd75"
     }
   },
-  "anlp_questions_followup": {
+  "code_map_followup": {
     "reviewed_on": "2026-12-17",
     "source_base": "d8ba03c60e2bba7fbf3db2c38625e5f2a0cafaf6",
     "predecessor_sha256": "e68b9f0b695b9ee0721b852bbb6e8a77d6f7b0f7eb9e8a2cbb3e0b8975dcab7f",
+    "scope": "Code Map follows ANLP Presentation. Workflow and Map Reference use the existing Fall reader lifecycle and the same committed index. The three assignments, role relationships, source evidence and selected master checklist are preserved.",
+    "prior_sources": {
+      "web/src/ai-project/project-workspace.js": "9fdedbe503480225b28ecaba83c20f72f28ebd1cc7a3f72c67913df935621df1",
+      "web/src/ai-project/project-document-navigation.js": "681e61f7a5caaf9fe31368a3fac68c5c1aea0fc724c177686041eff62846a044",
+      "web/src/ai-project/project-document-views.js": "45992de0c72a8556028ec8b597535a2ec0626ff9417d95065f1c281d270d97c8",
+      "web/tests/fall-document-tabs.test.js": "816cf25691d9732b7d2e3ebebe9cf787fea2691a2257b2af4c98c7246c6f172e",
+      "docs/agents-presentation/RECONCILIATION.json": "cb82b258a1923869143121feb31b790118360cfceeaace3a2c95914277247572",
+      "docs/runbook.md": "668358ae1ab6daebbc861eab759762e42010af14b20526bca24eb23045732d1d",
+      "web/src/ai-project/boot.js": "2b7a6d05c94ae0bd585ac9df19d108a312facc69c656d6c1d75cf2e12b321de0",
+      "web/tests/project-reference-views.test.js": "6d7d60930c0dd7e109a421a7ae8ed1dc076420dfecf1c4665fa0e5b2a00c99a4",
+      "web/tests/capstone.test.js": "a81671a9fd812e5b86a856a07be232218ac9def84f4ee87e1656cf71aae55032",
+      "docs/architecture.md": "6073598034471d134ca2a27b839770f19a3d539608a1b5056cdb91ce0641488c",
+      "docs/implementation-status.md": "b4c8cea58b6796c0e33ac7e6d05b04f703625a594639da861369f4bef69dba8e"
+    }
+  },
+  "anlp_questions_followup": {
+    "reviewed_on": "2026-12-17",
+    "source_base": "d8ba03c60e2bba7fbf3db2c38625e5f2a0cafaf6",
+    "predecessor_sha256": "5767a2d04fadf4ad30e9d8d2f1a53f221ac00063171d56f42fa7cd6e3d545bf1",
     "scope": "Clarify the two rule sets on slide 5 and add 21 questions. Preserve the submitted report, earlier questions, study evidence and master ledger.",
     "prior_sources": {
-      "docs/architecture.md": "6073598034471d134ca2a27b839770f19a3d539608a1b5056cdb91ce0641488c",
-      "docs/runbook.md": "668358ae1ab6daebbc861eab759762e42010af14b20526bca24eb23045732d1d",
-      "web/tests/fall-document-tabs.test.js": "816cf25691d9732b7d2e3ebebe9cf787fea2691a2257b2af4c98c7246c6f172e",
-      "docs/agents-presentation/RECONCILIATION.json": "cb82b258a1923869143121feb31b790118360cfceeaace3a2c95914277247572"
+      "docs/architecture.md": "6f19a0b31052a9825b76ecee8f39fd4c3f4702612584b980b0b1a2335104c994",
+      "docs/runbook.md": "14d6efb334d908115c4147ab5c3f775363fe5001ec2e949669c81d06c6f0ef9e",
+      "web/tests/fall-document-tabs.test.js": "f87efdf835f1ec1b18bb6c6fe3fb8cc6b0ccd12afc53d78c5137b7c3c6c8172f",
+      "docs/agents-presentation/RECONCILIATION.json": "c13b6e631644c9aa547da159d0af3d01ae2e0df13001198f37ef01d0347e33d5"
     }
   },
   "anlp_ten_slides_followup": {
     "reviewed_on": "2026-12-17",
     "source_base": "34cf002719ceec6364fc8bf03e6c55b44299b8a8",
-    "predecessor_sha256": "8adb3d08eaa3d335ff619ab2a5f08ca6ab66d5a2c11e210e2ebfd4a3f714eb6d",
+    "predecessor_sha256": "b9124355789998e4acc7653211a6037989c1945a492c42f1b3702217adb370e2",
     "scope": "Condense the presentation to ten slides. Keep the original submission, both demonstrations, all 60 answers, study records and master ledger intact.",
     "prior_sources": {
-      "docs/architecture.md": "1a335ee189dd6791dc489f320f20986d989f32b124ff143718c2ad866d6496eb",
-      "web/tests/fall-document-tabs.test.js": "2d1d08ed2652a7cddda8c8c9bbb4327e685e9f1b6e2ad409d9241d142dc62e09",
-      "docs/agents-presentation/RECONCILIATION.json": "91cd94198040dd159ed6759248f7c51f24ed2f7528070d11f9cc31a5f9e5fa83"
+      "docs/architecture.md": "c1653841c4354acb2801446ba4e385d0ba1e7e4555e14f60bc4c2cff5a0b0ddd",
+      "web/tests/fall-document-tabs.test.js": "383683e91f5f40dbf4465467ae97fc2038a3553b21450331af10dbf4642b8611",
+      "docs/agents-presentation/RECONCILIATION.json": "f3dc852a050c682acc66f2cf025dfa0a84fe4bba2da668a8395d30daf7fb9e33"
     }
   },
   "anlp_agents_opening_followup": {
     "reviewed_on": "2026-12-17",
     "source_base": "341f81f7ca9c247c611e091bfdf0542a3974de4b",
-    "predecessor_sha256": "9aea328f77cd9ef3d8478a0607870de3cf7f72d7ac9fc55f7c56957ba48d1248",
+    "predecessor_sha256": "0f827cec2bf1dcc11df2f53cd211cf8d8a600f68a7df3f51d59450baea1859bf",
     "scope": "Introduce the four agents and two NLP tasks, then explain the reason for each comparison before the findings. Keep the original submission, both demonstrations, all 60 answers, study records and master ledger intact.",
     "prior_sources": {
-      "docs/architecture.md": "30e2db9d8fadca9925951946a0fe89905eebd19440bbba216b5d30f01f9e4b5f",
-      "web/tests/fall-document-tabs.test.js": "f2753776f7db191a0f43b22606e41b1734eb1eea98cbb5044301d0c7ebce325c",
-      "docs/agents-presentation/RECONCILIATION.json": "d7ca05c213dcfd8d35782dba7d58d1afe0edc58304d0c05389bea82ccd0f8de5"
+      "docs/architecture.md": "58eb051fd6465c490959beac1116ff1e92438f69e83f6fdb8a0ebde6b366f384",
+      "web/tests/fall-document-tabs.test.js": "83ad6dd1eb4c1d589f3c103af77bb3089b7bda3def818806ec0ba4e3c6b57051",
+      "docs/agents-presentation/RECONCILIATION.json": "ac38c4ce29aa936aa57fae8fc37d1bca5ae598b401fa2b5f9ec7ffc021b8a256"
     }
+  },
+  "specialist_results_followup": {
+    "date": "2026-12-17",
+    "scope": "Two supplier documents in Commercial chat, source-linked draft results and read-only NLP tables in both specialists. No change to ranking authority, assessment outputs or the master ledger."
   },
   "anlp_slide_three_followup": {
     "reviewed_on": "2026-12-17",
     "source_base": "baf32162a535c30496a9466a0d917d3d7132d156",
-    "predecessor_sha256": "b7d2c4c6e90e34be1f9f6161f795f00c8453eb4bed7228934f8fafb3c0a93f00",
+    "predecessor_sha256": "ecead515190a398578e4e97d3df5619a7f9741decfb00a14c094182a95c6132e",
     "scope": "Add two small agent workflows beneath the original comparison on slide 3. The example, report, experiments and buyer controls remain unchanged.",
     "prior_sources": {
-      "web/tests/fall-document-tabs.test.js": "6728cb7a3546f6366e0da4770775f8e13fa7c4861cf8a6c2994a38d61af8592e"
+      "web/tests/fall-document-tabs.test.js": "a3ee5073267bb4bce5dd4070bf7fb730d5f918393598c7f34b15e4b4d34f440a"
     }
+  },
+  "anlp_metrics_followup": {
+    "reviewed_on": "2026-12-17",
+    "source_base": "32497c7c3fbb2c7ca148eaa8a3e218b43f363980",
+    "predecessor_sha256": "14e82e1ee23bf4c12d1f791e3e9df54f9b51960d4d3349b8c7783b718bfd9927",
+    "scope": "Append slide 12 with the two diagnostic tasks, F1 calculated from Table 2, its narrative and four questions. Preserve the submitted report, first eleven slides, both demonstrations, original answers, study results and master ledger.",
+    "prior_sources": {
+      "docs/architecture.md": "f775085956c6572cee23b353dd7d7faca730eed6fc654de0715058508d938f33",
+      "docs/runbook.md": "3925137435fc83a852857151fed648558b08b79ce7a11a2a83e28b0d5669f507",
+      "web/tests/fall-document-tabs.test.js": "c5e88d58b643e3f2164290ef1e5b19c19fad1164b5adde5f708c2ee2e5d79eb7",
+      "docs/agents-presentation/RECONCILIATION.json": "68507bc0f70f74bf34439b0a0bcd9e32250f6fdeb8d04790d7eb9c8fdf26b1a1"
+    }
+  },
+  "anlp_followup_metrics_comparison": {
+    "reviewed_on": "2026-12-18",
+    "source_base": "32497c7c3fbb2c7ca148eaa8a3e218b43f363980",
+    "predecessor_sha256": "9e5c496ae316cb7e698e1e4f4bba16d7157c105441db6b13d124c3777d9536a4",
+    "scope": "Show the submitted scores beside the 15 December Amazon, CanadaBuys and AI quotation metrics on slide 12. Update its narrative and related answers. Preserve slides 1–11, the submitted report, original experiments and master ledger.",
+    "prior_sources": {
+      "docs/architecture.md": "934b0ba92e847a9f2f2749b85868d22f28b5f734a68309a5f4acf7f7b2448718",
+      "docs/runbook.md": "927301a74fe19ac47f77ebdaa2adfa6b6638dc54be7aadef6d304e83f558868b",
+      "web/tests/fall-document-tabs.test.js": "2c9fd37d458bcd13bcad2435480e2a81049c0310c78dbb7d1627cb37d4d2598e",
+      "docs/agents-presentation/RECONCILIATION.json": "27e9aa83f324d45ff783cd166d7bd7ad76b24d2b7964dee5a3ab8db0938dab4c"
+    }
+  },
+  "commercial_recommendation_review": {
+    "reviewed_on": "2026-12-18",
+    "source_base": "32497c7c3fbb2c7ca148eaa8a3e218b43f363980",
+    "predecessor_sha256": "d634eb0d1982e88e236fc60fd5afea7b53dc479c689120498545c7307986d11e",
+    "scope": "Explicit split headings, source-linked item comparison, buyer review, current case recommendations, coverage and separate diagnostic tables. Existing financial controls, permissions, live data, published work and research methods remain unchanged.",
+    "prior_sources": {
+      "backend/src/saqr/language/extraction/commercial.py": "08a80a1c0814b04a9f005615285cf7ec5211e619f9e2c92894d2481dba1085ca",
+      "backend/src/saqr/language/extraction/price_tables.py": "920f6a5c2423ee6ced35f1f808e7b294753d647eb0c6df5af52796721840d4d9",
+      "docs/agents-presentation/RECONCILIATION.json": "31a12b04103f59cbfa07286ba5e32062083a110211294f36245e0da7a0ea09f0",
+      "docs/architecture.md": "330cbd46e72dd2f84dd1a7f83aa1aee86ddac9bbede6b39ddfba784f87cc218e",
+      "docs/implementation-status.md": "8b6ef572cdd33ba33278424157203355e25b8ccc8369e256a04030eb91cfe8f6",
+      "docs/runbook.md": "24eae4dda884b06547acce5f15a254a5e747a2e42885bcdd0f1c9f22942d3469",
+      "tests/unit/test_explicit_price_columns.py": "7ef8c53c84f7b7371c321f1b5529f27222f081c0f0636b7b35bc1e5d86543635",
+      "web/scripts/nlp-results.mjs": "664f4e08431c2c11f2b21aeb15426f2102686de1808b07ca5c94c1b2e34869f0",
+      "web/src/agents/guide-content.js": "c039848d2276f54833de80e4bfd93de95c05fe6e6ef3c742b2c25f0ababc8737",
+      "web/src/agents/nlp-results.js": "1b3c8a2e1ec96a2c8029467d16e64c0c10d24f19083dd7f1e56890938f7eeb8a",
+      "web/src/agents/nlp-saved-tests.js": "8aec38d43f15f9d376fa146dee2d196f4ab607cca7b33ea6e9d7a0ff28e62fce",
+      "web/src/agents/quote-pair.js": "0b0a35480268552e9c8ff2811c09b9b68b06fbbd2c91a9459c34aef2f146f941",
+      "web/src/agents/specialist-results.css": "5e16af79745a4a686b5414e7c4485e7067025aa026852e1489ccc8e344f9908e",
+      "web/src/agents/specialist-results.js": "c0e5d2e7d631dc8c562b79d6d603837b7e853fa1f05fc3100c90639bc942b0cb",
+      "web/src/agents/workspace.js": "fcaf847efdb51a9b73e94b6510479d9d7b104033bf3adf6d3d53eaefe2cfcffc",
+      "web/src/app.js": "076b1a53825bda0ac094c7a89246cd1b941712089d288642b3ea5a1aa14a1ae2",
+      "web/src/cases/workspace.js": "8182f5637f84ef13145bdd09d05d1a87c4e6618e69f744c7b4ea70b74c84affa",
+      "web/src/comparisons/table.js": "a23be463319ca1f363ae20b7df8bd60edd1498c83d1ad98e0a117254919c82b4",
+      "web/src/settings-center.js": "b02c3ff01da25de65823d3805ed5a971fa9c9f7f0a68b4320f36dc30f2aef10f",
+      "web/src/software-review/evidence/supplier-intelligence-alignment.json": "22bfdca26e88c9d55ed60a48e28278e77412d65f7bcf864d367b3f9601f768ac",
+      "web/src/software-review/report.html": "3e40c8a7b222897e5ad19ae5324e72b996d080b4eeaf88c13eb6e47d203b5593"
+    }
+  },
+  "commercial_schedule_review": {
+    "reviewed_on": "2026-12-18",
+    "source_base": "32497c7c3fbb2c7ca148eaa8a3e218b43f363980",
+    "predecessor_sha256": "30694e36e5748beabfe8fb5477ef6019f920de7af29872a6a3b0f1fe87270d9e",
+    "scope": "Local price extraction, original-source checks, provisional schedule reconciliation, terms, separate diagnostic coverage, and buyer review. No assessment, award, model, export or release permission changed."
+  },
+  "commercial_rate_review": {
+    "reviewed_on": "2026-12-18",
+    "source_base": "32497c7c3fbb2c7ca148eaa8a3e218b43f363980",
+    "predecessor_sha256": "13ae36d49684bb78f9ba5c9cd4bd2f12b70b24df047db26d3aebf019833b5884",
+    "scope": "Opt-in R6 classroom brief, local source checks, two original files and buyer confirmation. Existing qualification and comparison controls govern the result. No purchasing, external messages, inference or assessment changes."
+  },
+  "commercial_pdf_review": {
+    "reviewed_on": "2026-12-18",
+    "source_base": "32497c7c3fbb2c7ca148eaa8a3e218b43f363980",
+    "predecessor_sha256": "65f56b7c391a786b41cc5aef06a25fa2273191694f09be24640e0eb7a800e69b",
+    "scope": "Two PDF originals, full text and cell checks, buyer-confirmed matched scope and tax-inclusive totals. Existing qualification and comparison controls govern the result. No purchasing, external messages, inference or assessment changes."
   }
 }

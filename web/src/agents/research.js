@@ -607,6 +607,7 @@ function renderResearchLayout({messages = '', composer, details, title = '', con
       <nav class="sheet-navigation explore-details-nav${data ? ' has-working-limits' : ''}" aria-label="Research details sections">
         <button type="button" data-agent-section="${sources}" aria-current="page">Sources</button>
         <button type="button" data-agent-section="${usage}">Run &amp; usage</button>
+        <button type="button" data-nlp-results="research">NLP Evaluation</button>
         ${data ? renderCaseLimitsLink(data,{tab:true}) : ''}
       </nav></header>
       <div class="sheet-viewport">${details}</div>

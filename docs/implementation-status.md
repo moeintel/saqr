@@ -1,5 +1,79 @@
 # Saqr implementation status
 
+## Single-item commercial scans · 18 December 2026
+
+A [bounded table reading](../backend/src/saqr/integrations/documents/scan_table.py) supports new, single-page US-dollar scans with one product, explicit shipping and tax. [Price checks](../tests/unit/test_scanned_item_prices.py) cover reordered fields, matching codes, totals and conflicts. The four pack tabs show only the selected case with compact source controls. Study results remain on the separate specialist dashboards. The price comparison alone does not establish commercial eligibility, current availability or independent NLP accuracy.
+
+## Comparing two verified PDFs · 18 December 2026
+
+Commercial Intelligence shows the quoted terms, differences, page evidence and buyer actions in the selected pack. Decision distinguishes a price lead from a recommendation on hold. The [display checks](../web/tests/quote-terms.test.js) cover model conflicts, equipment and credit differences, material choices, one-sided evidence, supplier order and changed sources. This rule-based comparison can miss unfamiliar wording and does not establish technical equivalence or extraction accuracy. Earlier analyses and study results remain unchanged.
+
+## NLP Evaluation dashboard · 18 December 2026
+
+Supplier and Commercial Intelligence share a read-only overview. The recommendation pack now includes its case section only. [Case results and study tables](../web/src/agents/nlp-results.js) distinguish current evidence, the [submitted diagnostic](assessments/applied_nlp/submission-2026-12-10/report.json), the 15 December presentation follow-up and pending independent measures. [Display checks](../web/tests/nlp-dashboard.test.js) cover the submitted numbers, missing labels, source changes and withheld rankings. This change supplies no independent judgments, assessment revision, supplier promotion or new research result.
+
+## Saved pack switching · 18 December 2026
+
+The four Commercial Intelligence tabs share a verified PDF reading. Decision aligns both prices, price scores and coverage. Offers keeps the same supplier order. NLP results separates field counts from reviewed condition accuracy. Evidence groups originals, cited entries and pages. Original reviews without a stored comparison remain identified. The native case, original analyses and scoring rules remain unchanged.
+
+In an isolated local check, six repeat equipment-pair requests took 40–45 ms each, after a full read of the nine pages. No further OCR page calls were observed. These are local request timings, with no network provider, and do not establish an end-to-end performance guarantee.
+
+## Independent condition review in Commercial Intelligence · 18 December 2026
+
+Eligible saved PDF pairs now support a local review in **NLP results → Condition accuracy**. The controller can import two blind reviews of each PDF, resolve differences, freeze the reference, save matching progress and score all predictions. Each version is retained separately. The score covers material commercial conditions. Price extraction, ranking, coverage, official study metrics and buyer authority remain unchanged.
+
+Isolated fictional tests exercised matching, missed conditions on a quote with no predictions, stale submissions, rejected cross-supplier matches, explicit empty references and history. Local PDF replay checks exercise the reader and the blank review flow. No independent human labels or measured accuracy for the historical quotes have been supplied. Reused documents and repeated runs do not increase the number of independent test cases. These retrospective checks cannot establish held-out performance or faculty acceptance.
+
+## Case measurements in the recommendation pack · 18 December 2026
+
+Commercial Intelligence shows per-supplier and combined counts for readable pages, OCR, cited entries, itemized prices, complete rows and questions. Paired project and trade-in reviews use their respective term and price fields. The tabs separate the ranking rationale, original supplier schedules and questions, measured coverage and supporting excerpts. Earlier reviews keep their stored content and current source checks. Missing reference labels still prevent an independent accuracy score. These display changes do not change extraction, scoring or purchasing authority.
+
+## Recommendation packs across cases · 18 December 2026
+
+Commercial Intelligence lists paired reviews by case and run. Each link reopens the selected review. The list separates saved results, reconstructions and older reviews without available comparisons. Isolated local checks of the public equipment and compressor pairs below compared the same saved PDFs a second time. Both retained the original scores and winner in a separate run, including the net balance after trade-in. The checks created no recorded quotations or supplier messages. These are software checks using the same documents, with no independent accuracy assessment.
+
+## Recommendation pack and saved NLP results · 18 December 2026
+
+The pack now separates Decision, Offers, NLP results and Evidence. Saved runs reopens case reviews by request and time. Study tests remains a separate academic view. An isolated replay of the two public project quotes below retained two distinct runs, the same price scores and a working history selector. Repeating an existing request did not duplicate a review. The paired reader rejected a changed winner. Older rows were left intact and reconstructed results are labelled. Supplier search history uses previously saved receipts subject to current access and scope. These functional checks do not measure extraction accuracy.
+
+## Project prices in paired PDF review · 18 December 2026
+
+The local reader now checks printed project totals and repeated summary rows alongside existing itemized and trade-in paths. An isolated test used the [West Dundee public meeting packet](https://cms3.revize.com/revize/dundee/Documents/Government/Agenda%20%26%20MInutes/2024/06-03-24_RBMAgendaPACKET%20%282%29.pdf#page=115), pages 115–116. It recovered both printed prices without manual price entry and returned a quoted-price comparison. Currency was inferred from dollar signs and US addresses. Tax and differences in included work remained open. This functional check establishes neither universal extraction nor independent accuracy. The NLP table measures field coverage across the two originals. Precision, recall and F1 require independent labels.
+
+## Scanned trade-in quotations · 18 December 2026
+
+The local commercial reader now detects numbered scans. In an isolated replay of two public equipment PDFs, it reconciled the equipment amount, trade credit and balance on both. [Regression tests](../tests/integration/test_trade_in_quotes.py) exercise the two supported layouts, conflicting amounts, changed sources, ties and differing scope. Scope matching here requires a common municipal destination, a single unit and a common printed equipment dimension. The pack reports the relative quoted price and separates it from award readiness. Different traded assets, OCR disagreements, tax treatment and offer validity still require buyer review. Field coverage on these examples supplies no independent precision, recall or F1 estimate.
+
+## Two PDF quotations · 18 December 2026 · isolated local check
+
+A new Commercial Intelligence chat can use the [local PDF reader](../backend/src/saqr/language/extraction/pdf_quote.py) to propose matching item requirements without retyping prices. The buyer checks the complete scope and terms before saving. The [reader checks](../tests/integration/test_pdf_quote_comparison.py) cover original file verification, column variants, disagreement and holds.
+
+The isolated trial used the [fictional handoff input](handoff/fixtures/supported-price-columns.pdf) and a second fictional PDF with the same items in reverse order, different headers, rates increased by 6% and explicit 5% VAT on the subtotal. The native decision recommended B at AED 83,200.00 over A at AED 92,601.60. Lowering A’s rates in a separate PDF reversed the result. A changed quantity, missing tax or conflicting total prevented confirmation. These checks establish software behaviour for supported tables. Scans, unsupported layouts, uncertain price conditions and incomplete matches still require review. Live coverage and arithmetic do not establish extraction accuracy or independent NLP scores.
+
+## Automatic R6 quote comparison · 18 December 2026 · isolated classroom test
+
+In a new Commercial Intelligence chat, the fictional [Cedar](../tests/fixtures/fall-2026-r6-quotes/assets/cedar-01.txt) and [Falcon](../tests/fixtures/fall-2026-r6-quotes/assets/falcon-01.txt) text files supplied the prices, tax and supplier facts. The buyer selected the R6 brief and confirmed the source review. Both met the 12 mandatory conditions. Cedar scored 100.00 at AED 145,950 and Falcon scored 95.86 at AED 152,250. The pack recommended Cedar for buyer review. The difference was AED 6,300 including VAT.
+
+A separate local test lowered Falcon’s quoted rate and recalculated its printed total. Falcon then led. A late delivery left one eligible supplier and held the decision. A mismatched grand total prevented combined confirmation. [Reader tests](../tests/integration/test_automatic_quotes.py) cover changed terms and incomplete sources. The NLP figures describe linked evidence, citations and arithmetic. Independent accuracy on unseen quotes remains unmeasured. The shortcut is limited to complete labelled R6 text quotations. Existing PDF and manual reviews remain available.
+
+## Commercial schedule checks · 18 December 2026
+
+The local reader retains bounded multiline configurations, explicit currency labels, sub-item numbers and a bare unit rate under matching currency headers with a denominated total. The pack separates overlapping schedules, inventory differences, payment, delivery, support, certificate dates and tax checks. Candidate row counts are layout diagnostics. They cannot establish recall on unseen documents or authorise ranking. Unrecognised layouts, loose inventory matches, images and scope equivalence still need a buyer check.
+
+## Commercial recommendation pack · 18 December 2026 · local source
+
+[Commercial chat and Decision](../web/src/agents/recommendation-pack.js) show the missing checks for an incomplete pair. A current decision shows the commercial score and its inputs, mandatory checks, open questions and supported price differences. Recording one quotation invalidates the other draft. The buyer can request another local review for that document. [Reader tests](../tests/unit/test_explicit_price_columns.py) cover offset and wrapped price headings, exact sources, ambiguous units, mixed currencies and repeated rows. Earlier drafts retain their original results.
+
+An isolated two-supplier browser check used the fictional [R6 assets](../tests/integration/test_r6_quote_assets.py) with reviewed structured terms, confirmed requirements and current supplier checks. Cedar and Falcon had four matched lines. The native decision recommended Cedar for buyer review at AED 145,950 versus AED 152,250. A different case with a missing price breakdown withheld scores. The R6 exercise used the fixture's reviewed values. It does not establish automatic extraction accuracy on new documents. No live quotation, supplier contact, study rerun, runtime restart or academic revision followed.
+
+The NLP view distinguishes live extraction coverage from scores on the 10 December author-labelled examples. Field F1 uses the archived counts. The 15 December results are separately identified as reported follow-up results on ANLP slide 12. Critical-condition F1 on new offers and graded supplier retrieval scores still need reference labels.
+
+## Commercial chat and NLP results · 17 December 2026
+
+Commercial Intelligence accepts two supplier documents in chat and displays both native draft reviews, including source wording, checked amounts and unresolved terms. Supplier Intelligence shows the current search methods, records, supplier counts, available source scores and condition coverage. Both views also expose the [10 December diagnostic](assessments/applied_nlp/submission-2026-12-10/report.json) with its original labels and limitations.
+
+An isolated browser check assigned test identities to two encodings of the same handoff offer to exercise the two readers. The PDF table returned AED 83,200.00. The text transcription lacked positioned price columns and its calculated total stayed unknown. Both drafts remained on hold. No new model run or live search was performed. This UI check adds no independent quality evidence and changes no checklist disposition.
+
 ## Supplier Intelligence · 16 December 2026 · Desktop
 
 The shared shortlist retains source identity across Research, direct Qualification and comparison-first checks. Sixty-four fictional checks covered source dates, withdrawal, exact units, quantity, conflicting claims, retry, access and recovery from the previous schema. A three-month warranty could not satisfy a three-year condition. A generic heading could not turn a supplier’s own insurance statement into proof from the issuer. A promise at 500 units did not establish delivery at 200. One confirmed offer for 200 met the supplier conditions yet remained commercially incomplete.
@@ -1480,3 +1554,7 @@ The proposed driver requires its complete source-linked AI audit and separately 
 The 10 December local CPU diagnostic already completed and was published separately from main. Its [immutable result](../evaluations/nlp/results/diagnostic-pilot-2026-12-10/result.json) has SHA256 `294af50ef71a512b6af974c1a3eb0434a9d73cfb01711db4b103fa402e3f2fd5`. All 40 rankings, 10 quotation-rule outputs and 30 paired differences were rechecked without inference. On ten exposed authored photography queries/documents, Recall@3 is 0.60 BM25, 0.80 hybrid, 1.00 hybrid plus TinyBERT and 0.90 hybrid plus MiniLM. On five separate authored furniture quotations, exact field agreement remains 16/20 versus 19/20. AI review is unblinded/non-independent; both original-label disputes and the weak lexical baseline are disclosed.
 
 Exact assessed code/evidence is `e8246ef005244aa53c71869aec85ac23cbd1661e`; the already-exported report/PDF is publication `d0bf508e74baab3157defae6126010f4e7a808bf`. [Current native report binding](assessments/applied_nlp/submission-2026-12-10/NATIVE_PUBLICATION.json) selects it without rewriting the 8/9 December editions. No new model run, download, live-case action, server restart or master closure occurs. Independent R6, held-out/human quality and K2 comparisons remain open. Earlier dated preparation notes retain their event-time meaning.
+
+## Fall 2026 Code Map · 17 December 2026
+
+The [native reader](../web/src/ai-project/README.md) uses the reviewed MoeView snapshot of `34cf0027`. All 124 steps across 13 workflows match their committed source lines. The initial scan found 1,677 files, four missing previews and ten unresolved imports. The [reviewed reference pass](runbook.md#code-map) verified each import and its named exports against Git. It added six destination files and text previews of two Word documents, one worksheet and a large HTML design. All 1,683 entries now open. The 175 routes and 2,217 import links include five test references into History. The six added destinations show only the reviewed incoming links. The map excludes uncommitted changes and does not establish runtime coverage or change the master checklist.

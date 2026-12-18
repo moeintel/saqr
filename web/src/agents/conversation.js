@@ -1,3 +1,4 @@
+import {quoteControls} from './quote-pair.js';
 import {roleLabel,capabilityTabs} from './roles.js';
 import {workSymbol,renderSheetNavigation} from './working-sheet.js?v=20261011-icon-placement';
 import {badgeConnections} from './badges.js?v=20261011-icon-placement';
@@ -172,6 +173,10 @@ export function sendOnEnter(event, busy=false) {
   const input=event.target,form=input?.form;
   if(input?.tagName!=='TEXTAREA'||!['agent-direct-form','agent-conversation-form','research-prepare-form','goal-start-form','goal-chat-form','research-chat-reply','research-fresh-form'].includes(form?.id))return false;
   event.preventDefault();
+  if(form.elements?.files?.files?.length && form.querySelector('[data-quote-files]')) {
+    if(!busy&&!event.repeat)form.requestSubmit();
+    return true;
+  }
   const button=form.querySelector('button[type="submit"]');
   if(busy||event.repeat||input.disabled||!button||button.disabled)return false;
   if(!form.reportValidity())return false;
@@ -317,8 +322,8 @@ export function specialistChatEntry(stage, {allowAttachments=false}={}) {
       <label for="agent-start-message" class="sr-only">Message ${e(name)}</label>
       ${input.replace('name="message"', 'name="description"')}
       <div class="specialist-entry-tools">
-        <span class="small-note">Send shares recent chat messages with the configured AI service.</span>
-        ${allowAttachments ? attachmentTools() : ''}
+        <span class="small-note" data-chat-note>Send shares recent chat messages with the configured AI service.</span>
+        ${stage==='comparison' ? quoteControls(null,allowAttachments) : allowAttachments ? attachmentTools() : ''}
         <button class="text-button" name="mode" value="case" type="submit">Save as a task</button>
       </div>
       <p class="form-error" role="alert" hidden></p>

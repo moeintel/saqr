@@ -1,4 +1,5 @@
 import {capabilityOf} from './roles.js';
+import {latestPair} from './quote-pair.js';
 import {requirementText} from '../cases/presentation.js';
 import {renderFamilyIcon} from '../icon-library/icons.js';
 import {decisionIsStale, escapeHtml as e} from '../comparisons/table.js?v=20261009-integration-repairs';
@@ -84,6 +85,25 @@ export function sheetModel(data,stage,supplierId=null) {
     rows=(offer?.lines||[]).slice(0,3).map(line=>row(line.description||line.category||'Service line',line.quoted_total==null?'Amount not stated':`${textValue(line.quoted_total)} ${offer.currency||'currency unstated'}`,'Source',line.source?`data-analysis-source="${e(latest.id)}" data-source-page="${e(line.source.page)}" data-source-excerpt="${e(line.source.excerpt)}"`:`data-agent-section="${tools(stage)}"`));
     label=all.length?'Review offer and questions':'Choose an offer';note='Supplier terms and buyer assumptions remain separate. Recording is not approval.';
     status=assessment?.commercial_action==='HOLD'?'Hold':latest?.status==='recorded'?'Recorded':'To review';
+    const pair=latestPair(data);
+    if(pair.length===2 && pair.every(a=>a.body?.trade_review && a.status==='proposed' && a.is_stale===false)){
+      status='Buyer review';
+      summary='Open the recommendation pack to verify both original PDFs and compare the quoted balances.';
+      metrics=[[pair.length,'equipment offers'],[pair.filter(a=>a.body.trade_review.balance!=null).length,'balances read'],
+        [pair.reduce((n,a)=>n+a.body.assessment.questions.length,0),'reader questions']];
+      rows=pair.map(a=>row(suppliers.find(s=>s.id===a.supplier_id)?.name||'Supplier',
+        a.body.trade_review.item,'View pack','data-quote-open="pack"'));
+      note='Check the trade-in descriptions, validity and tax before any award.';
+    }
+    if(pair.length===2 && pair.every(a=>a.body?.pdf_review && !a.body.trade_review && !a.body.pdf_review.items.length &&
+        a.status==='proposed' && a.is_stale===false) && !data.quotations?.length && data.documents?.length===2){
+      summary='Open the recommendation pack to compare quoted totals, scope, supplier price scores and terms.';
+      status='Buyer review';
+      metrics=[[pair.length,'PDF quotes'],[new Set(pair.map(a=>a.supplier_id)).size,'suppliers']];
+      rows=pair.map(a=>row(suppliers.find(s=>s.id===a.supplier_id)?.name||'Supplier',
+        data.documents.find(d=>d.id===a.document_id)?.filename||'PDF','View pack','data-quote-open="pack"'));
+      note='Prices and terms are checked against both originals when you open the pack.';
+    }
     const decision=data.latest_decision_package;
     if (decision && !decisionIsStale(data, decision)) {
       const comparison=decision.comparison||[];
