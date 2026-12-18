@@ -176,7 +176,7 @@
       "blob": "3c627ef1dff7759bb83337503bb504e275d94b01",
       "path": "docs/implementation-status.md",
       "line": 356,
-      "sha256": "b31c1b948d2b1b8581409d305f9240c5220ead5d6ad1446520bfba230ef9a57a",
+      "sha256": "2a5726b1293e3b86fcfc1e4e388f9c8967923e413d42fdd6c1c8d4e64fe721ac",
       "expected_line": "Both methods received the identical complete page-preserving derivatives used previously: 1,809, 18,256 and 52,902 recovered characters across one, six and twenty original pages. Native page/text equality and a reversible reconstruction of all recovered text were checked. The same 30 source-anchored assistant-authored criteria were retained before dispatch. These previously inspected historical quotations remain exploratory examples outside frozen R6, not independent labels or unseen test evidence."
     },
     {
@@ -850,7 +850,7 @@
       "blob": "3c627ef1dff7759bb83337503bb504e275d94b01",
       "path": "docs/implementation-status.md",
       "line": 358,
-      "sha256": "b31c1b948d2b1b8581409d305f9240c5220ead5d6ad1446520bfba230ef9a57a",
+      "sha256": "2a5726b1293e3b86fcfc1e4e388f9c8967923e413d42fdd6c1c8d4e64fe721ac",
       "expected_line": "Exactly three new initial `commercial-extraction-v2` calls ran in a separate comparison case, with no retry or old allowance reset. All returned terminal provider responses and reported usage, then failed native validation: Brown at quantity/unit consistency with the cited source; PlayPower at missing or duplicated complete price-row coverage; Sovereign at a reported source-currency conflict. No AI offer was published. Only the first rejection is observed; rejected full response bodies remain unavailable under the existing metadata-only receipt design, so their partial semantic accuracy and complete causes are not reconstructed."
     },
     {
@@ -917,7 +917,7 @@
       "blob": "c93f494e6aa0f683799ff7df8ca3323b54dac619",
       "path": "docs/architecture.md",
       "line": 776,
-      "sha256": "2bd91b565ac1b6b0a7c27052c3f13f7ce3223b8bf3a5bb89476cfccc2d1a05e7",
+      "sha256": "1d4bcf6487a5168ecf8e8992792f1c0b900067e85eac39d2a859bb3a6366ae7e",
       "expected_line": "Comparison presentation resolves each saved row against its recorded supplier and quotation revision, including historical packages. It never combines an earlier calculated total with newer offer fields. Shared writing controls use provider-neutral AI wording; recorded generation details retain the actual provider and model. Historical byte checks retain exact old inputs separately from current behavior tests."
     },
     {
@@ -1385,7 +1385,7 @@
       "blob": "c93f494e6aa0f683799ff7df8ca3323b54dac619",
       "path": "docs/architecture.md",
       "line": 418,
-      "sha256": "2bd91b565ac1b6b0a7c27052c3f13f7ce3223b8bf3a5bb89476cfccc2d1a05e7",
+      "sha256": "1d4bcf6487a5168ecf8e8992792f1c0b900067e85eac39d2a859bb3a6366ae7e",
       "expected_line": "The [Fall 2026 Final Proposal](reference/fall-2026/saqr-fall-2026-final.pdf#page=13) Annex A–1 through A–7 specifies the Production target. The CPU app, worker and SQLite own the case and execution controls. The shared Model Service targets a private Dynamo/vLLM route serving one MoVA 36B BF16 model across two same-host A100 80 GB GPUs (TP=2). [Implementation status](implementation-status.md#fall-2026-proposal-alignment--12-november-2026) records the remaining integration and acceptance work."
     },
     {
@@ -1393,7 +1393,7 @@
       "blob": "c93f494e6aa0f683799ff7df8ca3323b54dac619",
       "path": "docs/architecture.md",
       "line": 752,
-      "sha256": "2bd91b565ac1b6b0a7c27052c3f13f7ce3223b8bf3a5bb89476cfccc2d1a05e7",
+      "sha256": "1d4bcf6487a5168ecf8e8992792f1c0b900067e85eac39d2a859bb3a6366ae7e",
       "expected_line": "Explicit `SAQR_MODEL_ID=gpt-6-luna` and the direct OpenAI endpoint select the temporary economical candidate; explicit `gpt-6.1-sol` remains compatible. A saved key or failed request never selects another model. Root and `/v1` endpoints normalize once. The adapter reuses the accounted bounded Model Service with Chat Completions, `max_completion_tokens`, top-level `reasoning_effort`, terminal streamed usage, `store=false` and the default service tier. It adds no hosted tools, IFM sampling fields, session routing or automatic retries. Actor/source rights, exact permissions, versions and deterministic commercial controls remain binding."
     },
     {
@@ -1527,7 +1527,7 @@
       "blob": "c93f494e6aa0f683799ff7df8ca3323b54dac619",
       "path": "docs/architecture.md",
       "line": 530,
-      "sha256": "2bd91b565ac1b6b0a7c27052c3f13f7ce3223b8bf3a5bb89476cfccc2d1a05e7",
+      "sha256": "1d4bcf6487a5168ecf8e8992792f1c0b900067e85eac39d2a859bb3a6366ae7e",
       "expected_line": "`GoalRunner` is the sole case executor. `fixed_policy.py` selects the legacy deterministic workflow without owning a second queue or lease. Goal-first cases require an explicit coordination envelope in the existing `case_runs` state. It records actor, current configuration/policy, permitted work, scope, an absolute deadline, and independent decision/work-item ceilings. Existing `actions` rows retain decisions and admitted work. No new scheduler or background agent service is introduced."
     },
     {
@@ -2720,7 +2720,7 @@
       "blob": "f63d36e3af935dab7e2ddd9014b0f0db5d4a6fac",
       "path": "docs/runbook.md",
       "line": 149,
-      "sha256": "d9e3177377efb30c5d05a612aae90eef247b348423cc9af61a76751e9095caa0",
+      "sha256": "f11b8a31194fd6ad076d417299d4699967b0342c8883d67768edfe3cf3c64040",
       "expected_line": "4. **Recover the old call through its own proof.** Execution-capacity retirement needs genuine exact-call completion evidence in the same case, proven owner exit and current recovery/case authority, rechecked with unchanged call/evidence at the final write. Monetary reconciliation separately requires exact supported billing evidence. Keep unknown tokens/charges unknown; completion is not a bill or proof of zero charge."
     },
     {
