@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {packIndex,packResult,packTable} from '../src/agents/pack-library.js';
+import {libraryHeader,librarySections,packIndex,packResult,packTable,showLibrary} from '../src/agents/pack-library.js';
 import {resultHeader} from '../src/agents/result-history.js';
 
 function fixture(){
@@ -79,4 +79,92 @@ test('legacy, stale and incomplete reviews stay visible without attempted rankin
   const next=await packIndex(api,()=>true);
   assert.equal(next.entries[0].check,false);
   assert.match(packTable(next.entries),/Incomplete pair/);
+});
+
+test('only complete linked snapshots appear in Saved results, including on-hold pairs',async()=>{
+  const {api,data}=fixture();
+  const {entries}=await packIndex(api,()=>true);
+  const {saved,history}=librarySections(entries);
+  assert.deepEqual(saved,[entries[0]]);
+  assert.deepEqual(history,[entries[1]]);
+  assert.match(packTable(history),/&lt;Case&gt;/);
+  assert.doesNotMatch(packTable(saved),/Original review/);
+  assert.match(packTable([saved[0],saved[0]]),/Earlier saved run/);
+  assert.match(packTable([history[0],history[0]]),/Earlier review/);
+  data.agent_analyses[0].nlp_run.first_id='different-analysis';
+  assert.equal(librarySections((await packIndex(api,()=>true)).entries).saved.length,0);
+  data.agent_analyses.shift();
+  const incomplete=librarySections((await packIndex(api,()=>true)).entries);
+  assert.equal(incomplete.saved.length,0);
+  assert.equal(incomplete.history.length,2);
+  assert.deepEqual(librarySections([]),{saved:[],history:[]});
+});
+
+// The test fixture has one row in each section. Keep the same controls while
+// switching sections, just as the specialist dialog does.
+function libraryDialog(){
+  function element(dataset={}){
+    const children=new Map();
+    return {dataset,value:'',setAttribute(name,value){this[name]=value;},
+      querySelector(key){
+        if(!children.has(key))children.set(key,element());
+        return children.get(key);
+      }};
+  }
+  const tabs=['saved','history'].map(section=>({...element({section}),id:'packs-'+section}));
+  const filters=['rank','hold'].map(kind=>element({kind}));
+  const dialog=element(),row=element();
+  dialog.querySelectorAll=key=>key==='[role=tab]'?tabs:filters;
+  dialog.querySelector('.nlp-body').querySelectorAll=()=>[row];
+  return {dialog,tabs,filters,row,search:dialog.querySelector('input[type=search]'),
+    count:dialog.querySelector('[data-pack-count]')};
+}
+
+test('the library opens on saved packs, scopes search and outcome counts and defers historical reads',async()=>{
+  const {api,data}=fixture();
+  const {dialog,tabs,filters,row,search,count}=libraryDialog();
+  const requested=[];
+  api.readPdfPair=async (id,a,b)=>{
+    requested.push(a);
+    return {saved:a==='analysis_20',pair:[a,b].map(key=>data.agent_analyses.find(x=>x.id===key)),
+      comparison:a==='analysis_20'?{scores:null,winner:null}:{scores:['100','80'],winner:0}};
+  };
+  await showLibrary(dialog,api,()=>true);
+  assert.match(libraryHeader,/role="tab".*Saved results.*role="tab".*History/);
+  assert.deepEqual(requested,['analysis_20']);
+  assert.equal(tabs[0]['aria-selected'],'true');
+  assert.equal(count.textContent,'1 pack · 1 case');
+  assert.equal(filters[1].querySelector('span').textContent,1);
+  filters[1].onclick();
+  assert.equal(filters[1]['aria-pressed'],'true');
+  search.value='missing';search.oninput();
+  assert.equal(row.hidden,true);
+  assert.equal(count.textContent,'0 packs · 0 cases');
+  await tabs[1].onclick();
+  assert.deepEqual(requested,['analysis_20','analysis_10']);
+  assert.equal(search.value,'');
+  assert.equal(filters[1]['aria-pressed'],'false');
+  assert.equal(count.textContent,'1 review · 1 case');
+  assert.equal(tabs[1]['aria-selected'],'true');
+  assert.equal(filters[0].querySelector('span').textContent,1);
+  await showLibrary(dialog,api,()=>true);
+  assert.equal(tabs[0]['aria-selected'],'true');
+  assert.equal(requested.at(-1),'analysis_20');
+});
+
+test('a late result from Saved results cannot change History',async()=>{
+  const {api}=fixture();
+  const {dialog,tabs,count}=libraryDialog();
+  const started=Promise.withResolvers(),pending=Promise.withResolvers();
+  api.readPdfPair=async (id,a)=>{
+    if(a==='analysis_20'){started.resolve();return pending.promise;}
+    throw Error('Access changed');
+  };
+  const loading=showLibrary(dialog,api,()=>true);
+  await started.promise;
+  await tabs[1].onclick();
+  pending.reject(Error('Old request'));
+  await loading;
+  assert.equal(count.textContent,'1 review · 1 case');
+  assert.equal(tabs[1]['aria-selected'],'true');
 });

@@ -30,7 +30,7 @@ Commercial Intelligence shows per-supplier and combined counts for readable page
 
 ## Recommendation packs across cases · 18 December 2026
 
-Commercial Intelligence lists paired reviews by case and run. Each link reopens the selected review. The list separates saved results, reconstructions and older reviews without available comparisons. Isolated local checks of the public equipment and compressor pairs below compared the same saved PDFs a second time. Both retained the original scores and winner in a separate run, including the net balance after trade-in. The checks created no recorded quotations or supplier messages. These are software checks using the same documents, with no independent accuracy assessment.
+Commercial Intelligence lists paired reviews by case and run. Each link reopens the selected review. The list separates saved results, reconstructions and older reviews without available comparisons. Isolated local checks of the public equipment and compressor pairs below compared the same saved PDFs a second time. Both retained the original scores and winner in a separate run, including the net balance after trade-in. The checks created no recorded quotations or supplier messages. These are software checks using the same documents, with no independent accuracy assessment. **19 December update.** [Recommendation packs](../web/src/agents/pack-library.js) now opens on **Saved results** for linked pairs, including decisions on hold. **History** keeps earlier reviews without a complete saved pair. Search, price filters and counts apply to the selected tab.
 
 ## Recommendation pack and saved NLP results · 18 December 2026
 
