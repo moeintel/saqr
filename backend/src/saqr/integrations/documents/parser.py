@@ -131,6 +131,15 @@ def parse_image_pages(value: str) -> tuple[int, ...]:
 
 
 def extract_pages(path: str | Path, media_type: str, *, image_pages: tuple[int, ...] = (), image_inputs: bool = False) -> list[dict]:
+    return _extract_pages(path, media_type, image_pages, image_inputs, numbered_scans=False)
+
+
+def extract_commercial_pages(path: str | Path, media_type: str) -> list[dict]:
+    """Read a new commercial upload without treating packet numbers as a text layer."""
+    return _extract_pages(path, media_type, (), False, numbered_scans=True)
+
+
+def _extract_pages(path, media_type, image_pages, image_inputs, *, numbered_scans):
     """Retain visible PDF table rows and page locations without flattening groups."""
     file_path = Path(path)
     from .ocr import MAX_OCR_PAGES
@@ -282,9 +291,16 @@ def extract_pages(path: str | Path, media_type: str, *, image_pages: tuple[int, 
             native = {"page": number, "label": f"Page {number}", "text": "\n".join(r["text"] for r in rows), "rows": rows}
             selected = number in selected_pages
             has_images = image_resource(page) if not selected else False
-            if selected or (not cells and has_images):
+            # An agenda packet may stamp a page number onto an otherwise scanned
+            # quote. Keep the native layer and the separate, full-page OCR draft.
+            stamped = bool(numbered_scans and has_images and cells and re.fullmatch(
+                r"(?:page\s*)?\d{1,5}(?:\s*(?:of|/)\s*\d{1,5})?", native["text"].strip(), re.I))
+            if selected or stamped or (not cells and has_images):
                 try:
                     reading = read_page(file_path, number-1, ocr_budget)
+                    if numbered_scans and not stamped and not selected and len(reader.pages) == 1:
+                        from .scan_table import check_table
+                        check_table(file_path, reading, ocr_budget)
                 except UnsupportedDocument as exc:
                     unavailable = str(exc) in {
                         'Image-only PDF needs local Tesseract with English data; no OCR was attempted',
@@ -300,6 +316,9 @@ def extract_pages(path: str | Path, media_type: str, *, image_pages: tuple[int, 
                         'notice': 'Local OCR is unavailable. Native text, if present, and the original page remain; no image text was extracted.'}}
                 except Exception as exc:
                     raise UnsupportedDocument('The complete image page could not be read locally; no partial extraction was accepted') from exc
+                if stamped:
+                    reading['reading'].update(selection='numbered_scan',
+                        native_text_layer={'text': native['text'], 'rows': native['rows']})
                 if selected:
                     reading['reading'].update(selection='explicit_page',
                         native_text_layer={'text': native['text'], 'rows': native['rows']})

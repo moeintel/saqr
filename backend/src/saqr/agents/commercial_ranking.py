@@ -68,6 +68,11 @@ def lifecycle_cost(scope, supplier_id, evidence, total, currency, *, as_of=None,
             'total':str(total + addition) if total is not None and not unknowns else None}, unknowns
 
 
+def price_utility(minimum, cost):
+    """Shared price component. Eligibility and authority remain with the caller."""
+    return Decimal(1) if cost == 0 else minimum / cost
+
+
 def rank(rows, metrics, price_weight):
     eligible = [row for row in rows if row.eligible and row.total is not None]
     if not eligible or len({row.currency for row in eligible}) != 1:
@@ -76,7 +81,7 @@ def rank(rows, metrics, price_weight):
     for row in eligible:
         details = metrics[row.supplier_id]
         cost = details['cost']
-        utility = Decimal(1) if cost == 0 else minimum / cost
+        utility = price_utility(minimum, cost)
         contributions = [{'key':'commercial_cost', 'label':'Lifecycle cost' if details['tco'] else 'Offer total',
                           'utility':str(utility), 'weight':str(price_weight), 'evidence_id':None,
                           'method':'Lowest comparable cost / this cost; zero cost scores 1'}] + details['preferences']

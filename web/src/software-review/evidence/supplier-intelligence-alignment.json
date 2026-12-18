@@ -152,8 +152,9 @@
       "original_line": 15,
       "path": "backend/src/saqr/integrations/documents/parser.py",
       "line": 15,
-      "sha256": "6a3f3e056466ab9bd190d69d0ce4dcaeabd996a4cef77834913dc5d8a66a59df",
-      "expected_line": "from pypdf import PdfReader"
+      "sha256": "e3b5dfdb21a4a4e15a7858e219fa762f978f106177d459af857b5f5067ed3589",
+      "expected_line": "from pypdf import PdfReader",
+      "blob": "fa83ea86b26ab91b9da5d39aca16fd93de11efa4"
     },
     {
       "original_line": 17,
@@ -166,23 +167,25 @@
       "original_line": 133,
       "path": "backend/src/saqr/integrations/documents/parser.py",
       "line": 133,
-      "sha256": "6a3f3e056466ab9bd190d69d0ce4dcaeabd996a4cef77834913dc5d8a66a59df",
-      "expected_line": "def extract_pages(path: str | Path, media_type: str, *, image_pages: tuple[int, ...] = (), image_inputs: bool = False) -> list[dict]:"
+      "sha256": "e3b5dfdb21a4a4e15a7858e219fa762f978f106177d459af857b5f5067ed3589",
+      "expected_line": "def extract_pages(path: str | Path, media_type: str, *, image_pages: tuple[int, ...] = (), image_inputs: bool = False) -> list[dict]:",
+      "blob": "fa83ea86b26ab91b9da5d39aca16fd93de11efa4"
     },
     {
       "original_line": 232,
       "blob": "3c627ef1dff7759bb83337503bb504e275d94b01",
       "path": "docs/implementation-status.md",
-      "line": 282,
-      "sha256": "b4c8cea58b6796c0e33ac7e6d05b04f703625a594639da861369f4bef69dba8e",
+      "line": 356,
+      "sha256": "b31c1b948d2b1b8581409d305f9240c5220ead5d6ad1446520bfba230ef9a57a",
       "expected_line": "Both methods received the identical complete page-preserving derivatives used previously: 1,809, 18,256 and 52,902 recovered characters across one, six and twenty original pages. Native page/text equality and a reversible reconstruction of all recovered text were checked. The same 30 source-anchored assistant-authored criteria were retained before dispatch. These previously inspected historical quotations remain exploratory examples outside frozen R6, not independent labels or unseen test evidence."
     },
     {
       "original_line": 199,
       "path": "backend/src/saqr/integrations/documents/parser.py",
-      "line": 199,
-      "sha256": "6a3f3e056466ab9bd190d69d0ce4dcaeabd996a4cef77834913dc5d8a66a59df",
-      "expected_line": "            def read_form(form, *args, **kwargs):"
+      "line": 208,
+      "sha256": "e3b5dfdb21a4a4e15a7858e219fa762f978f106177d459af857b5f5067ed3589",
+      "expected_line": "            def read_form(form, *args, **kwargs):",
+      "blob": "fa83ea86b26ab91b9da5d39aca16fd93de11efa4"
     },
     {
       "original_line": 301,
@@ -195,8 +198,8 @@
       "original_line": 1913,
       "blob": "d9f53bd2505f9fef5498992169df20214848e2a7",
       "path": "backend/src/saqr/storage/repository.py",
-      "line": 1915,
-      "sha256": "20deb0a1ff4070550870228e0789e7dfbe6a8b5abde76ea87a6541efed1b4040",
+      "line": 1950,
+      "sha256": "262e8631e69fa57c9eda785538fdf95412f1bb875b266a9877f974f72bc482b1",
       "expected_line": "                           or a.get('reading') != b.get('reading')"
     },
     {
@@ -829,31 +832,34 @@
     {
       "original_line": 834,
       "path": "backend/src/saqr/language/extraction/commercial.py",
-      "line": 834,
-      "sha256": "08a80a1c0814b04a9f005615285cf7ec5211e619f9e2c92894d2481dba1085ca",
-      "expected_line": "def extract_offer(model, pages: list[dict], case_id: str, *, requirements=None, buyer_questions=None, buyer_instruction='', repository=None, operation_key=None, retry_of=None, response_observer=None,images=()) -> tuple[CommercialOffer, dict]:"
+      "line": 845,
+      "sha256": "6fa50c2a94a19c916b453b99e69f58f23c415eb126cf975ea4093060eb706d66",
+      "expected_line": "def extract_offer(model, pages: list[dict], case_id: str, *, requirements=None, buyer_questions=None, buyer_instruction='', repository=None, operation_key=None, retry_of=None, response_observer=None,images=()) -> tuple[CommercialOffer, dict]:",
+      "blob": "8efec4e07a27676b85b2bfd4c31983ed5f40f3e7"
     },
     {
       "original_line": 204,
       "path": "backend/src/saqr/contracts/commercial.py",
-      "line": 204,
-      "sha256": "f0c5066f5483031b17e703a3f83560a0377a6bf00a942f976d30774ef8e05124",
-      "expected_line": "class CommercialOffer(CommercialRecord):"
+      "line": 209,
+      "sha256": "22997dea865ccbf4923ce48ec57104a016ae95587227b32c2d37a595f4156442",
+      "expected_line": "class CommercialOffer(CommercialRecord):",
+      "blob": "f80a5dfb16a87f5043fcc00559daefe14264de00"
     },
     {
       "original_line": 234,
       "blob": "3c627ef1dff7759bb83337503bb504e275d94b01",
       "path": "docs/implementation-status.md",
-      "line": 284,
-      "sha256": "b4c8cea58b6796c0e33ac7e6d05b04f703625a594639da861369f4bef69dba8e",
+      "line": 358,
+      "sha256": "b31c1b948d2b1b8581409d305f9240c5220ead5d6ad1446520bfba230ef9a57a",
       "expected_line": "Exactly three new initial `commercial-extraction-v2` calls ran in a separate comparison case, with no retry or old allowance reset. All returned terminal provider responses and reported usage, then failed native validation: Brown at quantity/unit consistency with the cited source; PlayPower at missing or duplicated complete price-row coverage; Sovereign at a reported source-currency conflict. No AI offer was published. Only the first rejection is observed; rejected full response bodies remain unavailable under the existing metadata-only receipt design, so their partial semantic accuracy and complete causes are not reconstructed."
     },
     {
       "original_line": 128,
       "path": "backend/src/saqr/language/extraction/price_tables.py",
-      "line": 128,
-      "sha256": "920f6a5c2423ee6ced35f1f808e7b294753d647eb0c6df5af52796721840d4d9",
-      "expected_line": "def explicit_price_rows(pages):"
+      "line": 214,
+      "sha256": "75840dab4a9701a9c201babd4a63d90cbdef0121720f9341d7fb69fcf11e7b15",
+      "expected_line": "def explicit_price_rows(pages):",
+      "blob": "c49dfb466f5b5f9dc13e5af4c9671d36d4f3643a"
     },
     {
       "original_line": 417,
@@ -894,8 +900,8 @@
       "original_line": 1743,
       "blob": "d9f53bd2505f9fef5498992169df20214848e2a7",
       "path": "backend/src/saqr/storage/repository.py",
-      "line": 1745,
-      "sha256": "20deb0a1ff4070550870228e0789e7dfbe6a8b5abde76ea87a6541efed1b4040",
+      "line": 1747,
+      "sha256": "262e8631e69fa57c9eda785538fdf95412f1bb875b266a9877f974f72bc482b1",
       "expected_line": "    def retained_financial_source(self, case_id, record, *, quote=None, as_of=None):"
     },
     {
@@ -910,8 +916,8 @@
       "original_line": 662,
       "blob": "c93f494e6aa0f683799ff7df8ca3323b54dac619",
       "path": "docs/architecture.md",
-      "line": 718,
-      "sha256": "49b150cc2c7ce8f6e3ccb9774d34f68b5a5814189e15a3664a7dbb1eb8a0f02f",
+      "line": 776,
+      "sha256": "2bd91b565ac1b6b0a7c27052c3f13f7ce3223b8bf3a5bb89476cfccc2d1a05e7",
       "expected_line": "Comparison presentation resolves each saved row against its recorded supplier and quotation revision, including historical packages. It never combines an earlier calculated total with newer offer fields. Shared writing controls use provider-neutral AI wording; recorded generation details retain the actual provider and model. Historical byte checks retain exact old inputs separately from current behavior tests."
     },
     {
@@ -932,23 +938,24 @@
       "original_line": 1836,
       "blob": "d9f53bd2505f9fef5498992169df20214848e2a7",
       "path": "backend/src/saqr/storage/repository.py",
-      "line": 1838,
-      "sha256": "20deb0a1ff4070550870228e0789e7dfbe6a8b5abde76ea87a6541efed1b4040",
+      "line": 1858,
+      "sha256": "262e8631e69fa57c9eda785538fdf95412f1bb875b266a9877f974f72bc482b1",
       "expected_line": "    def verified_document_pages(self, case_id, document_id, *, read_timeout=10):"
     },
     {
       "original_line": 713,
       "path": "backend/src/saqr/language/extraction/commercial.py",
-      "line": 713,
-      "sha256": "08a80a1c0814b04a9f005615285cf7ec5211e619f9e2c92894d2481dba1085ca",
-      "expected_line": "def validate_sources(offer: CommercialOffer, pages: list[dict]) -> None:"
+      "line": 724,
+      "sha256": "6fa50c2a94a19c916b453b99e69f58f23c415eb126cf975ea4093060eb706d66",
+      "expected_line": "def validate_sources(offer: CommercialOffer, pages: list[dict]) -> None:",
+      "blob": "8efec4e07a27676b85b2bfd4c31983ed5f40f3e7"
     },
     {
       "original_line": 459,
       "blob": "d40a2017244d86a78c3148b50ed7a9779a4cdb54",
       "path": "web/src/agents/workspace.js",
-      "line": 459,
-      "sha256": "40cde9f3fdcdfeab703babc926abb13282781bbdbfee951f33c49eed48beda68",
+      "line": 462,
+      "sha256": "ea5e9674b8d0d5b6cf39598a27025d7e3a5d1a0d67fecbf181b1a45361d53076",
       "expected_line": "  const subtotalKnown=assessment.subtotal_complete!==false || assessment.lines.some(line=>line.calculated_total!=null && line.rate_basis!=='component' && !line.allowance);"
     },
     {
@@ -991,15 +998,17 @@
       "original_line": 6,
       "path": "backend/src/saqr/agents/commercial_analysis.py",
       "line": 6,
-      "sha256": "93f061813bdfb9817ec84609d13a994b18697b703561ca5cc2a8b9c691a1db59",
-      "expected_line": "from decimal import Decimal"
+      "sha256": "d6fcc6a4f9f11ebca79121d4d5208de308277682fb4c6c6f73fcba635dcc2e44",
+      "expected_line": "from decimal import Decimal",
+      "blob": "ec10545b06ea3414f1d46ea3dbeb6f95a30457e9"
     },
     {
       "original_line": 2,
       "path": "backend/src/saqr/agents/commercial_ranking.py",
       "line": 2,
-      "sha256": "b12f93a0fd54c360e5702f5bba5e2d8c6fdc5b04ee99accd1c84db89c48ee37b",
-      "expected_line": "from decimal import Decimal"
+      "sha256": "3a1a4e20f3d42ba05bb89790e2d41bfb132a9dba047d52218960722487e37a03",
+      "expected_line": "from decimal import Decimal",
+      "blob": "d35abcea6eb3d73e196abbf505ab9410d984f7e9"
     },
     {
       "original_line": 419,
@@ -1375,16 +1384,16 @@
       "original_line": 304,
       "blob": "c93f494e6aa0f683799ff7df8ca3323b54dac619",
       "path": "docs/architecture.md",
-      "line": 360,
-      "sha256": "49b150cc2c7ce8f6e3ccb9774d34f68b5a5814189e15a3664a7dbb1eb8a0f02f",
+      "line": 418,
+      "sha256": "2bd91b565ac1b6b0a7c27052c3f13f7ce3223b8bf3a5bb89476cfccc2d1a05e7",
       "expected_line": "The [Fall 2026 Final Proposal](reference/fall-2026/saqr-fall-2026-final.pdf#page=13) Annex A–1 through A–7 specifies the Production target. The CPU app, worker and SQLite own the case and execution controls. The shared Model Service targets a private Dynamo/vLLM route serving one MoVA 36B BF16 model across two same-host A100 80 GB GPUs (TP=2). [Implementation status](implementation-status.md#fall-2026-proposal-alignment--12-november-2026) records the remaining integration and acceptance work."
     },
     {
       "original_line": 638,
       "blob": "c93f494e6aa0f683799ff7df8ca3323b54dac619",
       "path": "docs/architecture.md",
-      "line": 694,
-      "sha256": "49b150cc2c7ce8f6e3ccb9774d34f68b5a5814189e15a3664a7dbb1eb8a0f02f",
+      "line": 752,
+      "sha256": "2bd91b565ac1b6b0a7c27052c3f13f7ce3223b8bf3a5bb89476cfccc2d1a05e7",
       "expected_line": "Explicit `SAQR_MODEL_ID=gpt-6-luna` and the direct OpenAI endpoint select the temporary economical candidate; explicit `gpt-6.1-sol` remains compatible. A saved key or failed request never selects another model. Root and `/v1` endpoints normalize once. The adapter reuses the accounted bounded Model Service with Chat Completions, `max_completion_tokens`, top-level `reasoning_effort`, terminal streamed usage, `store=false` and the default service tier. It adds no hosted tools, IFM sampling fields, session routing or automatic retries. Actor/source rights, exact permissions, versions and deterministic commercial controls remain binding."
     },
     {
@@ -1517,8 +1526,8 @@
       "original_line": 416,
       "blob": "c93f494e6aa0f683799ff7df8ca3323b54dac619",
       "path": "docs/architecture.md",
-      "line": 472,
-      "sha256": "49b150cc2c7ce8f6e3ccb9774d34f68b5a5814189e15a3664a7dbb1eb8a0f02f",
+      "line": 530,
+      "sha256": "2bd91b565ac1b6b0a7c27052c3f13f7ce3223b8bf3a5bb89476cfccc2d1a05e7",
       "expected_line": "`GoalRunner` is the sole case executor. `fixed_policy.py` selects the legacy deterministic workflow without owning a second queue or lease. Goal-first cases require an explicit coordination envelope in the existing `case_runs` state. It records actor, current configuration/policy, permitted work, scope, an absolute deadline, and independent decision/work-item ceilings. Existing `actions` rows retain decisions and admitted work. No new scheduler or background agent service is introduced."
     },
     {
@@ -1706,16 +1715,16 @@
       "original_line": 2001,
       "blob": "a45dd039c8f13179aa5781d293f2ee3b1b5f13e5",
       "path": "backend/src/saqr/api/app.py",
-      "line": 2007,
-      "sha256": "638fc6075386ee57a8bfd66d0dc1396afd65461d415bf6d87ab4552a026720e7",
+      "line": 2046,
+      "sha256": "00d671a9868b2e8a1fffe266d0cf2c6297abc70ee72749fa5d09f65d7afc29fc",
       "expected_line": "        _stopping,stop=shutdown_handler(app.state.repository.database)"
     },
     {
       "original_line": 1993,
       "blob": "a45dd039c8f13179aa5781d293f2ee3b1b5f13e5",
       "path": "backend/src/saqr/api/app.py",
-      "line": 1999,
-      "sha256": "638fc6075386ee57a8bfd66d0dc1396afd65461d415bf6d87ab4552a026720e7",
+      "line": 2038,
+      "sha256": "00d671a9868b2e8a1fffe266d0cf2c6297abc70ee72749fa5d09f65d7afc29fc",
       "expected_line": "            parser.error('Local personal login is restricted to the loopback API')"
     },
     {
@@ -1758,8 +1767,8 @@
       "blob": "fc6ba42573b10809bda827ddf43b764bb6f4a5bd",
       "reason": "The approved proposal and Assignment 2 share the Cover r3 download.",
       "path": "web/src/ai-project/project-workspace.js",
-      "line": 74,
-      "sha256": "9fdedbe503480225b28ecaba83c20f72f28ebd1cc7a3f72c67913df935621df1",
+      "line": 75,
+      "sha256": "095f0de8df88420104eca400bc0cde233e9ba02485549b8cb89eebb7f3a27d90",
       "expected_line": "    if(section==='implementation'||section==='assignment-2')return {...proposalPdf};"
     },
     {
@@ -1788,8 +1797,8 @@
       "original_line": 1556,
       "blob": "d9f53bd2505f9fef5498992169df20214848e2a7",
       "path": "backend/src/saqr/storage/repository.py",
-      "line": 1556,
-      "sha256": "20deb0a1ff4070550870228e0789e7dfbe6a8b5abde76ea87a6541efed1b4040",
+      "line": 1558,
+      "sha256": "262e8631e69fa57c9eda785538fdf95412f1bb875b266a9877f974f72bc482b1",
       "expected_line": "        with self.database.read_snapshot(fresh=True, timeout=timeout):"
     },
     {
@@ -1817,8 +1826,9 @@
       "original_line": 13,
       "path": "backend/src/saqr/controls/local_workspace.py",
       "line": 13,
-      "sha256": "3a68124b19ee6ef6a5b7f1974947c4a889b0c605e1a41f40aed69dd85d9dcbf1",
-      "expected_line": "                   'commercial_extraction', 'commercial_review'})"
+      "sha256": "644e7799074b0edec838734dde58b433838bf9abb382ae5062c79763a7f3fde0",
+      "expected_line": "                   'commercial_extraction', 'commercial_review'})",
+      "blob": "47e486eb3ac518ea9f7dd20641bb0702d4215ab2"
     },
     {
       "original_line": 11,
@@ -1853,37 +1863,41 @@
       "original_line": 229,
       "path": "backend/src/saqr/language/extraction/commercial.py",
       "line": 229,
-      "sha256": "08a80a1c0814b04a9f005615285cf7ec5211e619f9e2c92894d2481dba1085ca",
-      "expected_line": "def price_field_text(line):"
+      "sha256": "6fa50c2a94a19c916b453b99e69f58f23c415eb126cf975ea4093060eb706d66",
+      "expected_line": "def price_field_text(line):",
+      "blob": "8efec4e07a27676b85b2bfd4c31983ed5f40f3e7"
     },
     {
       "original_line": 17,
       "path": "backend/src/saqr/language/extraction/price_tables.py",
-      "line": 17,
-      "sha256": "920f6a5c2423ee6ced35f1f808e7b294753d647eb0c6df5af52796721840d4d9",
-      "expected_line": "def _framed_lines(page, entries):"
+      "line": 85,
+      "sha256": "75840dab4a9701a9c201babd4a63d90cbdef0121720f9341d7fb69fcf11e7b15",
+      "expected_line": "def _framed_lines(page, entries):",
+      "blob": "c49dfb466f5b5f9dc13e5af4c9671d36d4f3643a"
     },
     {
       "original_line": 1067,
       "path": "backend/src/saqr/language/extraction/commercial.py",
-      "line": 1067,
-      "sha256": "08a80a1c0814b04a9f005615285cf7ec5211e619f9e2c92894d2481dba1085ca",
-      "expected_line": "def _retain_source_context(conditions, pages, sources):"
+      "line": 1078,
+      "sha256": "6fa50c2a94a19c916b453b99e69f58f23c415eb126cf975ea4093060eb706d66",
+      "expected_line": "def _retain_source_context(conditions, pages, sources):",
+      "blob": "8efec4e07a27676b85b2bfd4c31983ed5f40f3e7"
     },
     {
       "original_line": 2552,
       "blob": "d9f53bd2505f9fef5498992169df20214848e2a7",
       "path": "backend/src/saqr/storage/repository.py",
-      "line": 2562,
-      "sha256": "20deb0a1ff4070550870228e0789e7dfbe6a8b5abde76ea87a6541efed1b4040",
+      "line": 2597,
+      "sha256": "262e8631e69fa57c9eda785538fdf95412f1bb875b266a9877f974f72bc482b1",
       "expected_line": "            inputs['commercial_controls_revision'] = '2026-12-06-verified-question-batches-r28'"
     },
     {
       "original_line": 21,
       "path": "backend/src/saqr/language/extraction/commercial.py",
       "line": 21,
-      "sha256": "08a80a1c0814b04a9f005615285cf7ec5211e619f9e2c92894d2481dba1085ca",
-      "expected_line": "REVIEW_VERSION = 'commercial-review-v11-verified-question-batches'"
+      "sha256": "6fa50c2a94a19c916b453b99e69f58f23c415eb126cf975ea4093060eb706d66",
+      "expected_line": "REVIEW_VERSION = 'commercial-review-v11-verified-question-batches'",
+      "blob": "8efec4e07a27676b85b2bfd4c31983ed5f40f3e7"
     },
     {
       "original_line": 19,
@@ -1895,9 +1909,10 @@
     {
       "original_line": 63,
       "path": "backend/src/saqr/workflows/agent_documents.py",
-      "line": 63,
-      "sha256": "3fa4add64e9334ad4c0dcd8350add3db863870268e94600b0379081ee4bcdb1f",
-      "expected_line": "            pages = context['pages'] if context else repository.verified_document_pages(case_id, row['document_id'])"
+      "line": 76,
+      "sha256": "ed069f303fca5a7799b0344d95ec73b8e44881884ac6b99a1fc3dcd918cb249b",
+      "expected_line": "            pages = context['pages'] if context else repository.verified_document_pages(case_id, row['document_id'])",
+      "blob": "9794f2afe751d2400c8c490c12c7c74353311413"
     },
     {
       "original_line": 257,
@@ -1923,66 +1938,73 @@
     {
       "original_line": 651,
       "path": "backend/src/saqr/language/extraction/commercial.py",
-      "line": 651,
-      "sha256": "08a80a1c0814b04a9f005615285cf7ec5211e619f9e2c92894d2481dba1085ca",
-      "expected_line": "    tax_suffix = re.search(rf'{NUMBER_PATTERN}[.\\s]*(?:\\+|plus|excluding|excl\\.?|exclusive of)\\s*(?:VAT|tax)\\b', text, re.I)"
+      "line": 662,
+      "sha256": "6fa50c2a94a19c916b453b99e69f58f23c415eb126cf975ea4093060eb706d66",
+      "expected_line": "    tax_suffix = re.search(rf'{NUMBER_PATTERN}[.\\s]*(?:\\+|plus|excluding|excl\\.?|exclusive of)\\s*(?:VAT|tax)\\b', text, re.I)",
+      "blob": "8efec4e07a27676b85b2bfd4c31983ed5f40f3e7"
     },
     {
       "original_line": 153,
       "path": "backend/src/saqr/contracts/commercial.py",
-      "line": 153,
-      "sha256": "f0c5066f5483031b17e703a3f83560a0377a6bf00a942f976d30774ef8e05124",
-      "expected_line": "    source_ids: list[Annotated[str, Field(min_length=1, max_length=100)]] = Field(min_length=1, max_length=8)"
+      "line": 158,
+      "sha256": "22997dea865ccbf4923ce48ec57104a016ae95587227b32c2d37a595f4156442",
+      "expected_line": "    source_ids: list[Annotated[str, Field(min_length=1, max_length=100)]] = Field(min_length=1, max_length=8)",
+      "blob": "f80a5dfb16a87f5043fcc00559daefe14264de00"
     },
     {
       "original_line": 140,
       "path": "backend/src/saqr/contracts/commercial.py",
-      "line": 140,
-      "sha256": "f0c5066f5483031b17e703a3f83560a0377a6bf00a942f976d30774ef8e05124",
-      "expected_line": "    supporting_sources: list[SourceLocation] = Field(default_factory=list, max_length=7)"
+      "line": 145,
+      "sha256": "22997dea865ccbf4923ce48ec57104a016ae95587227b32c2d37a595f4156442",
+      "expected_line": "    supporting_sources: list[SourceLocation] = Field(default_factory=list, max_length=7)",
+      "blob": "f80a5dfb16a87f5043fcc00559daefe14264de00"
     },
     {
       "original_line": 989,
       "path": "backend/src/saqr/language/extraction/commercial.py",
-      "line": 989,
-      "sha256": "08a80a1c0814b04a9f005615285cf7ec5211e619f9e2c92894d2481dba1085ca",
-      "expected_line": "                supporting_sources=[review_sources[source_id] for source_id in item.source_ids[1:]]) for item in review.observations]"
+      "line": 1000,
+      "sha256": "6fa50c2a94a19c916b453b99e69f58f23c415eb126cf975ea4093060eb706d66",
+      "expected_line": "                supporting_sources=[review_sources[source_id] for source_id in item.source_ids[1:]]) for item in review.observations]",
+      "blob": "8efec4e07a27676b85b2bfd4c31983ed5f40f3e7"
     },
     {
       "original_line": 180,
       "path": "backend/src/saqr/language/extraction/commercial.py",
       "line": 180,
-      "sha256": "08a80a1c0814b04a9f005615285cf7ec5211e619f9e2c92894d2481dba1085ca",
-      "expected_line": "def obsolete_commercial_review(model, offer=None):"
+      "sha256": "6fa50c2a94a19c916b453b99e69f58f23c415eb126cf975ea4093060eb706d66",
+      "expected_line": "def obsolete_commercial_review(model, offer=None):",
+      "blob": "8efec4e07a27676b85b2bfd4c31983ed5f40f3e7"
     },
     {
       "original_line": 946,
       "path": "backend/src/saqr/language/extraction/commercial.py",
-      "line": 946,
-      "sha256": "08a80a1c0814b04a9f005615285cf7ec5211e619f9e2c92894d2481dba1085ca",
-      "expected_line": "        inputs['as_of_utc'] = clock().isoformat()"
+      "line": 957,
+      "sha256": "6fa50c2a94a19c916b453b99e69f58f23c415eb126cf975ea4093060eb706d66",
+      "expected_line": "        inputs['as_of_utc'] = clock().isoformat()",
+      "blob": "8efec4e07a27676b85b2bfd4c31983ed5f40f3e7"
     },
     {
       "original_line": 947,
       "path": "backend/src/saqr/language/extraction/commercial.py",
-      "line": 947,
-      "sha256": "08a80a1c0814b04a9f005615285cf7ec5211e619f9e2c92894d2481dba1085ca",
-      "expected_line": "        inputs['native_table_lines'] = [line.model_dump(mode='json') for line in table.lines]"
+      "line": 958,
+      "sha256": "6fa50c2a94a19c916b453b99e69f58f23c415eb126cf975ea4093060eb706d66",
+      "expected_line": "        inputs['native_table_lines'] = [line.model_dump(mode='json') for line in table.lines]",
+      "blob": "8efec4e07a27676b85b2bfd4c31983ed5f40f3e7"
     },
     {
       "original_line": 1185,
       "blob": "d9f53bd2505f9fef5498992169df20214848e2a7",
       "path": "backend/src/saqr/storage/repository.py",
-      "line": 1185,
-      "sha256": "20deb0a1ff4070550870228e0789e7dfbe6a8b5abde76ea87a6541efed1b4040",
+      "line": 1187,
+      "sha256": "262e8631e69fa57c9eda785538fdf95412f1bb875b266a9877f974f72bc482b1",
       "expected_line": "                or capability_of(analysis) == 'comparison' and obsolete_commercial_review(analysis['model'],analysis['body'].get('offer')))"
     },
     {
       "original_line": 2138,
       "blob": "d9f53bd2505f9fef5498992169df20214848e2a7",
       "path": "backend/src/saqr/storage/repository.py",
-      "line": 2140,
-      "sha256": "20deb0a1ff4070550870228e0789e7dfbe6a8b5abde76ea87a6541efed1b4040",
+      "line": 2175,
+      "sha256": "262e8631e69fa57c9eda785538fdf95412f1bb875b266a9877f974f72bc482b1",
       "expected_line": "                    raise ValueError('A current commercial review is required before recording; the earlier review and usage remain saved.')"
     },
     {
@@ -2024,61 +2046,64 @@
       "original_line": 114,
       "path": "backend/src/saqr/integrations/documents/parser.py",
       "line": 114,
-      "sha256": "6a3f3e056466ab9bd190d69d0ce4dcaeabd996a4cef77834913dc5d8a66a59df",
-      "expected_line": "def parse_image_pages(value: str) -> tuple[int, ...]:"
+      "sha256": "e3b5dfdb21a4a4e15a7858e219fa762f978f106177d459af857b5f5067ed3589",
+      "expected_line": "def parse_image_pages(value: str) -> tuple[int, ...]:",
+      "blob": "fa83ea86b26ab91b9da5d39aca16fd93de11efa4"
     },
     {
       "original_line": 304,
       "path": "backend/src/saqr/integrations/documents/parser.py",
-      "line": 304,
-      "sha256": "6a3f3e056466ab9bd190d69d0ce4dcaeabd996a4cef77834913dc5d8a66a59df",
-      "expected_line": "                    reading['reading'].update(selection='explicit_page',"
+      "line": 323,
+      "sha256": "e3b5dfdb21a4a4e15a7858e219fa762f978f106177d459af857b5f5067ed3589",
+      "expected_line": "                    reading['reading'].update(selection='explicit_page',",
+      "blob": "fa83ea86b26ab91b9da5d39aca16fd93de11efa4"
     },
     {
       "original_line": 312,
       "path": "backend/src/saqr/integrations/documents/parser.py",
-      "line": 312,
-      "sha256": "6a3f3e056466ab9bd190d69d0ce4dcaeabd996a4cef77834913dc5d8a66a59df",
-      "expected_line": "                                         'original_review_required': True}"
+      "line": 331,
+      "sha256": "e3b5dfdb21a4a4e15a7858e219fa762f978f106177d459af857b5f5067ed3589",
+      "expected_line": "                                         'original_review_required': True}",
+      "blob": "fa83ea86b26ab91b9da5d39aca16fd93de11efa4"
     },
     {
       "original_line": 1472,
       "blob": "a45dd039c8f13179aa5781d293f2ee3b1b5f13e5",
       "path": "backend/src/saqr/api/app.py",
-      "line": 1473,
-      "sha256": "638fc6075386ee57a8bfd66d0dc1396afd65461d415bf6d87ab4552a026720e7",
+      "line": 1478,
+      "sha256": "00d671a9868b2e8a1fffe266d0cf2c6297abc70ee72749fa5d09f65d7afc29fc",
       "expected_line": "        image_pages: str = Query(default='', max_length=200),"
     },
     {
       "original_line": 1547,
       "blob": "a45dd039c8f13179aa5781d293f2ee3b1b5f13e5",
       "path": "backend/src/saqr/api/app.py",
-      "line": 1548,
-      "sha256": "638fc6075386ee57a8bfd66d0dc1396afd65461d415bf6d87ab4552a026720e7",
+      "line": 1557,
+      "sha256": "00d671a9868b2e8a1fffe266d0cf2c6297abc70ee72749fa5d09f65d7afc29fc",
       "expected_line": "                                or list(image_pages) != prior_selection):"
     },
     {
       "original_line": 1575,
       "blob": "a45dd039c8f13179aa5781d293f2ee3b1b5f13e5",
       "path": "backend/src/saqr/api/app.py",
-      "line": 1576,
-      "sha256": "638fc6075386ee57a8bfd66d0dc1396afd65461d415bf6d87ab4552a026720e7",
+      "line": 1589,
+      "sha256": "00d671a9868b2e8a1fffe266d0cf2c6297abc70ee72749fa5d09f65d7afc29fc",
       "expected_line": "                                   'image_pages': list(image_pages)})"
     },
     {
       "original_line": 1618,
       "blob": "a45dd039c8f13179aa5781d293f2ee3b1b5f13e5",
       "path": "backend/src/saqr/api/app.py",
-      "line": 1619,
-      "sha256": "638fc6075386ee57a8bfd66d0dc1396afd65461d415bf6d87ab4552a026720e7",
+      "line": 1632,
+      "sha256": "00d671a9868b2e8a1fffe266d0cf2c6297abc70ee72749fa5d09f65d7afc29fc",
       "expected_line": "    def original_document(case_id: str, document_id: str, repository: Repo):"
     },
     {
       "original_line": 1641,
       "blob": "a45dd039c8f13179aa5781d293f2ee3b1b5f13e5",
       "path": "backend/src/saqr/api/app.py",
-      "line": 1642,
-      "sha256": "638fc6075386ee57a8bfd66d0dc1396afd65461d415bf6d87ab4552a026720e7",
+      "line": 1655,
+      "sha256": "00d671a9868b2e8a1fffe266d0cf2c6297abc70ee72749fa5d09f65d7afc29fc",
       "expected_line": "        if (len(raw)>25*1024*1024 or hashlib.sha256(raw).hexdigest()!=row['sha256']"
     },
     {
@@ -2092,46 +2117,49 @@
       "original_line": 1873,
       "blob": "d9f53bd2505f9fef5498992169df20214848e2a7",
       "path": "backend/src/saqr/storage/repository.py",
-      "line": 1875,
-      "sha256": "20deb0a1ff4070550870228e0789e7dfbe6a8b5abde76ea87a6541efed1b4040",
+      "line": 1895,
+      "sha256": "262e8631e69fa57c9eda785538fdf95412f1bb875b266a9877f974f72bc482b1",
       "expected_line": "                    if len(recorded) != 1 or recorded[0].get('image_pages') != sorted(selected):"
     },
     {
       "original_line": 1875,
       "blob": "d9f53bd2505f9fef5498992169df20214848e2a7",
       "path": "backend/src/saqr/storage/repository.py",
-      "line": 1877,
-      "sha256": "20deb0a1ff4070550870228e0789e7dfbe6a8b5abde76ea87a6541efed1b4040",
+      "line": 1897,
+      "sha256": "262e8631e69fa57c9eda785538fdf95412f1bb875b266a9877f974f72bc482b1",
       "expected_line": "                options = {'image_pages': selected} if selected else {}"
     },
     {
       "original_line": 1763,
       "blob": "d9f53bd2505f9fef5498992169df20214848e2a7",
       "path": "backend/src/saqr/storage/repository.py",
-      "line": 1765,
-      "sha256": "20deb0a1ff4070550870228e0789e7dfbe6a8b5abde76ea87a6541efed1b4040",
+      "line": 1785,
+      "sha256": "262e8631e69fa57c9eda785538fdf95412f1bb875b266a9877f974f72bc482b1",
       "expected_line": "                   or p.get('reading',{}).get('original_review_required') is True for p in retained_pages):"
     },
     {
       "original_line": 281,
       "path": "backend/src/saqr/workflows/agent_documents.py",
-      "line": 281,
-      "sha256": "3fa4add64e9334ad4c0dcd8350add3db863870268e94600b0379081ee4bcdb1f",
-      "expected_line": "            body['source_reading_notice']='This source has machine-read or unread image content. Complete the existing original-document and extracted-text review before relying on its money values; unclear text needs a readable successor source. Unread images are not proof that the original lacks information.'"
+      "line": 388,
+      "sha256": "ed069f303fca5a7799b0344d95ec73b8e44881884ac6b99a1fc3dcd918cb249b",
+      "expected_line": "            body['source_reading_notice']='This source has machine-read or unread image content. Complete the existing original-document and extracted-text review before relying on its money values; unclear text needs a readable successor source. Unread images are not proof that the original lacks information.'",
+      "blob": "9794f2afe751d2400c8c490c12c7c74353311413"
     },
     {
       "original_line": 898,
       "path": "backend/src/saqr/language/extraction/commercial.py",
-      "line": 898,
-      "sha256": "08a80a1c0814b04a9f005615285cf7ec5211e619f9e2c92894d2481dba1085ca",
-      "expected_line": "            'Prefer zero to two questions; four remains the maximum, not a target or a quota across dimensions. Return an empty observations array when no useful decision gap remains. '"
+      "line": 909,
+      "sha256": "6fa50c2a94a19c916b453b99e69f58f23c415eb126cf975ea4093060eb706d66",
+      "expected_line": "            'Prefer zero to two questions; four remains the maximum, not a target or a quota across dimensions. Return an empty observations array when no useful decision gap remains. '",
+      "blob": "8efec4e07a27676b85b2bfd4c31983ed5f40f3e7"
     },
     {
       "original_line": 948,
       "path": "backend/src/saqr/language/extraction/commercial.py",
-      "line": 948,
-      "sha256": "08a80a1c0814b04a9f005615285cf7ec5211e619f9e2c92894d2481dba1085ca",
-      "expected_line": "        inputs['native_unresolved'] = list(table.unresolved)"
+      "line": 959,
+      "sha256": "6fa50c2a94a19c916b453b99e69f58f23c415eb126cf975ea4093060eb706d66",
+      "expected_line": "        inputs['native_unresolved'] = list(table.unresolved)",
+      "blob": "8efec4e07a27676b85b2bfd4c31983ed5f40f3e7"
     },
     {
       "original_line": 58,
@@ -2144,72 +2172,81 @@
       "original_line": 421,
       "blob": "d40a2017244d86a78c3148b50ed7a9779a4cdb54",
       "path": "web/src/agents/workspace.js",
-      "line": 421,
-      "sha256": "40cde9f3fdcdfeab703babc926abb13282781bbdbfee951f33c49eed48beda68",
+      "line": 424,
+      "sha256": "ea5e9674b8d0d5b6cf39598a27025d7e3a5d1a0d67fecbf181b1a45361d53076",
       "expected_line": "  <label>Read PDF pages as images · optional ${agentHelp('pdf-image-pages-help','About page image reading','For a fresh upload, select up to four complete PDF pages to send as images during an AI review. Local OCR remains separate. PNG and JPEG originals are selected automatically. Images are bounded full-page readings; inspect the original for small or unreadable details. Image findings are advisory and cannot create verified prices. Existing saved readings and processing permissions are unchanged; upload again to select pixels.')}<input name=\"image_pages\" aria-label=\"Read PDF pages as images\" maxlength=\"200\" placeholder=\"For example: 2, 5\"></label>"
     },
     {
       "original_line": 1163,
       "path": "backend/src/saqr/language/extraction/commercial.py",
-      "line": 1163,
-      "sha256": "08a80a1c0814b04a9f005615285cf7ec5211e619f9e2c92894d2481dba1085ca",
-      "expected_line": "                declared = stated_currencies(block) & {'AED', 'USD', 'EUR', 'GBP', 'SAR'}"
+      "line": 1176,
+      "sha256": "6fa50c2a94a19c916b453b99e69f58f23c415eb126cf975ea4093060eb706d66",
+      "expected_line": "                declared = stated_currencies(block) & {'AED', 'USD', 'EUR', 'GBP', 'SAR'}",
+      "blob": "8efec4e07a27676b85b2bfd4c31983ed5f40f3e7"
     },
     {
       "original_line": 911,
       "path": "backend/src/saqr/language/extraction/commercial.py",
-      "line": 911,
-      "sha256": "08a80a1c0814b04a9f005615285cf7ec5211e619f9e2c92894d2481dba1085ca",
-      "expected_line": "            'Ask an additional scope question only when you can identify a specific unresolved supplier fact, a conflict between exact source passages, or a conflict with a confirmed buyer requirement. An unknown buyer preference or site fact is not such a conflict. '"
+      "line": 922,
+      "sha256": "6fa50c2a94a19c916b453b99e69f58f23c415eb126cf975ea4093060eb706d66",
+      "expected_line": "            'Ask an additional scope question only when you can identify a specific unresolved supplier fact, a conflict between exact source passages, or a conflict with a confirmed buyer requirement. An unknown buyer preference or site fact is not such a conflict. '",
+      "blob": "8efec4e07a27676b85b2bfd4c31983ed5f40f3e7"
     },
     {
       "original_line": 923,
       "path": "backend/src/saqr/language/extraction/commercial.py",
-      "line": 923,
-      "sha256": "08a80a1c0814b04a9f005615285cf7ec5211e619f9e2c92894d2481dba1085ca",
-      "expected_line": "            'Keep missing buyer/site facts and choices for buyer review; do not ask the supplier to determine unrecorded buyer preferences, site facilities or requirements. Supplier questions must request information the supplier can substantiate. '"
+      "line": 934,
+      "sha256": "6fa50c2a94a19c916b453b99e69f58f23c415eb126cf975ea4093060eb706d66",
+      "expected_line": "            'Keep missing buyer/site facts and choices for buyer review; do not ask the supplier to determine unrecorded buyer preferences, site facilities or requirements. Supplier questions must request information the supplier can substantiate. '",
+      "blob": "8efec4e07a27676b85b2bfd4c31983ed5f40f3e7"
     },
     {
       "original_line": 914,
       "path": "backend/src/saqr/language/extraction/commercial.py",
-      "line": 914,
-      "sha256": "08a80a1c0814b04a9f005615285cf7ec5211e619f9e2c92894d2481dba1085ca",
-      "expected_line": "            'Give explicit adverse product wording priority over routine contractual questions: for example, a supplier-stated limitation or non-compliance caveat linked to a quoted item. Cite the exact item and caveat and ask only about their applicability or current evidence. Do not infer that a similar product is identical or give a qualification, safety or legal verdict. '"
+      "line": 925,
+      "sha256": "6fa50c2a94a19c916b453b99e69f58f23c415eb126cf975ea4093060eb706d66",
+      "expected_line": "            'Give explicit adverse product wording priority over routine contractual questions: for example, a supplier-stated limitation or non-compliance caveat linked to a quoted item. Cite the exact item and caveat and ask only about their applicability or current evidence. Do not infer that a similar product is identical or give a qualification, safety or legal verdict. '",
+      "blob": "8efec4e07a27676b85b2bfd4c31983ed5f40f3e7"
     },
     {
       "original_line": 122,
       "path": "backend/src/saqr/domain/validity.py",
-      "line": 122,
-      "sha256": "2ec575c327d94924b6a0a49ce202421b94b07e8df8c12d60aa6391e70918f2d5",
-      "expected_line": "        reason = 'Current explicit quotation validity' if boundaries else 'No supported quotation expiry has been verified; review the retained source terms.'"
+      "line": 131,
+      "sha256": "02c2d76bccaf859698bfc089278009a1aa3c088e1a4ddc0013c170d835092274",
+      "expected_line": "        reason = 'Current explicit quotation validity' if boundaries else 'No supported quotation expiry has been verified; review the retained source terms.'",
+      "blob": "5a33b94103e0ffad243cdcc9909f8f3ff051b239"
     },
     {
       "original_line": 46,
       "path": "backend/src/saqr/contracts/commercial.py",
       "line": 46,
-      "sha256": "f0c5066f5483031b17e703a3f83560a0377a6bf00a942f976d30774ef8e05124",
-      "expected_line": "    delivery_text = re.sub(execution, lambda match: match[0][:-len(match[1])] + ' ' * len(match[1]), text, flags=re.I)"
+      "sha256": "22997dea865ccbf4923ce48ec57104a016ae95587227b32c2d37a595f4156442",
+      "expected_line": "    delivery_text = re.sub(execution, lambda match: match[0][:-len(match[1])] + ' ' * len(match[1]), text, flags=re.I)",
+      "blob": "f80a5dfb16a87f5043fcc00559daefe14264de00"
     },
     {
       "original_line": 48,
       "path": "backend/src/saqr/contracts/commercial.py",
       "line": 48,
-      "sha256": "f0c5066f5483031b17e703a3f83560a0377a6bf00a942f976d30774ef8e05124",
-      "expected_line": "             if re.search(pattern, delivery_text if kind == 'delivery' else text, re.I)}"
+      "sha256": "22997dea865ccbf4923ce48ec57104a016ae95587227b32c2d37a595f4156442",
+      "expected_line": "             if re.search(pattern, delivery_text if kind == 'delivery' else text, re.I)}",
+      "blob": "f80a5dfb16a87f5043fcc00559daefe14264de00"
     },
     {
       "original_line": 50,
       "path": "backend/src/saqr/contracts/commercial.py",
-      "line": 50,
-      "sha256": "f0c5066f5483031b17e703a3f83560a0377a6bf00a942f976d30774ef8e05124",
-      "expected_line": "        kinds.add('other')  # Retain document execution without interpreting its effect."
+      "line": 55,
+      "sha256": "22997dea865ccbf4923ce48ec57104a016ae95587227b32c2d37a595f4156442",
+      "expected_line": "        kinds.add('other')  # Retain document execution without interpreting its effect.",
+      "blob": "f80a5dfb16a87f5043fcc00559daefe14264de00"
     },
     {
       "original_line": 66,
       "path": "backend/src/saqr/contracts/commercial.py",
-      "line": 66,
-      "sha256": "f0c5066f5483031b17e703a3f83560a0377a6bf00a942f976d30774ef8e05124",
-      "expected_line": "    if 'other' in kinds or re.search(r'\\b(?:TBD|unknown|unconfirmed|unless|if)\\b|to be confirmed|not specified|subject to|confirmation (?:is )?required|not (?:payable|applicable)|no charge', text, re.I):"
+      "line": 71,
+      "sha256": "22997dea865ccbf4923ce48ec57104a016ae95587227b32c2d37a595f4156442",
+      "expected_line": "    if 'other' in kinds or re.search(r'\\b(?:TBD|unknown|unconfirmed|unless|if)\\b|to be confirmed|not specified|subject to|confirmation (?:is )?required|not (?:payable|applicable)|no charge', text, re.I):",
+      "blob": "f80a5dfb16a87f5043fcc00559daefe14264de00"
     },
     {
       "original_line": 87,
@@ -2221,16 +2258,18 @@
     {
       "original_line": 915,
       "path": "backend/src/saqr/language/extraction/commercial.py",
-      "line": 915,
-      "sha256": "08a80a1c0814b04a9f005615285cf7ec5211e619f9e2c92894d2481dba1085ca",
-      "expected_line": "            'An exact citation can contain several products without proving which one a clause describes. Never assign an unnamed clause to a product from heading proximity or flattened reading order. If columns, pronouns or OCR leave that association uncertain, ask which quoted item the complete cited caveat applies to and request a readable current specification; do not name a guessed item or re-ask an explicit inclusion. '"
+      "line": 926,
+      "sha256": "6fa50c2a94a19c916b453b99e69f58f23c415eb126cf975ea4093060eb706d66",
+      "expected_line": "            'An exact citation can contain several products without proving which one a clause describes. Never assign an unnamed clause to a product from heading proximity or flattened reading order. If columns, pronouns or OCR leave that association uncertain, ask which quoted item the complete cited caveat applies to and request a readable current specification; do not name a guessed item or re-ask an explicit inclusion. '",
+      "blob": "8efec4e07a27676b85b2bfd4c31983ed5f40f3e7"
     },
     {
       "original_line": 913,
       "path": "backend/src/saqr/language/extraction/commercial.py",
-      "line": 913,
-      "sha256": "08a80a1c0814b04a9f005615285cf7ec5211e619f9e2c92894d2481dba1085ca",
-      "expected_line": "            'Do not ask for quantities, inclusions or payment milestones already stated merely to request a current replacement. Keep the replacement request to current pricing, validity and genuinely unresolved supplier facts. Do not invent package labels for separate summaries or cost headings. '"
+      "line": 924,
+      "sha256": "6fa50c2a94a19c916b453b99e69f58f23c415eb126cf975ea4093060eb706d66",
+      "expected_line": "            'Do not ask for quantities, inclusions or payment milestones already stated merely to request a current replacement. Keep the replacement request to current pricing, validity and genuinely unresolved supplier facts. Do not invent package labels for separate summaries or cost headings. '",
+      "blob": "8efec4e07a27676b85b2bfd4c31983ed5f40f3e7"
     },
     {
       "original_line": 6,
@@ -2256,18 +2295,18 @@
     {
       "original_line": 7,
       "blob": "fc6ba42573b10809bda827ddf43b764bb6f4a5bd",
-      "reason": "ANLP Presentation groups submission, slides and questions. Three entries remain in Assignments.",
+      "reason": "Code Map follows ANLP Presentation in the default order. Assignments retains the same three entries.",
       "path": "web/src/ai-project/project-workspace.js",
       "line": 7,
-      "sha256": "9fdedbe503480225b28ecaba83c20f72f28ebd1cc7a3f72c67913df935621df1",
-      "expected_line": "  const railOrder = ['implementation','agents','course-map','software-review','anlp-presentation','nlp-proposal','assignment-2','assignment-3'];"
+      "sha256": "095f0de8df88420104eca400bc0cde233e9ba02485549b8cb89eebb7f3a27d90",
+      "expected_line": "  const railOrder = ['implementation','agents','course-map','software-review','anlp-presentation','code-map','nlp-proposal','assignment-2','assignment-3'];"
     },
     {
       "original_line": 25,
       "blob": "c61889e67c46885db9963c58c5280b93cfdb766e",
       "path": "web/src/ai-project/project-document-views.js",
-      "line": 22,
-      "sha256": "45992de0c72a8556028ec8b597535a2ec0626ff9417d95065f1c281d270d97c8",
+      "line": 24,
+      "sha256": "270c23008ee79c7f5eb9efef37801cac15e476cd7ce0d873e3fcfd2c3f85f9a1",
       "expected_line": "      if(id!==active&&record.loading)record.controller.abort();"
     },
     {
@@ -2296,140 +2335,153 @@
       "original_line": 48,
       "path": "backend/src/saqr/language/extraction/commercial.py",
       "line": 48,
-      "sha256": "08a80a1c0814b04a9f005615285cf7ec5211e619f9e2c92894d2481dba1085ca",
-      "expected_line": "def question_review_request(case_id, inputs, review, *, task='commercial_review', images=(), visual_findings=()):"
+      "sha256": "6fa50c2a94a19c916b453b99e69f58f23c415eb126cf975ea4093060eb706d66",
+      "expected_line": "def question_review_request(case_id, inputs, review, *, task='commercial_review', images=(), visual_findings=()):",
+      "blob": "8efec4e07a27676b85b2bfd4c31983ed5f40f3e7"
     },
     {
       "original_line": 107,
       "path": "backend/src/saqr/language/extraction/commercial.py",
       "line": 107,
-      "sha256": "08a80a1c0814b04a9f005615285cf7ec5211e619f9e2c92894d2481dba1085ca",
-      "expected_line": "def _verify_question_batch(model, repository, case_id, operation_key, review, sources, inputs, attribution,"
+      "sha256": "6fa50c2a94a19c916b453b99e69f58f23c415eb126cf975ea4093060eb706d66",
+      "expected_line": "def _verify_question_batch(model, repository, case_id, operation_key, review, sources, inputs, attribution,",
+      "blob": "8efec4e07a27676b85b2bfd4c31983ed5f40f3e7"
     },
     {
       "original_line": 126,
       "path": "backend/src/saqr/language/extraction/commercial.py",
       "line": 126,
-      "sha256": "08a80a1c0814b04a9f005615285cf7ec5211e619f9e2c92894d2481dba1085ca",
-      "expected_line": "            if not question_citation_eligible(pages[sources[ident].page]):"
+      "sha256": "6fa50c2a94a19c916b453b99e69f58f23c415eb126cf975ea4093060eb706d66",
+      "expected_line": "            if not question_citation_eligible(pages[sources[ident].page]):",
+      "blob": "8efec4e07a27676b85b2bfd4c31983ed5f40f3e7"
     },
     {
       "original_line": 135,
       "path": "backend/src/saqr/language/extraction/commercial.py",
       "line": 135,
-      "sha256": "08a80a1c0814b04a9f005615285cf7ec5211e619f9e2c92894d2481dba1085ca",
-      "expected_line": "        response = accounted_model(model, repository).complete(request, operation_key=operation_key+':question-review')"
+      "sha256": "6fa50c2a94a19c916b453b99e69f58f23c415eb126cf975ea4093060eb706d66",
+      "expected_line": "        response = accounted_model(model, repository).complete(request, operation_key=operation_key+':question-review')",
+      "blob": "8efec4e07a27676b85b2bfd4c31983ed5f40f3e7"
     },
     {
       "original_line": 23,
       "path": "backend/src/saqr/language/extraction/commercial.py",
       "line": 23,
-      "sha256": "08a80a1c0814b04a9f005615285cf7ec5211e619f9e2c92894d2481dba1085ca",
-      "expected_line": "EXTRACTION_VERSION = 'commercial-extraction-v4-verified-questions'"
+      "sha256": "6fa50c2a94a19c916b453b99e69f58f23c415eb126cf975ea4093060eb706d66",
+      "expected_line": "EXTRACTION_VERSION = 'commercial-extraction-v4-verified-questions'",
+      "blob": "8efec4e07a27676b85b2bfd4c31983ed5f40f3e7"
     },
     {
       "original_line": 112,
       "path": "backend/src/saqr/language/extraction/commercial.py",
       "line": 112,
-      "sha256": "08a80a1c0814b04a9f005615285cf7ec5211e619f9e2c92894d2481dba1085ca",
-      "expected_line": "    bindings = {'source_pages_sha256':json_digest(inputs['source_pages']), 'questions_sha256':json_digest(["
+      "sha256": "6fa50c2a94a19c916b453b99e69f58f23c415eb126cf975ea4093060eb706d66",
+      "expected_line": "    bindings = {'source_pages_sha256':json_digest(inputs['source_pages']), 'questions_sha256':json_digest([",
+      "blob": "8efec4e07a27676b85b2bfd4c31983ed5f40f3e7"
     },
     {
       "original_line": 175,
       "path": "backend/src/saqr/contracts/commercial.py",
-      "line": 175,
-      "sha256": "f0c5066f5483031b17e703a3f83560a0377a6bf00a942f976d30774ef8e05124",
-      "expected_line": "class CommercialQuestionCandidate(CommercialReviewQuestion):"
+      "line": 180,
+      "sha256": "22997dea865ccbf4923ce48ec57104a016ae95587227b32c2d37a595f4156442",
+      "expected_line": "class CommercialQuestionCandidate(CommercialReviewQuestion):",
+      "blob": "f80a5dfb16a87f5043fcc00559daefe14264de00"
     },
     {
       "original_line": 109,
       "path": "backend/src/saqr/workflows/agent_documents.py",
-      "line": 109,
-      "sha256": "3fa4add64e9334ad4c0dcd8350add3db863870268e94600b0379081ee4bcdb1f",
-      "expected_line": "            if diagnostic.get('state') == 'withheld':"
+      "line": 190,
+      "sha256": "ed069f303fca5a7799b0344d95ec73b8e44881884ac6b99a1fc3dcd918cb249b",
+      "expected_line": "            if diagnostic.get('state') == 'withheld':",
+      "blob": "9794f2afe751d2400c8c490c12c7c74353311413"
     },
     {
       "original_line": 226,
       "path": "backend/src/saqr/workflows/agent_documents.py",
-      "line": 226,
-      "sha256": "3fa4add64e9334ad4c0dcd8350add3db863870268e94600b0379081ee4bcdb1f",
-      "expected_line": "                    # exact original-permit check, immediately before the write."
+      "line": 307,
+      "sha256": "ed069f303fca5a7799b0344d95ec73b8e44881884ac6b99a1fc3dcd918cb249b",
+      "expected_line": "                    # exact original-permit check, immediately before the write.",
+      "blob": "9794f2afe751d2400c8c490c12c7c74353311413"
     },
     {
       "original_line": 476,
       "blob": "a45dd039c8f13179aa5781d293f2ee3b1b5f13e5",
       "path": "backend/src/saqr/api/app.py",
-      "line": 476,
-      "sha256": "638fc6075386ee57a8bfd66d0dc1396afd65461d415bf6d87ab4552a026720e7",
+      "line": 481,
+      "sha256": "00d671a9868b2e8a1fffe266d0cf2c6297abc70ee72749fa5d09f65d7afc29fc",
       "expected_line": "    async def commercial_questions_withheld(_request: Any, exc: CommercialQuestionsWithheld):"
     },
     {
       "original_line": 2141,
       "blob": "d9f53bd2505f9fef5498992169df20214848e2a7",
       "path": "backend/src/saqr/storage/repository.py",
-      "line": 2143,
-      "sha256": "20deb0a1ff4070550870228e0789e7dfbe6a8b5abde76ea87a6541efed1b4040",
+      "line": 2178,
+      "sha256": "262e8631e69fa57c9eda785538fdf95412f1bb875b266a9877f974f72bc482b1",
       "expected_line": "                    raise ValueError('Edited AI questions require a fresh complete source review; the saved review cannot approve changed questions.')"
     },
     {
       "original_line": 3396,
       "blob": "2f920a1192edca0a69504f56d2938a207c17831c",
       "path": "web/src/app.js",
-      "line": 3495,
-      "sha256": "e4f05c1fb07e0066defc407eb6ace6c74aafb9e9c62eb27ffb3881727fa2eae1",
+      "line": 3500,
+      "sha256": "08b541e9ba7f9b2775f32a6cac826019d161a5e6884f3e6e5afc937ec4ae8473",
       "expected_line": "function archiveOfferReviewAttempt(caseId, attempt) {"
     },
     {
       "original_line": 3679,
       "blob": "2f920a1192edca0a69504f56d2938a207c17831c",
       "path": "web/src/app.js",
-      "line": 3791,
-      "sha256": "e4f05c1fb07e0066defc407eb6ace6c74aafb9e9c62eb27ffb3881727fa2eae1",
+      "line": 3796,
+      "sha256": "08b541e9ba7f9b2775f32a6cac826019d161a5e6884f3e6e5afc937ec4ae8473",
       "expected_line": "        if(error.code==='commercial_questions_withheld'){"
     },
     {
       "original_line": 3682,
       "blob": "2f920a1192edca0a69504f56d2938a207c17831c",
       "path": "web/src/app.js",
-      "line": 3794,
-      "sha256": "e4f05c1fb07e0066defc407eb6ace6c74aafb9e9c62eb27ffb3881727fa2eae1",
+      "line": 3799,
+      "sha256": "08b541e9ba7f9b2775f32a6cac826019d161a5e6884f3e6e5afc937ec4ae8473",
       "expected_line": "          form.querySelector('[data-offer-review-status]')?.scrollIntoView?.({block:'center'});"
     },
     {
       "original_line": 48,
       "path": "web/src/api.js",
       "line": 48,
-      "sha256": "f1ff74a051175524713b2934dec2f114f5d4e3ca1e11aae336106870df1ed6b1",
-      "expected_line": "      ...(payload?.code==='commercial_questions_withheld'?{reviewReason:payload.reason}: {})});"
+      "sha256": "fc9d9239b1641a6da5a0a74f977c9cb15bb96b689c874f927bd178c444ad4173",
+      "expected_line": "      ...(payload?.code==='commercial_questions_withheld'?{reviewReason:payload.reason}: {})});",
+      "blob": "db7428e96f14e302ea42aa152903aec8d714c149"
     },
     {
       "original_line": 425,
       "blob": "d40a2017244d86a78c3148b50ed7a9779a4cdb54",
       "path": "web/src/agents/workspace.js",
-      "line": 425,
-      "sha256": "40cde9f3fdcdfeab703babc926abb13282781bbdbfee951f33c49eed48beda68",
+      "line": 428,
+      "sha256": "ea5e9674b8d0d5b6cf39598a27025d7e3a5d1a0d67fecbf181b1a45361d53076",
       "expected_line": "  <label>Review method ${agentHelp('commercial-question-check-help','About AI question checks','A nonempty AI question batch needs a separate accounted source and usefulness check. Drafting and checking can incur cost even if questions are withheld. This is not independent quality proof. After questions are withheld, deterministic fallback runs only when you select it; a readable successor needs a new upload and review.')}<select name=\"method\"><option value=\"ai\">AI-assisted review</option><option value=\"deterministic\">Deterministic fallback · no AI call</option></select></label>"
     },
     {
       "original_line": 270,
       "path": "web/src/index.html",
-      "line": 270,
-      "sha256": "450cbece06bb9317e1f51e2baff61f34937a3a05e2f7f7f7c7c672ff166f2723",
-      "expected_line": "    <script type=\"module\" src=\"/src/app.js?v=20261206-withheld-question-review\"></script>"
+      "line": 272,
+      "sha256": "d4473516156339143e03923748165f00493b46ca8e25c2cf5ae622e2b7f2793e",
+      "expected_line": "    <script type=\"module\" src=\"/src/app.js?v=20261206-withheld-question-review\"></script>",
+      "blob": "059442e06bb84d4f4738d26158462fd443676603"
     },
     {
       "original_line": 295,
       "path": "backend/src/saqr/workflows/agent_documents.py",
-      "line": 295,
-      "sha256": "3fa4add64e9334ad4c0dcd8350add3db863870268e94600b0379081ee4bcdb1f",
-      "expected_line": "            body_json, model_json = json_text(body), json_text(attribution)"
+      "line": 408,
+      "sha256": "ed069f303fca5a7799b0344d95ec73b8e44881884ac6b99a1fc3dcd918cb249b",
+      "expected_line": "            body_json, model_json = json_text(body), json_text(attribution)",
+      "blob": "9794f2afe751d2400c8c490c12c7c74353311413"
     },
     {
       "original_line": 321,
       "path": "backend/src/saqr/workflows/agent_documents.py",
-      "line": 321,
-      "sha256": "3fa4add64e9334ad4c0dcd8350add3db863870268e94600b0379081ee4bcdb1f",
-      "expected_line": "                    final_now = provider_data.datetime.now(provider_data.UTC)"
+      "line": 433,
+      "sha256": "ed069f303fca5a7799b0344d95ec73b8e44881884ac6b99a1fc3dcd918cb249b",
+      "expected_line": "                    final_now = provider_data.datetime.now(provider_data.UTC)",
+      "blob": "9794f2afe751d2400c8c490c12c7c74353311413"
     },
     {
       "original_line": 102,
@@ -2512,8 +2564,8 @@
       "original_line": 795,
       "blob": "fc6ba42573b10809bda827ddf43b764bb6f4a5bd",
       "path": "web/src/ai-project/project-workspace.js",
-      "line": 801,
-      "sha256": "9fdedbe503480225b28ecaba83c20f72f28ebd1cc7a3f72c67913df935621df1",
+      "line": 802,
+      "sha256": "095f0de8df88420104eca400bc0cde233e9ba02485549b8cb89eebb7f3a27d90",
       "expected_line": "    const courseIntroduction=`<div data-course-introduction${active==='course-map'?'':' hidden'}><h2 class=\"project-course-title\">How I apply your course to my project</h2><p class=\"small-note\">Dated course record: 98 topics and saved choices are preserved. Component coverage was audited 24 October 2026; the earlier percentage baseline remains in History. This record does not establish current software, deployment or independent study results. Use SAQR’s Agents and Software Review for current source and limits.</p><nav class=\"project-course-switcher\" aria-label=\"Choose a course\"><a href=\"#view=projects&amp;project=course-map&amp;course=nlp\" data-course-choice=\"nlp\"><strong>Applied NLP</strong><span>${esc(facultyNames.nlp)}</span></a><a href=\"#view=projects&amp;project=course-map&amp;course=production\" data-course-choice=\"production\"><strong>AI in Production</strong><span>${esc(facultyNames.production)}</span></a></nav></div>`;"
     },
     {
@@ -2644,16 +2696,16 @@
       "original_line": 1906,
       "blob": "d9f53bd2505f9fef5498992169df20214848e2a7",
       "path": "backend/src/saqr/storage/repository.py",
-      "line": 1908,
-      "sha256": "20deb0a1ff4070550870228e0789e7dfbe6a8b5abde76ea87a6541efed1b4040",
+      "line": 1943,
+      "sha256": "262e8631e69fa57c9eda785538fdf95412f1bb875b266a9877f974f72bc482b1",
       "expected_line": "                    projected['reading'].pop('layout_geometry', None)"
     },
     {
       "original_line": 1914,
       "blob": "d9f53bd2505f9fef5498992169df20214848e2a7",
       "path": "backend/src/saqr/storage/repository.py",
-      "line": 1916,
-      "sha256": "20deb0a1ff4070550870228e0789e7dfbe6a8b5abde76ea87a6541efed1b4040",
+      "line": 1951,
+      "sha256": "262e8631e69fa57c9eda785538fdf95412f1bb875b266a9877f974f72bc482b1",
       "expected_line": "                           for a,b in zip(comparison_pages,retained))):"
     },
     {
@@ -2667,8 +2719,8 @@
       "original_line": 39,
       "blob": "f63d36e3af935dab7e2ddd9014b0f0db5d4a6fac",
       "path": "docs/runbook.md",
-      "line": 94,
-      "sha256": "a981e193a140232a2cd8e41652ffda8d15015425cb8e17b819073b8e9baa6fb5",
+      "line": 149,
+      "sha256": "d9e3177377efb30c5d05a612aae90eef247b348423cc9af61a76751e9095caa0",
       "expected_line": "4. **Recover the old call through its own proof.** Execution-capacity retirement needs genuine exact-call completion evidence in the same case, proven owner exit and current recovery/case authority, rechecked with unchanged call/evidence at the final write. Monetary reconciliation separately requires exact supported billing evidence. Keep unknown tokens/charges unknown; completion is not a bill or proof of zero charge."
     },
     {
@@ -2712,31 +2764,33 @@
     {
       "original_line": 290,
       "path": "backend/src/saqr/agents/commercial_analysis.py",
-      "line": 290,
-      "sha256": "93f061813bdfb9817ec84609d13a994b18697b703561ca5cc2a8b9c691a1db59",
-      "expected_line": "    zero_tax_equivalent = bool(taxes and tax_complete and before_tax is not None and tax_total == 0"
+      "line": 315,
+      "sha256": "d6fcc6a4f9f11ebca79121d4d5208de308277682fb4c6c6f73fcba635dcc2e44",
+      "expected_line": "    zero_tax_equivalent = bool(taxes and tax_complete and before_tax is not None and tax_total == 0",
+      "blob": "ec10545b06ea3414f1d46ea3dbeb6f95a30457e9"
     },
     {
       "original_line": 324,
       "path": "backend/src/saqr/agents/commercial_analysis.py",
-      "line": 324,
-      "sha256": "93f061813bdfb9817ec84609d13a994b18697b703561ca5cc2a8b9c691a1db59",
-      "expected_line": "            'validity':None if validity['status'] == 'valid' else 'Please confirm the quotation validity and expiry.',"
+      "line": 349,
+      "sha256": "d6fcc6a4f9f11ebca79121d4d5208de308277682fb4c6c6f73fcba635dcc2e44",
+      "expected_line": "            'validity':None if validity['status'] == 'valid' else 'Please confirm the quotation validity and expiry.',",
+      "blob": "ec10545b06ea3414f1d46ea3dbeb6f95a30457e9"
     },
     {
       "original_line": 237,
       "blob": "37560919a9077f11ffe85c67e4ce952a3ff1df87",
       "path": "web/src/cases/workspace.js",
-      "line": 229,
-      "sha256": "8182f5637f84ef13145bdd09d05d1a87c4e6618e69f744c7b4ea70b74c84affa",
+      "line": 230,
+      "sha256": "b67d038f15adf39ebd10985d44a26555861958d0f1edc13fce39fafbaa2efdc4",
       "expected_line": "function quotationTerm(quote, key) {"
     },
     {
       "original_line": 272,
       "blob": "37560919a9077f11ffe85c67e4ce952a3ff1df87",
       "path": "web/src/cases/workspace.js",
-      "line": 264,
-      "sha256": "8182f5637f84ef13145bdd09d05d1a87c4e6618e69f744c7b4ea70b74c84affa",
+      "line": 265,
+      "sha256": "b67d038f15adf39ebd10985d44a26555861958d0f1edc13fce39fafbaa2efdc4",
       "expected_line": "function quoteDelta(latest, prior) {"
     },
     {
@@ -2806,19 +2860,38 @@
     "prior_sha256": "3c9ad55ad5847d2c9d434f8bebc2adb776970d8dfa460b2f8da7a6546a3e9aab",
     "date": "2026-12-17"
   },
-  "anlp_questions_followup": {
+  "code_map_navigation": {
     "base": "d8ba03c60e2bba7fbf3db2c38625e5f2a0cafaf6",
     "prior_sha256": "a4eef6801e2361cc16872577556311b197b69e2e6395a934f8e1d7779f344123",
     "date": "2026-12-17"
   },
+  "anlp_questions_followup": {
+    "base": "d8ba03c60e2bba7fbf3db2c38625e5f2a0cafaf6",
+    "prior_sha256": "5244f8335db19f1fce0ec8a70a169062b63b8f501798aa5850857e47beb59a95",
+    "date": "2026-12-17"
+  },
   "anlp_ten_slides_followup": {
     "base": "34cf002719ceec6364fc8bf03e6c55b44299b8a8",
-    "prior_sha256": "604e7ca8fc7d2ee001d37626d07d681a5d1de45d5ba6a0fd4e937e48d7ce911a",
+    "prior_sha256": "28fb17e56b6b171738b728dd4095bd5ecd77d89999340085dec198183c5da822",
     "date": "2026-12-17"
   },
   "anlp_agents_opening_followup": {
     "base": "341f81f7ca9c247c611e091bfdf0542a3974de4b",
-    "prior_sha256": "3e4933552c78ded32c3c9e04426de8e4ba600ab85ddbefcb1433f3b3a261c661",
+    "prior_sha256": "fa23f6dc445d8d64942dffea748dc95e2be8045585a436460abf98b3915cd930",
     "date": "2026-12-17"
+  },
+  "specialist_results_followup": {
+    "date": "2026-12-17",
+    "scope": "Two supplier documents in Commercial chat, source-linked draft results and read-only NLP tables in both specialists. No change to ranking authority, assessment outputs or the master ledger."
+  },
+  "anlp_metrics_followup": {
+    "base": "32497c7c3fbb2c7ca148eaa8a3e218b43f363980",
+    "prior_sha256": "4816f3c7b14b8e4099994fcfb54fb3444aa495637e8a5b3dc4091c8b83a2a02c",
+    "date": "2026-12-17"
+  },
+  "anlp_followup_metrics_comparison": {
+    "base": "32497c7c3fbb2c7ca148eaa8a3e218b43f363980",
+    "prior_sha256": "43878982d9d8286f3f6e6e84555fed3061136e9e16c217c8f54beecf2ba338d4",
+    "date": "2026-12-18"
   }
 }

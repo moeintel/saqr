@@ -1,10 +1,14 @@
 """Source-linked commercial offer proposals inside one durable case."""
 from __future__ import annotations
 
+import re
 
 from saqr.agents.commercial_analysis import analyse_offer
 from saqr.language.extraction.commercial import (obsolete_commercial_review, extract_offer,
     extract_table_offer, validate_sources, CommercialQuestionsWithheld)
+from saqr.language.extraction.prose_quote import METHOD as RATE_METHOD, read_rates
+from saqr.language.extraction.trade_in import read_trade
+from saqr.workflows import quote_results
 from saqr.contracts.commercial import CommercialOffer
 from saqr.storage.database import json_digest, json_text, read_json, utc_now
 from saqr.storage.repository import new_id
@@ -37,13 +41,14 @@ def get_analysis_diagnostic(repository, case_id, request_key):
 
 
 
-def get_analysis(repository, case_id, analysis_id):
+def get_analysis(repository, case_id, analysis_id, *, review_prices=False, prime_pack=False, display=False):
     repository.require_result_read(case_id)
     repository.require_case(case_id)
     row = repository.database.fetch_one('SELECT * FROM agent_analyses WHERE id=? AND case_id=?',(analysis_id,case_id))
     if not row:
         raise KeyError('Agent analysis not found in this case')
     row['body'] = read_json(row.pop('body_json'))
+    stored = quote_results.project_run(row)
     row['model'] = read_json(row.pop('model_json'))
     row['is_stale'] = row['context_fingerprint'] != repository.context_fingerprint(case_id)
     if capability_of(row) == 'comparison' and obsolete_commercial_review(row['model'],row['body'].get('offer')):
@@ -60,6 +65,14 @@ def get_analysis(repository, case_id, analysis_id):
             # An advisory draft can be current while financial applicability
             # remains unresolved. Verify its complete native original without
             # manufacturing the separate financial context or clearing HOLD.
+            original_review = (display and not stored and not row['body'].get('pdf_review')
+                and not row['body'].get('visual_review') and row['status']=='proposed'
+                and row['model'].get('fact_method')=='explicit_table'
+                and re.fullmatch(r'pair-[a-f0-9-]{36}-[01]', row['request_key'] or ''))
+            pack_review = (review_prices or prime_pack) and row['body'].get('pdf_review')
+            if not context and (original_review or pack_review):
+                from saqr.workflows.pack_cache import pages as pack_pages
+                context = {'pages': pack_pages(repository, case_id, row['document_id'], reuse=bool(review_prices or original_review))}
             pages = context['pages'] if context else repository.verified_document_pages(case_id, row['document_id'])
             if not pages:
                 raise ValueError('The complete original is no longer verified')
@@ -79,15 +92,83 @@ def get_analysis(repository, case_id, analysis_id):
                             or reading.get('image_inputs_sha256') != json_digest(current_images)):
                         raise ValueError('The complete original image review binding changed')
             validate_sources(offer, pages)
+            if 'pdf_review' in row['body']:
+                from saqr.language.extraction.pdf_quote import preview
+                owner = repository.require_supplier(case_id,row['supplier_id'])
+                original = repository.database.fetch_one('SELECT extracted_text,sha256 FROM documents WHERE case_id=? AND id=?',(case_id,row['document_id']))
+                if preview(offer,pages,owner['name'],original['extracted_text']) != row['body']['pdf_review']:
+                    raise ValueError('The complete PDF review changed')
+                if 'trade_review' in row['body'] and read_trade(pages, owner['name']) != row['body']['trade_review']:
+                    raise ValueError('The equipment schedule changed')
+                if review_prices:
+                    verified = quote_results.reading(row['body'], pages, owner['name'], offer, original['sha256'])
+                    if stored and any(stored.get(k) != v for k,v in verified.items()):
+                        raise ValueError('Saved reader results no longer match the source.')
+                    if verified.get('price_review'):
+                        row['body']['price_review'] = (stored or verified)['price_review']
+                    if stored and 'comparison' in stored:
+                        row['_saved_comparison'] = stored['comparison']
+            if row['model'].get('fact_method') == RATE_METHOD:
+                parsed = read_rates(pages)
+                if not parsed or parsed[0] != offer or parsed[1] != row['body'].get('rate_review'):
+                    raise ValueError('The original rate review changed')
+            # Page verification is never a financial source or recording permission.
             current = analyse_offer(offer, repository.evidence(case_id),
-                financial_source_contexts=sources, source_context=context)
+                financial_source_contexts=sources, source_context=sources.get(row['document_id'], {}), review_pages=pages)
             row['is_stale'] = current != row['body']['assessment']
+            if stored and row['status'] == 'proposed' and not row['is_stale']:
+                if stored['pages_digest'] != json_digest(pages):
+                    raise ValueError('The reader source changed.')
+                row['nlp_run']['counts'] = stored['counts']
         except (ValueError, TypeError, KeyError):
             row['is_stale'] = True
     if not row['is_stale']:
         row['is_stale'] = row['context_fingerprint'] != repository.context_fingerprint(case_id)
     repository.require_result_read(case_id)
     return project(row)
+
+
+def get_pdf_pair(repository, case_id, first_id, second_id, *, version=None):
+    from saqr.workflows import pack_cache
+    return pack_cache.read(repository, case_id, first_id, second_id, version=version)
+
+
+def _verify_pdf_pair(repository, case_id, first_id, second_id):
+    """Compute a read-only price ranking only after both original checks."""
+    pair = [get_analysis(repository, case_id, key, review_prices=True) for key in (first_id, second_id)]
+    first, second = pair
+    case = repository.get_case_view(case_id)
+    from saqr.storage.working_brief import material_binding
+    goal = material_binding(repository.database, case_id) or {}
+    manifest = read_json(goal.get('input_manifest_json'), {}) or {}
+    selected = {d['id']: d['sha256'] for d in manifest.get('documents', [])
+                if d.get('included')}
+    documents = {d['id']: d for d in case['documents']}
+    key = re.fullmatch(r'(pair-[a-f0-9-]{36})-0', first['request_key'])
+    if (not key or second['request_key'] != key[1]+'-1' or first['supplier_id'] == second['supplier_id']
+            or first['document_id'] == second['document_id'] or len(selected) != 2
+            or len(set(selected.values())) != 2 or set(selected) != set(documents)
+            or case['status'] == 'stopped' or case['quotations'] or goal.get('input_state') != 'ready'
+            or goal.get('control_state') != 'active' or goal.get('confirmed_requirement_version')
+            or any(a['is_stale'] or a['status'] != 'proposed' or not a['body'].get('pdf_review')
+                   or a['model'].get('fact_method') != 'explicit_table'
+                   or a['context_fingerprint'] != case['context_fingerprint']
+                   or a['document_id'] not in selected
+                   or documents[a['document_id']]['sha256'] != selected[a['document_id']]
+                   or documents[a['document_id']]['supplier_id'] != a['supplier_id'] for a in pair)):
+        raise ValueError('The original quote pair changed. Review the current documents before comparing.')
+    comparison = quote_results.compare_readings(first['body'],second['body'])
+    saved = '_saved_comparison' in second
+    if saved:
+        if (second['nlp_run']['first_id'] != first_id or not first.get('nlp_run')
+                or second['_saved_comparison'] != comparison):
+            raise ValueError('The saved pair no longer matches the verified results.')
+        comparison = second.pop('_saved_comparison')
+    repository.require_result_read(case_id)
+    if (repository.context_fingerprint(case_id) != case['context_fingerprint']
+            or material_binding(repository.database, case_id) != goal):
+        raise ValueError('Case changed during the price comparison.')
+    return {'pair': pair, 'comparison': comparison, 'saved': saved}
 
 
 def _reserve_analysis_request(repository, case_id, agent, supplier_id, document_id, request_key, fingerprint, input_fingerprint):
@@ -241,12 +322,18 @@ def analyse_document(repository, model, case_id, agent, payload):
                 return  # No original proof: safe hash only, never guessed raw-retention authority.
             raise CommercialQuestionsWithheld('verification_unavailable',
                 attempts=[{'attribution':attribution,'status':'succeeded'}]) from denied
+    reading = None
     try:
         try:
             if payload.get('method', 'ai') == 'deterministic':
-                offer = extract_table_offer(pages)
+                if not images and document['filename'].lower().endswith('.txt'):
+                    reading = read_rates(pages)
+                offer = reading[0] if reading else extract_table_offer(pages)
                 validate_sources(offer, pages)
                 attribution = local_attribution
+                if reading:
+                    attribution = {**local_attribution, 'fact_method': RATE_METHOD,
+                                   'label': 'Local rate and service extraction · review required'}
             else:
                 offer, attribution = extract_offer(model,pages,case_id,requirements=requirements,
                     buyer_questions=[q['question'] for q in view['questions'] if q['status'] == 'open' and not q['supplier_id']],
@@ -271,7 +358,27 @@ def analyse_document(repository, model, case_id, agent, payload):
         if images:
             from saqr.language.extraction.commercial_images import IMAGE_HOLD
             if IMAGE_HOLD not in offer.unresolved:offer.unresolved.append(IMAGE_HOLD)
-        body = {'offer':offer.model_dump(),'assessment':analyse_offer(offer,repository.evidence(case_id), financial_source_contexts=financial_sources, source_context=financial_sources.get(document['id'], {}))}
+        body = {'offer':offer.model_dump(),'assessment':analyse_offer(offer,repository.evidence(case_id), financial_source_contexts=financial_sources, source_context=financial_sources.get(document['id'], {}), review_pages=pages)}
+        if reading:
+            body['rate_review'] = reading[1]
+            # Only the initial reviews for the explicitly selected classroom
+            # brief may offer the combined confirmation in Commercial chat.
+            pair = re.fullmatch(r'(pair-[a-f0-9-]{36})-[01]', payload['request_key'])
+            body['classroom_pair'] = bool(pair and repository.database.fetch_one(
+                'SELECT 1 FROM sourcing_create_requests WHERE case_id=? AND request_key=?',
+                (case_id, pair[1] + '-r6-case')))
+        if not images and document['filename'].lower().endswith('.pdf') and payload.get('method') == 'deterministic':
+            from saqr.language.extraction.pdf_quote import preview
+            owner = repository.require_supplier(case_id,supplier_id)
+            body['pdf_review'] = preview(offer,pages,owner['name'],document['extracted_text'])
+            pair = re.fullmatch(r'(pair-[a-f0-9-]{36})-[01]',payload['request_key'])
+            body['pdf_pair'] = bool(pair and repository.database.fetch_one(
+                'SELECT 1 FROM sourcing_create_requests WHERE case_id=? AND request_key=?',
+                (case_id,pair[1] + '-pdf-case')))
+            # Saved-document comparisons have a fresh request key. Keep pdf_pair
+            # exclusive to the original brief, but read both kinds of paired PDF.
+            if pair and (schedule := read_trade(pages, owner['name'])):
+                body['trade_review'] = schedule
         if images:
             body['visual_review']=attribution.get('visual_review') or {
                 'status':'not_read','images':[image.metadata() for image in images],'readings':[],
@@ -281,6 +388,8 @@ def analyse_document(repository, model, case_id, agent, payload):
             body['source_reading_notice']='This source has machine-read or unread image content. Complete the existing original-document and extracted-text review before relying on its money values; unclear text needs a readable successor source. Unread images are not proof that the original lacks information.'
             if any(p.get('reading',{}).get('alternate_readings') for p in pages):
                 body['source_reading_notice']+=' OCR layout readings also disagree on some word regions. Inspect the original and alternative readings; no alternate figure is adopted automatically.'
+        snapshot = quote_results.reading(body, pages, owner['name'] if body.get('pdf_review') else '',
+                                         offer, document['sha256'])
         now, analysis_id = utc_now(),new_id('analysis')
         # Preserve the configured attempt separately from a local table fallback.
         if attribution.get('failed_attempt'):
@@ -291,9 +400,12 @@ def analyse_document(repository, model, case_id, agent, payload):
         if verification:
             _record_model_call(repository, case_id, verification, 'succeeded', model=model)
         with repository.database.transaction() as connection, repository.database.bind_reads(connection):
-            # Serialize before the final current-state and original-permit checks.
-            body_json, model_json = json_text(body), json_text(attribution)
             repository.require_result_publication(case_id, connection)
+            # Bind both reviews in this transaction, before the final checks.
+            body['nlp_snapshot'] = snapshot
+            quote_results.bind_pair(repository, case_id, payload['request_key'], body, document,
+                                    supplier_id, fingerprint, view)
+            body_json, model_json = json_text(body), json_text(attribution)
             if (connection.execute('SELECT status FROM cases WHERE id=?',(case_id,)).fetchone()[0] == 'stopped'
                     or fingerprint != repository.context_fingerprint(case_id)
                     or financial_sources != repository.financial_source_contexts(case_id)):
@@ -358,7 +470,9 @@ def analyse_document(repository, model, case_id, agent, payload):
         # reader before returning those errors, just as for successful output.
         repository.require_result_read(case_id)
         raise
-    return get_analysis(repository,case_id,analysis_id)
+    if body.get('pdf_review') and payload['request_key'].startswith('pair-'):
+        return get_analysis(repository, case_id, analysis_id, prime_pack=True)
+    return get_analysis(repository, case_id, analysis_id)
 
 
 def _record_model_call(repository, case_id, attribution, status, error=None, *, model=None):

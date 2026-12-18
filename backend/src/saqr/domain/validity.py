@@ -91,11 +91,20 @@ def clause_expiry(text, *, reviewed_timezone=None):
     return (value + timedelta(days=1) if date_only else value).astimezone(UTC), date_only
 
 
+# Only a contiguous certificate identification block with its own date
+# qualifies. An isolated date, or a quotation clause on the same page, does not.
+CERTIFICATE_DATES = re.compile(
+    r'certificate\s+(?:no\.?|number|id)\s*[:| ]+[\w/-]+[ \t]*\n'
+    r'(?:issue(?:d)? date\s*[:| ]+[\d./-]+[ \t]*\n)?'
+    r'valid until\s*[:| ]+[\d./-]+[ \t]*$', re.I | re.M)
+
+
 def quotation_validity(quote, *, as_of=None):
     as_of = as_of or clock()
     quote = quote or {}
     clauses = [c for c in (quote.get('commercial') or {}).get('conditions', [])
-               if c.get('kind') == 'validity' or VALIDITY_CLAUSE.search(c.get('text', ''))]
+               if c.get('kind') == 'validity' or (VALIDITY_CLAUSE.search(c.get('text', ''))
+                   and not CERTIFICATE_DATES.fullmatch(c['text'].strip()))]
     sources = [c.get('source') for c in clauses if c.get('source')]
     boundaries, problems = [], []
     flat = quote.get('valid_until')

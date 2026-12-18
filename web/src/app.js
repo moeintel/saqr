@@ -1,3 +1,4 @@
+import {bindSpecialistResults,syncQuoteFiles} from './agents/specialist-results.js';
 import {sourceReviewBody} from "./agents/supplier-shortlist.js";
 import {pricingPayload, populateFeedForms, populateRecordedConditions, restorePricingQuery, feedReviewRequestKey} from './cases/pricing.js';
 import {renderResearchHistory, mergeResearchHistory} from './agents/research-conversation.js';
@@ -66,6 +67,7 @@ let navigationIndex = history.state?.saqrIndex || 0;
 let restoringHistory = false;
 let conversationPresentation={key:null,messages:null};
 let goalFirst;
+let refreshSpecialistResults;
 let softwareReview=null, softwareReviewLoad=null, softwareReviewAbort=null;
 function sourcingEntryOpen(){return state.page==='desk'&&state.deskMode==='recorded'&&state.deskAgent==='brief'&&state.agentEntry==='new'&&!state.agentRosterVisible&&state.health?.goal_first_entry===true;}
 function parkSourcingEntry(){
@@ -745,6 +747,7 @@ function saveAgentStartDraft() {
   };
 }
 function showAgentSelectedFiles(input) {
+  if(input.hasAttribute?.('data-quote-files'))return syncQuoteFiles(input);
   const summary=input.closest?.('form')?.querySelector('[data-agent-files]');
   if(summary)summary.textContent=[...(input.files||[])].map(file=>file.name).join(' · ');
 }
@@ -1717,6 +1720,7 @@ function renderCase() {
   const nextThread=$('goal-thread-scroll');
   if(nextThread)nextThread.scrollTop=previousGoal?.caseId===state.current.id&&!previousGoal.atEnd?previousGoal.top:nextThread.scrollHeight;
   restoreOfferReviewForm();
+  refreshSpecialistResults?.();
   if (state.tab === 'agent-research') startApprovedCrawl(state.current.id, state.current.research_online);
   const conversation=$("research-conversation-scroll")||$("agent-conversation-scroll")||nextThread;
   if(conversation) {
@@ -2899,7 +2903,7 @@ function captureView() {
   const active = document.activeElement;
   return {
     scrollY: window.scrollY,
-    conversationDrafts: ['agent-conversation-form','research-prepare-form','research-chat-reply','research-fresh-form'].map(id=>$(id)).filter(form=>form?.elements?.message).map(form=>({id:form.id,message:form.elements.message.value,requestKey:form.dataset.requestKey,chatRequest:form.dataset.chatRequest,chatMessage:form.dataset.chatMessage,unsaved:form.dataset.unsaved,otherDirty:composerOtherEdits(form)||Boolean(state.dirty&&(!composerEdits.has(form)||composerEdits.get(form).epoch!==state.editEpoch||composerEdits.get(form).otherDirty)),limits:Object.fromEntries(['max_requests','minutes'].filter(name=>form.elements[name]).map(name=>[name,form.elements[name].value]))})),
+    conversationDrafts: ['agent-conversation-form','research-prepare-form','research-chat-reply','research-fresh-form'].map(id=>$(id)).filter(form=>form?.elements?.message).map(form=>({id:form.id,message:form.elements.message.value,quoteFiles:form.elements.files?.files?.length?form.elements.files:null,requestKey:form.dataset.requestKey,chatRequest:form.dataset.chatRequest,chatMessage:form.dataset.chatMessage,unsaved:form.dataset.unsaved,otherDirty:composerOtherEdits(form)||Boolean(state.dirty&&(!composerEdits.has(form)||composerEdits.get(form).epoch!==state.editEpoch||composerEdits.get(form).otherDirty)),limits:Object.fromEntries(['max_requests','minutes'].filter(name=>form.elements[name]).map(name=>[name,form.elements[name].value]))})),
     researchScroll: $('research-conversation-scroll') ? {
       top:$('research-conversation-scroll').scrollTop,
       bottom:$('research-conversation-scroll').scrollHeight-$('research-conversation-scroll').scrollTop-$('research-conversation-scroll').clientHeight<48,
@@ -2931,6 +2935,7 @@ function restoreView(view) {
   for(const draft of view.conversationDrafts||[]){
     const form=$(draft.id);if(!form)continue;form.elements.message.value=draft.message;
     for(const [name,value] of Object.entries(draft.limits||{}))if(form.elements[name])form.elements[name].value=value;
+    if(draft.quoteFiles && form.elements.files?.hasAttribute('data-quote-files')){form.elements.files.replaceWith(draft.quoteFiles);syncQuoteFiles(draft.quoteFiles);}
     if(draft.requestKey)form.dataset.requestKey=draft.requestKey;
     if(draft.chatRequest){form.dataset.chatRequest=draft.chatRequest;form.dataset.chatMessage=draft.chatMessage;}
     if(draft.unsaved)adoptComposerDraft(form,draft.otherDirty);sizeChatInput(form.elements.message);
@@ -3018,7 +3023,7 @@ async function mutation(button, container, operation, {conversation=false}={}) {
   }
   state.busy = true;
   if(state.current?.goal_first&&!conversation)setGoalBusy(true);
-  const controls = [...(conversation?container:$("tab-content")).querySelectorAll(conversation?"button":"button,input,select,textarea")].map((node) => [node, node.disabled]);
+  const controls = [...(conversation?container:$("tab-content")).querySelectorAll(conversation?"button":"button:not([data-nlp-results]),input,select,textarea")].map((node) => [node, node.disabled]);
   controls.forEach(([node]) => { node.disabled = true; });
   const old = button?.textContent, chatSend=button?.classList?.contains('chat-send');
   if (button) { button.disabled = true; if(!chatSend)button.textContent = "Working…"; }
@@ -3882,6 +3887,8 @@ function handleBrandHome(event) {
   openDesk();
 }
 function bindEvents() {
+  refreshSpecialistResults=bindSpecialistResults({api,state,openCase,otherEdits:composerOtherEdits,showError,setGoalBusy,
+    openReview:targetId=>showAgentSection($('agent-work-scroll'),'agent-work-tools',{targetId})});
   mountFamilyIconSlots(document);
   bindFamilyIconClicks(document);
   const badgePopout=$('agent-badge-popout'),personaPanel=$('agent-persona-dialog');
@@ -4425,6 +4432,7 @@ async function poll() {
     }
     if (!changed) return;
     if (state.dirty || $("agent-ai-setup-view")?.hidden === false || (state.current.goal_first && $("goal-case-editor")?.hidden === false)) {
+      refreshSpecialistResults?.(fresh);
       if(state.tab==='agent-research' && $('tab-content')?.querySelector?.('[data-research-progress][data-phase="working"]')) {
         const [phase,label]=researchProgress(fresh);
         researchIndicator($('tab-content'),phase,phase==='working'?label:'Updates ready · refresh');
@@ -4512,6 +4520,7 @@ async function boot() {
     else { applyDeskParams(params); openDesk(false); }
   } else { applyDeskParams(params); openDesk(false); }
   if(requestHandoff(params)&&!state.busy) openNewSourcing();
+  else refreshSpecialistResults?.openPackLocation(params);
   state.hydrated = true; $("app").setAttribute("aria-busy", "false"); pollTimer=setInterval(poll, 3000);
 }
 boot().catch((error) => {

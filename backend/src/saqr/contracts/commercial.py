@@ -46,6 +46,11 @@ def stated_condition_kinds(text: str) -> set[str]:
     delivery_text = re.sub(execution, lambda match: match[0][:-len(match[1])] + ' ' * len(match[1]), text, flags=re.I)
     kinds = {kind for kind, pattern in patterns.items()
              if re.search(pattern, delivery_text if kind == 'delivery' else text, re.I)}
+    if (re.search(r'\bcommenced operations in [^.!?\n]{1,100}\b(?:19|20)\d\d\b', text,re.I)
+            and len(re.findall(patterns['start'], text, re.I))==1):
+        kinds.discard('start')
+    if re.search(r'\bdelivery\s*:\s*[| ]*\d+(?:[ |–-]+\d+)?[ |]+(?:days?|weeks?|months?)\b',text,re.I):
+        kinds.add('delivery')
     if delivery_text != text:
         kinds.add('other')  # Retain document execution without interpreting its effect.
     return kinds

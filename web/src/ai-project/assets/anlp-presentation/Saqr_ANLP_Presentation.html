@@ -277,6 +277,16 @@ body:not(.rehearse) .recap p{font-size:2.14cqw}
 .mini-path span+span{background:#f4edef}
 .mini-path li:last-child{box-shadow:inset 0 0 0 1px var(--ink);background:#eef1f2;font-weight:650}
 .mini-path .missing-date{color:var(--red)}
+#frame .metrics .comparison{display:grid;grid-template-columns:1fr 1.08fr;gap:3.8cqw;align-items:start}
+.metrics .period{font:600 1.19cqw/1.3 var(--mono);letter-spacing:.055em;text-transform:uppercase;color:var(--red);border-bottom:1px solid var(--rule);padding-bottom:.72cqw}
+#frame .metrics table{font-size:1.55cqw}
+#frame .metrics th,#frame .metrics td{padding:.5cqw .65cqw .5cqw 0}
+#frame .metrics :is(th,td):last-child{padding-right:0}
+.metrics :is(th,td):not(:first-child){white-space:nowrap}
+.metrics .study,.metrics caption{text-align:left;color:var(--ink);font-size:1.91cqw;font-weight:650;letter-spacing:-.025em;line-height:1.25;margin:1.06cqw 0 .24cqw}
+.metrics .definition{font-size:1.52cqw;line-height:1.36;margin:.55cqw 0}
+.metrics .calculation{font-size:1.32cqw;color:var(--dim);margin-top:.53cqw}
+#frame .metrics .line{font-size:1.74cqw}
 </style>
 </head><body>
 <header><div class="bar">
@@ -815,6 +825,57 @@ from the diagnostic.
 <p>I would use previously unseen quotes from different suppliers with permission. Two people would independently label each value, its conditions and the supporting words before resolving disagreements. I would compare the same model with and without required citations, counting unsupported claims, missed conditions, unanswered items and failed drafts. The independent supplier study (R6) and the planned same-model quotation study (K2) remain open.</p>
 <h3>Did the experiments change Saqr’s operating rules?</h3>
 <p>No. The added work evaluated saved rankings, examples and the quotation reader separately. It did not change supplier qualification, install a new search default or authorize a purchase.</p></div></details></template></article>
+<article class="slide metrics" hidden>
+<div class="phase">Q&amp;A / Evaluation <span>Report p. 3 and follow-up tests</span></div>
+<h2>What did the accuracy scores measure?</h2>
+<div class="exhibit">
+<div class="comparison">
+<section>
+<div class="period">10 Dec / Submitted report</div>
+<div class="study">Ten synthetic searches</div>
+<p class="definition">TinyBERT ranked all ten expected studios first.</p>
+<p class="definition"><em>Recall@3 &nbsp; 10 / 10 (100%)</em> &nbsp; nDCG@3 &nbsp; 1.0 &nbsp; MRR &nbsp; 1.0</p>
+<table class="rows align">
+<caption>Five synthetic quotations</caption>
+<thead><tr><th>Metric</th><th>Direct rules</th><th>Stricter rules</th></tr></thead>
+<tbody>
+<tr class="hot"><td>Field accuracy</td><td>16 / 20 (80%)</td><td>19 / 20 (95%)</td></tr>
+<tr><td>Precision</td><td>12 / 16 (75%)</td><td>11 / 11 (100%)</td></tr>
+<tr><td>Recall</td><td>12 / 12 (100%)</td><td>11 / 12 (91.7%)</td></tr>
+<tr><td>F1 score</td><td>85.7%</td><td>95.7%</td></tr>
+</tbody></table>
+<p class="calculation">I calculated F1 from Table 2 using precision and recall.</p>
+</section>
+<section>
+<div class="period">15 Dec / After submission</div>
+<table class="rows align">
+<caption>Search on public data</caption>
+<thead><tr><th>What counted as a hit</th><th>Hybrid</th><th>Hybrid + TinyBERT</th></tr></thead>
+<tbody>
+<tr><td>Amazon<br>Exact product first</td><td>327 / 500 (65.4%)</td><td>316 / 500 (63.2%)</td></tr>
+<tr><td>CanadaBuys<br>Listed supplier in top 3</td><td>16 / 20 (80%)</td><td>13 / 20 (65%)</td></tr>
+</tbody></table>
+<table class="rows align">
+<caption>AI quotation test on 16 excerpts</caption>
+<tbody>
+<tr><td>Found the relevant wording</td><td>16 / 16 (100%)</td></tr>
+<tr><td>Produced a draft</td><td>14 / 16 (87.5%)</td></tr>
+<tr class="hot"><td>Kept all required terms</td><td>10 / 16 (62.5%)</td></tr>
+</tbody></table>
+</section>
+</div>
+</div>
+<p class="line">The stricter rules matched 95% of fields. AI drafts kept all required terms in 62.5% of cases.</p>
+<template><div class="cue"><span>How I measured accuracy</span></div>
+ <div class="speech"><div class="say"><p>I scored each task separately. TinyBERT put the expected studio first for all ten examples I wrote. On the public data, hybrid search alone put an exact Amazon product first 65.4% of the time and a listed supplier in the top three 80% of the time. Adding TinyBERT lowered those rates to 63.2% and 65%.</p><p>For quotations, the stricter rules matched 11 values and eight correct blanks. They missed the AED 950 freight charge. In the later AI test, Saqr found the wording in all 16 excerpts, produced 14 drafts and kept every required term in 10. Finding the fee sentence still left the question of whether the fee applied.</p></div><div class="lesson"><div class="micro">Takeaway</div><b>Why the percentages differ</b><p>I counted each field separately in the report. In the AI test, a single missed term meant the whole example failed. I counted all 16 cases, including the two that produced no usable draft.</p></div></div>
+ <details><summary>Questions <span>4</span></summary><div class="faq"><h3>How can precision reach 100% when field accuracy is 95%, and what does 62.5% measure?</h3>
+<p>All 11 values the stricter rules supplied matched my answer key, giving 11 out of 11 for precision. Eight fields correctly stayed blank. That makes 19 correct fields out of 20. The rules missed the AED 950 freight charge, so they found only 11 of 12 expected values. The 62.5% result comes from a different test. I used eight adapted public excerpts and eight edited versions. Saqr kept every required term in 10 of the 16 cases. I counted both rejected drafts as failures.</p>
+<h3>Why did TinyBERT score 1 on all three search metrics?</h3>
+<p>I marked one expected studio per request. Recall@3 gives full credit anywhere in the first three. Normalized discounted cumulative gain, or nDCG@3, rewards earlier positions within those three. Mean reciprocal rank, or MRR, averages one divided by the position of the first relevant result across the full rankings. TinyBERT placed the expected studio first every time. Other results could still be irrelevant.</p>
+<h3>How did you calculate the two F1 scores?</h3>
+<p>F1 is the harmonic mean of precision and recall. I used the original counts from Table 2. I doubled the correct values and divided by that number plus the false positives and false negatives. The direct rules scored 24 / (24 + 4 + 0) = 85.7%. The stricter rules scored 22 / (22 + 0 + 1) = 95.7%. I calculated these scores for this slide.</p>
+<h3>Did TinyBERT help on the two public search tests?</h3>
+<p>Hybrid search put an exact Amazon product first on 327 of 500 queries (65.4%). Adding TinyBERT gave 316 of 500 (63.2%). On CanadaBuys, the top three included a supplier listed in the requested category for 16 of 20 requests (80%) with hybrid and 13 of 20 (65%) with TinyBERT. The main ranking measure, nDCG@10, went from 0.769 to 0.760 for Amazon and 0.446 to 0.443 for CanadaBuys. Both 95% intervals for the paired change included zero. I found no clear overall benefit from reranking the full lists.</p></div></details></template></article>
 </div></div>
 <aside id="notes" aria-label="Narrative and questions" hidden tabindex="-1"></aside>
 <footer>

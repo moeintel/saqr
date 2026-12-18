@@ -35,13 +35,57 @@ test('ANLP Presentation preserves the complete reviewed standalone edition',()=>
   const bytes=readFileSync(new URL('web/src/ai-project/assets/anlp-presentation/Saqr_ANLP_Presentation.html',root));
   const html=bytes.toString('utf8');
   const hash=createHash('sha256').update(bytes).digest('hex');
-  assert.equal(hash,'a2b926c78c84d33c832a57e9f72adf1bf4fa5cfb673219d2d8442b8495ebf643');
+  assert.equal(hash,'63bdafaa7954ee4942dc5abbdfc07e2ffc899af99419e9be8732e348401138a1');
   assert.ok(read('web/src/ai-project/anlp-presentation-view.js').includes(hash));
-  assert.equal(html.match(/<article class="slide/g).length,11);
-  assert.equal(html.match(/<summary>Questions /g).length,11);
-  assert.equal(html.match(/<h3>/g).length,60);
+  assert.equal(html.match(/<article class="slide/g).length,12);
+  assert.equal(html.match(/<summary>Questions /g).length,12);
+  assert.equal(html.match(/<h3>/g).length,64);
   assert.equal(html.match(/<figure aria-label="Final report, page /g).length,7);
   assert.deepEqual([...html.matchAll(/data-demo="(\w+)"/g)].map(m=>m[1]),['mover','fee']);
+});
+
+test('ANLP slide 12 separates retrieval from quotation scores and derives F1 from saved counts',()=>{
+  const html=read('web/src/ai-project/assets/anlp-presentation/Saqr_ANLP_Presentation.html');
+  const slide=html.match(/<article class="slide metrics" hidden>([\s\S]*?)<\/article>/)[1];
+  const [body,notes]=slide.split('<template>');
+  const result=JSON.parse(read('evaluations/nlp/results/diagnostic-pilot-2026-12-10/result.json'));
+  const tiny=result.rankings.filter(row=>row.method==='hybrid_tinybert');
+  assert.equal(tiny.length,10);
+  assert.ok(body.includes(tiny.filter(row=>row.document_recall_at_3===1).length+' / 10 (100%)'));
+  for(const metric of ['binary_ndcg_at_3','mrr'])assert.equal(result.retrieval_summary.hybrid_tinybert[metric],1);
+  const {direct,evidence_constrained}=result.quotation_summary;
+  const [submitted,followUp]=body.split('15 Dec / After submission');
+  assert.ok(followUp);
+  const rows=[...submitted.matchAll(/<tr[^>]*><td>([^<]+)<\/td><td>([^<]+)<\/td><td>([^<]+)<\/td><\/tr>/g)];
+  const percent=value=>Number((100*value).toFixed(1))+'%';
+  const scores=({tp,fp,fn,correct_nulls,null_reference_slots})=>{
+    const fraction=(n,d)=>n+' / '+d+' ('+percent(n/d)+')';
+    return [fraction(tp+correct_nulls,tp+fn+null_reference_slots),fraction(tp,tp+fp),
+      fraction(tp,tp+fn),percent(2*tp/(2*tp+fp+fn))];
+  };
+  assert.deepEqual(rows.map(row=>row[1]),['Field accuracy','Precision','Recall','F1 score']);
+  assert.deepEqual(rows.map(row=>row[2]),scores(direct));
+  assert.deepEqual(rows.map(row=>row[3]),scores(evidence_constrained));
+  assert.match(submitted,/Ten synthetic searches/);
+  assert.match(submitted,/Five synthetic quotations/);
+  assert.match(followUp,/Amazon.*Exact product first/);
+  assert.match(followUp,/CanadaBuys.*Listed supplier in top 3/);
+  const slides=[...html.matchAll(/<article class="slide[^>]*>([\s\S]*?)<template>/g)].map(m=>m[1]);
+  const checkRate=(source,count,total)=>{
+    const ratio=count+' / '+total;
+    assert.ok(source.includes('>'+ratio),ratio);
+    return ratio+' ('+percent(count/total)+')';
+  };
+  const rates=[...followUp.matchAll(/<td>(\d+ \/ \d+ \([\d.]+%\))<\/td>/g)].map(m=>m[1]);
+  assert.deepEqual(rates,[
+    checkRate(slides[7],327,500),checkRate(slides[7],316,500),
+    checkRate(slides[7],16,20),checkRate(slides[7],13,20),
+    ...[16,14,10].map(count=>checkRate(slides[9],count,16)),
+  ]);
+  assert.match(followUp,/Found the relevant wording[\s\S]*Produced a draft[\s\S]*Kept all required terms/);
+  assert.match(body,/calculated F1 from Table 2/);
+  assert.equal(notes.match(/<h3>/g).length,4);
+  assert.ok(html.indexOf('Only one offer has a confirmed total')<html.indexOf(slide));
 });
 
 test('ANLP Presentation rejects an altered download before reading its markup',async t=>{
@@ -68,10 +112,10 @@ test('the submitted PDF and architecture diagram are the originals inside the re
     'e2af79146e6058e196f2d3fde14f084e2f512fa3e0c30f18e1b892921582a09d');
   assert.ok(html.includes('page 7 of 7 · System architecture diagram'));
   const groups=[...html.matchAll(/<template>([\s\S]*?)<\/template>/g)];
-  assert.equal(groups.length,11);
+  assert.equal(groups.length,12);
   const pairs=groups.map(([,group])=>[...group.matchAll(/<h3>[^<]+<\/h3>\s*<p>[^<]+<\/p>/g)].length);
   assert.ok(pairs.every(n=>n>0));
-  assert.equal(pairs.reduce((a,b)=>a+b,0),60);
+  assert.equal(pairs.reduce((a,b)=>a+b,0),64);
   const counts=groups.map(([,group])=>Number(group.match(/<summary>Questions <span>(\d+)<\/span>/)[1]));
   assert.deepEqual(counts,pairs);
   assert.ok(html.includes('I tested two sets of rules. One matched phrases.'));
@@ -97,7 +141,7 @@ test('the submitted PDF and architecture diagram are the originals inside the re
   assert.ok(studies[9].includes('10 / 16'));
   assert.ok(!html.toLowerCase().includes('both readers'));
   const questions=[...html.matchAll(/<h3>([^<]+)<\/h3>/g)].map(m=>m[1]);
-  assert.equal(new Set(questions).size,60);
+  assert.equal(new Set(questions).size,64);
   assert.deepEqual(questions.slice(0,3),['What is the value of Saqr to a buyer?', 'How accurate is Saqr?', 'Where exactly is the NLP in this project?']);
 });
 
@@ -162,15 +206,15 @@ test('older custom tile order retains every relative choice and assignment group
   assert.equal(values.size,2,'Reading a layout creates no preference write');
 });
 
-test('both native peers are real labelled panels while old assignments and source routes remain',()=>{
+test('the native document tabs are real labelled panels while old assignments and source routes remain',()=>{
   const context=vm.createContext({window:{matchMedia:()=>({matches:true})},URL,URLSearchParams,location:new URL('http://saqr.local/src/ai-project/index.html')});
   for(const name of ['project-data.js','sourcing-production-data.js','project-presentation.js','sourcing-reference-appendix.js','project-workspace.js'])vm.runInContext(read('web/src/ai-project/'+name),context);
   const workspace=context.window.MAAI_PROJECT_WORKSPACE;
-  for(const section of ['software-review','anlp-presentation']) {
+  for(const section of ['software-review','anlp-presentation','code-map']) {
     assert.equal(workspace.sectionId(section),section);
     const html=workspace.render({standalone:true,section,tileRail:true});
     const rail=html.match(/<aside class="project-tile-rail">([\s\S]+?)<\/aside>/)[1];
-    assert.deepEqual([...rail.matchAll(/role="tab"[^>]*data-sourcing-tab="([^"]+)"/g)].map(match=>match[1]),['implementation','agents','course-map','software-review','anlp-presentation']);
+    assert.deepEqual([...rail.matchAll(/role="tab"[^>]*data-sourcing-tab="([^"]+)"/g)].map(match=>match[1]),['implementation','agents','course-map','software-review','anlp-presentation','code-map']);
     assert.match(html,new RegExp('id="sourcing-panel-'+section+'"[^>]*aria-labelledby="sourcing-tab-'+section+'"[^>]*(?<! hidden)>'));
     assert.match(rail,new RegExp('id="sourcing-tab-'+section+'"[^>]*aria-selected="true"'));
     for(const id of ['nlp-proposal','assignment-2','assignment-3'])assert.match(rail,new RegExp('data-sourcing-tab="'+id+'"[^>]*data-assignment-tile'));
@@ -179,17 +223,17 @@ test('both native peers are real labelled panels while old assignments and sourc
   for(const id of ['implementation','agents','course-map','nlp-proposal','assignment-2','assignment-3','academic','production-proposal','inference-autopilot'])assert.equal(workspace.sectionId(id),id);
 });
 
-test('the main keyboard tab group wraps from ANLP Presentation to Project Proposal',()=>{
+test('the main keyboard tab group wraps from Code Map to Project Proposal',()=>{
   const source=read('web/src/ai-project/project-workspace.js');
   const start=source.indexOf("    tabEvents.addEventListener('keydown',event=>{");
   const end=source.indexOf("    tabEvents.addEventListener('click'",start);
-  const ids=['implementation','agents','course-map','software-review','anlp-presentation'],selected=[];let handler;
+  const ids=['implementation','agents','course-map','software-review','anlp-presentation','code-map'],selected=[];let handler;
   const list={getAttribute:()=> 'horizontal',querySelectorAll:()=>ids.map(id=>({dataset:{sourcingTab:id}}))};
   const context=vm.createContext({tabEvents:{addEventListener:(type,fn)=>{handler=fn;}},select:id=>selected.push(id)});
   vm.runInContext(source.slice(start,end),context);
   function key(id,value){let prevented=false;const tab={dataset:{sourcingTab:id},closest:()=>list};handler({key:value,target:{closest:()=>tab},preventDefault:()=>{prevented=true;}});return prevented;}
-  assert.ok(key('implementation','ArrowRight'));assert.ok(key('agents','ArrowLeft'));assert.ok(key('software-review','ArrowRight'));assert.ok(key('anlp-presentation','ArrowRight'));assert.ok(key('implementation','ArrowLeft'));assert.ok(key('software-review','Home'));assert.ok(key('implementation','End'));
-  assert.deepEqual(selected,['agents','implementation','anlp-presentation','implementation','anlp-presentation','implementation','anlp-presentation']);
+  assert.ok(key('implementation','ArrowRight'));assert.ok(key('agents','ArrowLeft'));assert.ok(key('software-review','ArrowRight'));assert.ok(key('anlp-presentation','ArrowRight'));assert.ok(key('code-map','ArrowRight'));assert.ok(key('implementation','ArrowLeft'));assert.ok(key('software-review','Home'));assert.ok(key('implementation','End'));
+  assert.deepEqual(selected,['agents','implementation','anlp-presentation','code-map','implementation','code-map','implementation','code-map']);
   assert.equal(key('agents','Enter'),false);
 });
 

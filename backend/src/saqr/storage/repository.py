@@ -1180,7 +1180,9 @@ class CaseRepository:
         case['documents'] = [project_role(row) for row in case['documents']]
         case['agent_analyses'] = [self._decode_json_fields(project_role(row),'body_json','model_json') for row in self.database.fetch_all('SELECT * FROM agent_analyses WHERE case_id=? ORDER BY rowid DESC',(case_id,))]
         from saqr.language.extraction.commercial import obsolete_commercial_review
+        from saqr.workflows.quote_results import project_run
         for analysis in case['agent_analyses']:
+            project_run(analysis)
             analysis['is_stale'] = (analysis['context_fingerprint'] != case['context_fingerprint']
                 or capability_of(analysis) == 'comparison' and obsolete_commercial_review(analysis['model'],analysis['body'].get('offer')))
             source_hash = analysis['model'].get('question_review', {}).get('source_pages_sha256')
@@ -1758,6 +1760,24 @@ class CaseRepository:
             doc = self.database.fetch_one('SELECT * FROM documents WHERE id=? AND case_id=? AND supplier_id=?',
                                           (ident, case_id, supplier_id))
             text = self.reconciled_money_document_text(doc, record.get('passage'), record.get('page'))
+            if (text is None and quote and doc and doc['extraction_status']=='extracted'
+                    and doc['filename'].lower().endswith('.pdf') and record.get('page') is None
+                    and record.get('passage')==doc['extracted_text'][:10000]):
+                # New, explicitly reviewed PDF comparisons only. Verify every
+                # cell against the whole ordinary reading. The caller also
+                # verifies both representations against the original bytes.
+                from saqr.language.extraction.pdf_quote import original_agrees
+                from saqr.storage.document_coverage import status, inventory
+                with self.database.read_snapshot() as con:
+                    reviewed = con.execute("""SELECT 1 FROM agent_analyses
+                        WHERE case_id=? AND document_id=? AND supplier_id=?
+                        AND json_extract(body_json,'$.pdf_pair')=1
+                        AND json_array_length(body_json,'$.pdf_review.blockers')=0""",
+                        (case_id,ident,supplier_id)).fetchone()
+                    if (reviewed and status(con,case_id)['complete']
+                            and ident in {s['document_id'] for s in inventory(con,case_id)['segments']}
+                            and original_agrees(read_json(doc['pages_json'],[]),doc['extracted_text'])):
+                        text = doc['extracted_text']
             if text is None:
                 return None
             retained_pages=read_json(doc['pages_json'],[])
@@ -1875,9 +1895,24 @@ class CaseRepository:
                     if len(recorded) != 1 or recorded[0].get('image_pages') != sorted(selected):
                         return None
                 options = {'image_pages': selected} if selected else {}
+                reader = extract_pages
+                table_scan = any(p.get('reading', {}).get('table_scan') for p in retained)
+                if table_scan or any('table_scan' in item for item in recorded):
+                    if (selected or len(recorded) != 1 or recorded[0].get('table_scan') != 1
+                            or not table_scan or capability_of(doc) != 'comparison'):
+                        return None
+                    from saqr.integrations.documents.parser import extract_commercial_pages
+                    reader = extract_commercial_pages
+                elif (any(p.get('reading', {}).get('selection') == 'numbered_scan' for p in retained)
+                        or any('numbered_scans' in item for item in recorded)):
+                    if (selected or len(recorded) != 1 or recorded[0].get('numbered_scans') is not True
+                            or capability_of(doc) != 'comparison'):
+                        return None
+                    from saqr.integrations.documents.parser import extract_commercial_pages
+                    reader = extract_commercial_pages
                 if any('image_input' in p.get('reading', {}) for p in retained):
                     options['image_inputs'] = True
-                pages = extract_pages(snapshot, doc['media_type'], **options)
+                pages = reader(snapshot, doc['media_type'], **options)
                 text = retained_document_text(snapshot, doc['media_type'], pages)
             retained = read_json(doc['pages_json'], [])
             comparison_pages = pages

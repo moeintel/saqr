@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saqr · Independent condition worksheet</title>
+<style>
+*{box-sizing:border-box}body{margin:32px auto;padding:0 24px;max-width:900px;background:#f3f0e8;color:#2b2d2f;font:15px/1.48 system-ui,sans-serif}
+h1,h2,legend{color:#173b57;line-height:1.2;margin:10px 0}h1{font-size:26px}h2{font-size:19px}
+small,output{color:#6d6b67;font:12px ui-monospace,monospace;overflow-wrap:anywhere}
+section,fieldset{background:#fbf9f4;padding:16px;border:1px solid #d6d8d5;margin:14px 0;min-width:0}
+legend{font-weight:bold}label{display:block;font-weight:550;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:0 12px}
+input:not([type=checkbox]),select,textarea,button{width:100%;background:white;border:1px solid #b1b5b2;border-radius:3px;font:inherit;padding:7px;color:#2b2d2f}
+textarea{display:block;resize:vertical}button{width:auto;font-weight:600;cursor:pointer;color:#742d3e;background:#fbf9f4}
+button[type=submit]{background:#742d3e;color:white;padding:10px 16px}*:focus-visible{outline:2px solid #742d3e}
+p{margin:7px 0}#message{color:#742d3e;font-weight:600}input{accent-color:#742d3e}
+</style>
+<small>SAQR &nbsp; / &nbsp; LOCAL WORKSHEET &nbsp; / &nbsp; CONDITIONS V1</small>
+<h1>Review one quotation</h1>
+<p>Work alone from the authorized original. Do not open the recommendation pack, extracted results or another reviewer’s work. If you have seen those answers, tell the coordinator and stop.</p>
+<p id="offline">Open the downloaded file locally in a desktop browser to start.</p>
+<form autocomplete="off" hidden>
+<section>
+<h2>1 &nbsp; Identify the original</h2>
+<p>Read every page in your PDF viewer, including exclusions and footnotes. Selecting the file here only checks its identity locally. No document is transmitted. Open a fresh worksheet to change the selected PDF.</p>
+<div class="grid"><label>Your full name<input id="name" required minlength="2" maxlength="120"></label>
+<label>Original PDF<input id="pdf" type="file" accept=".pdf,application/pdf" required></label></div>
+<output id="digest"></output>
+</section>
+<h2>2 &nbsp; Record each material condition</h2>
+<p>Use one row per independently meaningful obligation, exception or restriction. Include timing, triggers, amounts, currency, units, thresholds, negation and scope wherever relevant. Separate different obligations. Combine repetitions of the same condition for the same item.</p>
+<p>Include payment, validity, delivery, warranty and other material terms even if the quote uses different language. Skip pure price rows and headings. Use a short, exact, continuous quotation from the numbered PDF page that supports each entry. Never guess missing text. If the scan is unclear, flag it to the coordinator before completing.</p>
+<div id="rows"></div>
+<button id="add" type="button">+ Add condition</button>
+<section>
+<h2>3 &nbsp; Confirm and save</h2>
+<label id="none"><input id="empty" type="checkbox"> I checked every page and found no material conditions.</label>
+<label><input type="checkbox" required> I worked independently before seeing predictions or other labels.</label>
+<label><input type="checkbox" required> I reviewed the full original and recorded all material conditions.</label>
+<p>Keep the JSON file private for the authorized coordinator. It includes your name, labels, excerpts and the PDF fingerprint. Open a fresh worksheet for each PDF. Closing this page discards unsaved entries.</p>
+<p id="message" role="status"></p>
+<button type="submit">Save review file</button>
+</section>
+</form>
+<template>
+<fieldset>
+<legend></legend>
+<div class="grid">
+<label>PDF page number<input type="number" required min="1" step="1" name="page"></label>
+<label>Kind<select name="kind" required><option value="">Choose a kind</option>
+<option value="advance">Advance payment</option><option value="exclusion">Exclusion</option>
+<option value="cancellation">Cancellation</option><option value="availability">Availability</option>
+<option value="ownership">Ownership</option><option value="start">Start</option>
+<option value="delivery">Delivery</option><option value="validity">Validity</option>
+<option value="other">Other material condition</option></select></label>
+<label>Affected item or term<input name="term" required minlength="2" maxlength="120"></label>
+</div>
+<label>Complete condition and qualifications<textarea name="text" rows="2" required maxlength="4000"></textarea></label>
+<label>Exact supporting words from this page<textarea name="excerpt" rows="2" required maxlength="15000"></textarea></label>
+<div class="grid"><label>Percentage, if stated<input name="percent" inputmode="decimal" pattern="[0-9]+([.][0-9]+)?" placeholder="Digits without %"></label>
+<label>Trigger, if stated<input name="trigger" maxlength="1200"></label></div>
+<button type="button">Remove this condition</button></fieldset>
+</template>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+byId('offline').hidden=true;
+document.querySelector('form').hidden=false;
+const rows=byId('rows'), message=byId('message'), pdf=byId('pdf');
+let sha256='';
+pdf.onchange=async()=>{
+  const file=pdf.files[0];
+  sha256='';byId('digest').textContent='';
+  if(!file)return;
+  if(file.size>25*1024*1024 || !/\.pdf$/i.test(file.name)){
+    message.textContent='Select the original PDF, up to 25 MB.';return;
+  }
+  try{
+    const bytes=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());
+    if(file!==pdf.files[0])return;
+    pdf.disabled=true;
+    sha256=Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,'0')).join('');
+    byId('digest').textContent='SHA-256 · '+sha256;
+    message.textContent='';
+  }catch{message.textContent='Open the downloaded form in a current desktop browser and select the original again.'}
+};
+function refresh(){
+  const n=rows.childElementCount;
+  byId('none').hidden=!!n;byId('empty').required=!n;byId('empty').checked=false;
+  byId('add').disabled=n>=100;
+  [...rows.children].forEach((row,i)=>row.querySelector('legend').textContent='Condition '+(i+1));
+}
+byId('add').onclick=()=>{
+  const row=document.querySelector('template').content.firstElementChild.cloneNode(true);
+  row.querySelector('button').onclick=()=>{if(confirm('Remove this entry?')){row.remove();refresh()}};
+  rows.append(row);refresh();row.querySelector('input').focus();
+};
+refresh();
+document.querySelector('form').onsubmit=event=>{
+  event.preventDefault();
+  if(!sha256){message.textContent='Wait for the PDF fingerprint before saving.';return}
+  const reviewer=byId('name').value.trim();
+  const units=[...rows.children].map(row=>{
+    const v=name=>row.querySelector('[name="'+name+'"]').value.trim();
+    const condition={kind:v('kind'),text:v('text'),source:{page:Number(v('page')),excerpt:v('excerpt')}};
+    for(const key of ['percent','trigger'])if(v(key))condition[key]=v(key);
+    return {affected_term:v('term'),condition};
+  });
+  if(reviewer.length<2||units.some(u=>u.affected_term.length<2||!u.condition.source.excerpt||!u.condition.text)){
+    message.textContent='Fill all required details before saving.';return;
+  }
+  const body={guide:'saqr-conditions-v1',reviewer,sha256,independent:true,complete:true,
+    empty_reviewed:byId('empty').checked,units};
+  const link=document.createElement('a');
+  link.download='conditions-'+sha256.slice(0,12)+'-'+reviewer.replace(/[^\p{L}\p{N}]+/gu,'-')+'.json';
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(body,null,2)],{type:'application/json'}));
+  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),10000);
+  message.textContent='Check your downloaded JSON file. Use a fresh form for the next document.';
+};
+</script>
+</html>

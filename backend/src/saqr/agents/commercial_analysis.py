@@ -171,9 +171,14 @@ def _benchmark_rate(observation, contexts, offer, line, *, as_of=None, source_co
     return rate
 
 
-def _analyse_offer(offer: CommercialOffer, benchmarks: list[dict] | None = None, *, as_of=None, validity=None, financial_source_contexts=None, source_context=None) -> dict:
+def _analyse_offer(offer: CommercialOffer, benchmarks: list[dict] | None = None, *, as_of=None, validity=None, financial_source_contexts=None, source_context=None, review_pages=None) -> dict:
     as_of = as_of or datetime.now(UTC)
-    unknowns = list(offer.unresolved)
+    from saqr.language.extraction.quote_review import review_tables
+    review = review_tables(offer, (source_context or {}).get('pages') or review_pages)
+    from saqr.language.extraction.pdf_quote import COLUMNS_NOTICE, CONTEXT_NOTICE, DELIVERY, confirmed_scope
+    context = source_context or {}
+    checked = confirmed_scope(offer, context.get('pages'), context.get('supplier_name'), context.get('requirements', ()))
+    unknowns = [reason for reason in offer.unresolved if not checked or reason not in (COLUMNS_NOTICE, CONTEXT_NOTICE)]
     validity = validity or quotation_validity({'commercial': offer.model_dump()}, as_of=as_of)
     if validity['status'] in {'expired', 'unresolved'}:
         unknowns.append(validity['reason'])
@@ -230,6 +235,26 @@ def _analyse_offer(offer: CommercialOffer, benchmarks: list[dict] | None = None,
             if line.allowance:
                 flag('allowance',f'{line.description} is an allowance; its contents and settlement basis need confirmation.',line.source,question=f'Please specify what {line.description} includes and how any adjustment will be agreed.')
         lines.append({**line.model_dump(),'calculated_total':money(amount),'formula':formula,'state':state})
+    conflicts = review.get('inventory', {}).get('conflicts', [])
+    inconsistent_tax = review.get('tax_check', {}).get('agrees') is False
+    blocked = bool(review.get('overlaps') or review.get('missed') or conflicts or inconsistent_tax
+                   or review.get('allocations'))
+    if blocked:
+        # Never price two representations of the same scope as separate work.
+        # Keep all source rows and their calculations for buyer reconciliation.
+        complete = False
+        categories.clear()
+        subtotal = Decimal(0)
+        if review.get('allocations'):
+            unknowns.append('Room capacities in the priced rows differ from the section headings. Confirm the allocation.')
+        if inconsistent_tax:
+            unknowns.append('The printed tax amount, rate and totals disagree. Request a corrected breakdown.')
+        if review.get('overlaps'):
+            unknowns.append('Overlapping price schedules. Confirm which schedule applies before adding costs.')
+        if review.get('missed'):
+            unknowns.append('Some possible price rows need review against the original.')
+        for conflict in conflicts:
+            unknowns.append(f"Confirm inventory item {conflict['item']}: listed {conflict['listed']}, priced {conflict['priced']}.")
     if not offer.lines:
         complete = False
         unknowns.append('No priced service lines are recorded')
@@ -323,8 +348,11 @@ def _analyse_offer(offer: CommercialOffer, benchmarks: list[dict] | None = None,
             'delivery':'Please confirm the delivery deadline and the event that starts its clock.',
             'validity':None if validity['status'] == 'valid' else 'Please confirm the quotation validity and expiry.',
         }
-        flag(condition.kind,condition.text,condition.source,question=questions.get(condition.kind))
         material = material_source_conditions(condition.text) | ({condition.kind} & {'exclusion','availability','delivery','start'})
+        if (condition.source.page,condition.text) in checked and DELIVERY.fullmatch(condition.text):
+            questions['delivery'] = None
+            material = material - {'delivery'}
+        flag(condition.kind,condition.text,condition.source,question=questions.get(condition.kind))
         if material:
             unknowns.append(f'Clarify {", ".join(sorted(material))}: {condition.text}')
     if source_context is not None:
@@ -393,10 +421,10 @@ def _analyse_offer(offer: CommercialOffer, benchmarks: list[dict] | None = None,
         'Benchmark observations retained but unsupported for financial comparison' if any(
             row.get('claim_type') == 'commercial_benchmark' for row in benchmarks or []) else
         'No verified comparable benchmark available')
-    return {'validity':validity,'lines':lines,'category_totals':{k:money(v) for k,v in categories.items()},'known_subtotal':money(subtotal),'quoted_total_basis':offer.quoted_total_basis,'quoted_subtotal':offer.quoted_subtotal,'subtotal_complete':complete,'charges':charge_results,'before_tax':money(before_tax),'tax':money(tax_total) if taxes and tax_complete else None,'conditional_total':money(payable),'currency':currency,'supplier_currency':offer.currency,'buyer_assumptions':assumptions.model_dump() if assumptions else None,'unknowns':list(dict.fromkeys(unknowns)),'flags':flags,'questions':list(dict.fromkeys([f['question'] for f in flags if f.get('question')]+[text for text in unknowns if text != zero_tax_basis_note])),'benchmarks':benchmark_results,'benchmark_status':benchmark_status,'commercial_action':'HOLD' if unknowns else 'NEGOTIATE' if flags else 'APPROVE','buyer_authority':'APPROVE recommends buyer approval; no award, purchase or supplier message is executed.'}
+    return {**({'table_review':review} if review else {}),'validity':validity,'lines':lines,'category_totals':{k:money(v) for k,v in categories.items()},'known_subtotal':None if blocked else money(subtotal),'quoted_total_basis':offer.quoted_total_basis,'quoted_subtotal':offer.quoted_subtotal,'subtotal_complete':complete,'charges':charge_results,'before_tax':money(before_tax),'tax':money(tax_total) if taxes and tax_complete else None,'conditional_total':money(payable),'currency':currency,'supplier_currency':offer.currency,'buyer_assumptions':assumptions.model_dump() if assumptions else None,'unknowns':list(dict.fromkeys(unknowns)),'flags':flags,'questions':list(dict.fromkeys([f['question'] for f in flags if f.get('question')]+[text for text in unknowns if text != zero_tax_basis_note])),'benchmarks':benchmark_results,'benchmark_status':benchmark_status,'commercial_action':'HOLD' if unknowns else 'NEGOTIATE' if flags else 'APPROVE','buyer_authority':'APPROVE recommends buyer approval; no award, purchase or supplier message is executed.'}
 
 
-def analyse_offer(offer: CommercialOffer, benchmarks: list[dict] | None = None, *, as_of=None, validity=None, financial_source_contexts=None, source_context=None) -> dict:
+def analyse_offer(offer: CommercialOffer, benchmarks: list[dict] | None = None, *, as_of=None, validity=None, financial_source_contexts=None, source_context=None, review_pages=None) -> dict:
     """Calculate an offer; native publishers supply resolved context or {}.
 
     Omitting context is arithmetic-only use, not native financial authority.
@@ -408,7 +436,7 @@ def analyse_offer(offer: CommercialOffer, benchmarks: list[dict] | None = None, 
             if value is not None:
                 admitted(Decimal(value))
         with financial_context():
-            return _analyse_offer(offer, benchmarks, as_of=as_of, validity=validity, financial_source_contexts=financial_source_contexts, source_context=source_context)
+            return _analyse_offer(offer, benchmarks, as_of=as_of, validity=validity, financial_source_contexts=financial_source_contexts, source_context=source_context, review_pages=review_pages)
     except MoneyPrecision as exc:
         reason = str(exc)
         return {'validity': validity or quotation_validity({'commercial': offer.model_dump()}, as_of=as_of),

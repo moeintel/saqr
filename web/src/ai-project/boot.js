@@ -6,8 +6,8 @@ import {mountAssignmentView} from './assignment-view.js?v=20261112-fall-final';
 import {mountFamilyIconSlots,bindFamilyIconClicks} from '../icon-library/application.js?v=20261011-icon-placement';
 import {mountProjectAppearance,projectPalettes,normalizeLogoTreatment} from './project-appearance.js?v=20261015-shared-header';
 import {projectReturnPath} from './navigation.js?v=20261009-integration-repairs';
-import {projectDocumentHash,projectDocumentSelection,normalizeJourneyHash,normalizeHandoffHash,normalizeAnlpHash} from './project-document-navigation.js?v=20261206-fall-documents';
-import {mountProjectDocuments} from './project-document-views.js?v=20261206-fall-documents';
+import {projectDocumentHash,projectDocumentSelection,normalizeJourneyHash,normalizeHandoffHash,normalizeAnlpHash} from './project-document-navigation.js?v=20261217-code-map';
+import {mountProjectDocuments} from './project-document-views.js?v=20261217-code-map';
 import {api} from '../api.js';
 import {renderFamilyIcon} from '../icon-library/icons.js';
 import {renderWorkspaceNavigation,renderWorkspaceHeader,workspaceHeading,syncWorkspaceHeader,observeWorkspaceHeader} from '../components/workspace-shell.js?v=20261206-fall-documents';
@@ -198,7 +198,7 @@ function currentSection() {
   return workspace.sectionId(project);
 }
 function sectionHash(section) {
-  if(['software-review','refactor-journey','professor-handoff','anlp-presentation'].includes(section))return documents?.route(section)||projectDocumentHash(section,projectDocumentSelection(section,new URLSearchParams(location.hash.slice(1))));
+  if(['software-review','refactor-journey','professor-handoff','anlp-presentation','code-map'].includes(section))return documents?.route(section)||projectDocumentHash(section,projectDocumentSelection(section,new URLSearchParams(location.hash.slice(1))));
   const params = new URLSearchParams({view:'projects', project:isCapstoneSection(section)?'inference-autopilot':section});
   if (section==='capstone-final-slides') params.set('tab','final-slides');
   return `#${params}`;

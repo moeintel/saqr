@@ -17,14 +17,14 @@ test('ANLP Submission moves inside ANLP Presentation while ANLP Proposal stays i
  for(const name of ['project-data.js','sourcing-production-data.js','project-presentation.js','sourcing-reference-appendix.js','project-workspace.js'])vm.runInContext(read('web/src/ai-project/'+name),context);
  const workspace=context.window.MAAI_PROJECT_WORKSPACE;
  assert.equal(workspace.sectionId('anlp-final-report'),'anlp-presentation');
- for(const section of ['implementation','nlp-proposal','appendix','agents','course-map','anlp-presentation','assignment-2','assignment-3']){
+ for(const section of ['implementation','nlp-proposal','appendix','agents','course-map','anlp-presentation','code-map','assignment-2','assignment-3']){
   assert.equal(workspace.sectionId(section),section);
   const native=workspace.render({standalone:true,section,tileRail:true});
   const rail=native.match(/<aside class="project-tile-rail">([\s\S]+?)<\/aside>/)[1];
   assert.match(rail,/role="tablist"[^>]*aria-orientation="horizontal"/);
   const railTiles=[...rail.matchAll(/data-sourcing-tab="([^"]+)"[^>]*><span>(\d+)<\/span>/g)];
   assert.deepEqual(railTiles.map(([,id,number])=>[id,number]),[
-   ['implementation','01'],['agents','02'],['course-map','03'],['software-review','04'],['anlp-presentation','05'],
+   ['implementation','01'],['agents','02'],['course-map','03'],['software-review','04'],['anlp-presentation','05'],['code-map','06'],
   ]);
   const dropdown=rail.match(/<details class="project-assignments"[^>]*>([\s\S]+?)<\/details>/)[1];
   const assignmentChoices=[...dropdown.matchAll(/data-sourcing-tab="([^"]+)"[^>]*data-assignment-tile/g)];
@@ -54,14 +54,14 @@ test('ANLP Submission moves inside ANLP Presentation while ANLP Proposal stays i
   assert.match(native,/id="sourcing-panel-course-map"[^>]*><div data-course-introduction/);
 
   const html=workspace.render({section});
-  assert.equal((html.match(/role="tab"/g)||[]).length,9);
+  assert.equal((html.match(/role="tab"/g)||[]).length,10);
   assert.equal((html.match(/aria-selected="true"/g)||[]).length,1);
   assert.match(html,new RegExp('id="sourcing-tab-'+section+'"[^>]*aria-selected="true"'));
   assert.match(html,new RegExp('id="sourcing-panel-'+section+'"[^>]*(?<! hidden)>'));
   assert.doesNotMatch(html,/project-reference-links|<iframe|<(?:details|summary)\b/);
   assert.doesNotMatch(html,/data-product-identity/);
   assert.match(html,/data-sourcing-tab="implementation"[^>]*><span>01<\/span> <strong>Project Proposal<\/strong>/);
-  assert.match(html,new RegExp('data-proposal-subtitle'+(['agents','course-map','assignment-2','assignment-3','anlp-presentation'].includes(section)?' hidden':'')+'>AI that researches markets'));
+  assert.match(html,new RegExp('data-proposal-subtitle'+(['agents','course-map','assignment-2','assignment-3','anlp-presentation','code-map'].includes(section)?' hidden':'')+'>AI that researches markets'));
   assert.match(html,new RegExp('data-project-agent-navigation'+(section==='agents'?'':' hidden')+'></div>'));
   assert.match(html,/data-sourcing-tab="agents"[^>]*><span>04<\/span> <strong>SAQR's Agents<\/strong>/);
   assert.match(html,new RegExp('data-course-introduction'+(section==='course-map'?'':' hidden')+'>'));
@@ -81,14 +81,14 @@ test('ANLP Submission moves inside ANLP Presentation while ANLP Proposal stays i
   assert.match(header,/data-header-instructor>Professor Manzoor Khan<\/p>/);
   assert.match(header,/data-proposal-semester>[\s\S]*?Fall 2026<\/p>/);
   const downloads=[...header.matchAll(/<button\b([^>]*data-project-(?:pdf|ppt)[^>]*)>([\s\S]*?)<\/button>/g)];
-  assert.equal(downloads.length,['assignment-3','anlp-presentation'].includes(section)?0:2);
+  assert.equal(downloads.length,['assignment-3','anlp-presentation','code-map'].includes(section)?0:2);
   for(const [,attributes,body] of downloads){
    assert.match(body,/<svg[^>]*class="project-download-artwork"[^>]*aria-hidden="true"/);
    assert.match(body,attributes.includes('data-project-ppt') ? /<span data-pdf-label>EARLIER PPT<\/span>/ : section==='nlp-proposal' ? /<span data-pdf-label>OCTOBER PDF<\/span>/ : ['appendix','assignment-2'].includes(section) ? /<span data-pdf-label>DOWNLOAD PDF<\/span>/ : /<span data-pdf-label>Previous PDF<\/span>/);
    assert.match(attributes,/data-pdf-filename="[^"<>]+\.(?:pdf|pptx)"/);
   }
   if(section==='assignment-3') assert.match(html,/href="\/api\/documentation\/docs\/assessments\/ai_in_production\/assignment-3\/index\.html"/);
-  else if(!['anlp-presentation'].includes(section)) assert.match(header,/role="status" aria-live="polite" data-pdf-status/);
+  else if(!['anlp-presentation','code-map'].includes(section)) assert.match(header,/role="status" aria-live="polite" data-pdf-status/);
   assert.match(html,/Prof. Manzoor/);assert.match(html,/Prof. Artem/);assert.match(html,/id="project-record-title"/);
  }
 });

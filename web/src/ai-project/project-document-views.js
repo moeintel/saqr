@@ -1,10 +1,12 @@
+import {mountCodeMap} from './code-map-view.js';
 import {mountAnlpPresentation} from './anlp-presentation-view.js';
 import {mountSoftwareReview} from '../software-review/view.js';
-import {projectDocumentHash,projectDocumentSelection} from './project-document-navigation.js?v=20261206-fall-documents';
+import {projectDocumentHash,projectDocumentSelection} from './project-document-navigation.js?v=20261217-code-map';
 
 // Fall documents share the existing lifecycle; no case or model operation.
-export function mountProjectDocuments(root,{onNavigate=()=>{},readParams=()=>new URLSearchParams(location.hash.slice(1)),mountReview=mountSoftwareReview,mountPresentation=mountAnlpPresentation}={}) {
+export function mountProjectDocuments(root,{onNavigate=()=>{},readParams=()=>new URLSearchParams(location.hash.slice(1)),mountReview=mountSoftwareReview,mountPresentation=mountAnlpPresentation,mountMap=mountCodeMap}={}) {
   const records={
+    'code-map':{host:root.querySelector('[data-project-code-map]'),mount:mountMap,value:'workflow'},
     'anlp-presentation':{host:root.querySelector('[data-project-anlp-presentation]'),mount:mountPresentation,value:'report'},
     'software-review':{host:root.querySelector('[data-project-software-review]'),mount:mountReview,value:'overview'},
   };

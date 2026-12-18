@@ -279,6 +279,8 @@ def create_app(
         match = re.match(r"^/api/cases/([^/]+)(?:/(.*))?$", path)
         if match:
             case_id, suffix = match.group(1), match.group(2) or ""
+            if suffix == 'quote-condition-reviews':
+                return 'case:control', case_id
             if re.fullmatch(r'engage/[^/]+/runs/[^/]+/(?:mailbox|processing)-permission(?:s/[^/]+/revoke)?',suffix) and method!='GET':
                 return 'data:approve',case_id
             if re.fullmatch(r'engage/[^/]+/runs(?:/[^/]+/control)?', suffix) and method != 'GET':
@@ -441,6 +443,9 @@ def create_app(
         if request.url.path.startswith('/api/'):
             response.headers['Cache-Control']='no-store'
             response.headers[MONEY_HEADER] = MONEY_VERSION
+        if request.url.path == '/src/agents/condition-worksheet.html' and response.status_code == 200:
+            # The self-contained blank worksheet runs offline, outside the case origin.
+            response.headers['Content-Disposition'] = 'attachment; filename="Saqr-condition-worksheet.html"'
         download_sandbox=response.headers.get('Content-Security-Policy')=='sandbox'
         response.headers["Content-Security-Policy"] = (
             "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; "
@@ -1507,7 +1512,11 @@ def create_app(
             try:
                 def read_complete_document():
                     options = {'image_pages': image_pages, 'image_inputs':True} if image_pages else {}
-                    extracted=extract_pages(destination,file.content_type or 'application/octet-stream', **options)
+                    reader = extract_pages
+                    if not image_pages and capability == 'comparison' and safe_name.lower().endswith('.pdf'):
+                        from saqr.integrations.documents.parser import extract_commercial_pages
+                        reader = extract_commercial_pages
+                    extracted=reader(destination,file.content_type or 'application/octet-stream', **options)
                     return extracted,retained_document_text(destination,file.content_type or 'application/octet-stream',extracted)
                 # Keep the source lease until the local reader actually exits; no
                 # cancellation may release capacity while its thread is still reading.
@@ -1573,6 +1582,10 @@ def create_app(
             )
                 repository._audit(con, case_id, request.state.principal.id, 'document_uploaded',
                                   {'document_id': document_id, 'filename': file.filename, 'status': status,
+                                   **({'table_scan': 1} if any(
+                                       p.get('reading', {}).get('table_scan') for p in pages) else {}),
+                                   **({'numbered_scans': True} if any(
+                                       p.get('reading', {}).get('selection') == 'numbered_scan' for p in pages) else {}),
                                    'image_pages': list(image_pages)})
                 from saqr.storage.working_brief import workspace
                 goal_state = workspace(repository.database, case_id, con)
@@ -1751,9 +1764,35 @@ def create_app(
         from saqr.workflows.research_methods import record_answer
         return project_money(record_answer(repository, case_id, question_id, payload.evidence_id), request.headers.get(MONEY_HEADER))
 
+    @app.get('/api/cases/{case_id}/quote-condition-reviews')
+    def read_condition_review(request: Request, case_id: str, first: str, second: str, repository: Repo):
+        from saqr.workflows.condition_review import review
+        return project_money(review(repository, case_id, request.state.principal.id, first, second),
+                             request.headers.get(MONEY_HEADER))
+
+    @app.post('/api/cases/{case_id}/quote-condition-reviews', status_code=201)
+    def save_condition_review(request: Request, case_id: str, payload: dict, repository: Repo):
+        from saqr.workflows.condition_review import save
+        return project_money(save(repository, case_id, request.state.principal.id, payload),
+                             request.headers.get(MONEY_HEADER))
+
     @app.get('/api/cases/{case_id}/agent-analyses/{analysis_id}')
-    def read_agent_analysis(request: Request, case_id: str, analysis_id: str, repository: Repo):
-        return project_money(get_analysis(repository,case_id,analysis_id), request.headers.get(MONEY_HEADER))
+    def read_agent_analysis(request: Request, case_id: str, analysis_id: str, repository: Repo,
+                            paired_with: str | None = None, pack_version: str | None = None):
+        if paired_with is not None:
+            from saqr.workflows.agent_documents import get_pdf_pair
+            from saqr.workflows.condition_review import summary
+            result = get_pdf_pair(repository, case_id, analysis_id, paired_with, version=pack_version)
+            if result.get("unchanged") is False:
+                return result
+            evaluation = summary(repository, case_id, result["pair"])
+            if pack_version and pack_version != "open":
+                result = {"unchanged":True, "pack_version":result["pack_version"]}
+            if evaluation:
+                result["condition_review"] = evaluation
+            repository.require_result_read(case_id)
+            return project_money(result, request.headers.get(MONEY_HEADER))
+        return project_money(get_analysis(repository,case_id,analysis_id,display=True), request.headers.get(MONEY_HEADER))
 
     @app.post('/api/cases/{case_id}/agent-analyses/{analysis_id}/record',status_code=201)
     def record_agent_offer(request: Request, case_id: str, analysis_id: str, payload: RecordCommercialInput, repository: Repo, workflow: Flow):

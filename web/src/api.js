@@ -207,6 +207,10 @@ export const api = {
   saveResearchCandidate: (id, body) => send(`${casePath(id)}/agents/research/candidates`, body),
   answerResearchQuestion: (id, questionId, evidenceId) => send(`${casePath(id)}/agents/research/questions/${encodeURIComponent(questionId)}/answer`, {evidence_id:evidenceId}),
   researchSearch: (id, query) => send(`${casePath(id)}/agents/research/search`, { query }),
+  readAnalysis: (id, analysis) => request(`${casePath(id)}/agent-analyses/${encodeURIComponent(analysis)}`),
+  readConditions: (id, first, second) => request(queryPath(casePath(id)+'/quote-condition-reviews',{first,second})),
+  saveConditions: (id, body) => send(casePath(id)+'/quote-condition-reviews',body),
+  readPdfPair: (id, first, second, pack_version) => request(queryPath(`${casePath(id)}/agent-analyses/${encodeURIComponent(first)}`, {paired_with:second,pack_version})),
   recordOffer: (id, analysis, body) => send(`${casePath(id)}/agent-analyses/${encodeURIComponent(analysis)}/record`, body),
   uploadDocument: (id, file, options = {}) => {
     const body = new FormData();
